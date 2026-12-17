@@ -1,0 +1,47 @@
+schema_version = "1.0.0"
+experiment_id = "m5a-exp003-quadratic"
+assumptions = [
+  "Quadratic bowl z = 0.001*x^2 + 0.002*y^2 + 5; synthetic, not geography.",
+]
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 60
+time_step_seconds = 10
+seed = 42
+
+[environment]
+ambient_temperature_c = -20.0
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "M5A ambient; not weather."
+
+[terrain]
+schema_version = "1.1.0"
+
+[terrain.kind]
+type = "quadratic_bowl"
+a = 0.001
+b = 0.002
+c = 5.0
+min_x_m = -50.0
+min_y_m = -50.0
+max_x_m = 50.0
+max_y_m = 50.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic quadratic bowl; not geography."
+
+[metadata]
+description = "M5A experiment 003"
+tags = ["m5a", "terrain"]

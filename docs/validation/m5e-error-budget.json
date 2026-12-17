@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "m5e-exp001-integrated-baseline",
+  "notes": [
+    "Do not sum entries with incompatible units into a global bound.",
+    "Errors are not assumed independent.",
+    "Synthetic environment; not measured geography."
+  ],
+  "entries": [
+    {
+      "source": "surface_movement",
+      "physical_quantity": "path_length",
+      "units": "m",
+      "reference_method": "inclined_plane_surface_length closed form",
+      "numerical_method": "adaptive surface_path_length",
+      "configured_tolerance": 1e-9,
+      "observed_error": 2.53541769268395e-6,
+      "resolution_sensitivity_note": "per-second surface advance leaves ~1e-5–1e-6 m residual vs closed form; acceptable under current contract (completion uses ceil(L/v), not micrometre equality)",
+      "bound_kind": "observed_only",
+      "can_affect_subsystems": [
+        "arrival_time",
+        "resource_arbitration"
+      ]
+    },
+    {
+      "source": "arrival_scheduling",
+      "physical_quantity": "completion_time",
+      "units": "s",
+      "reference_method": "ceil(L/v)",
+      "numerical_method": "integer-second clock",
+      "configured_tolerance": null,
+      "observed_error": 0.811765836886579,
+      "resolution_sensitivity_note": "quantization delay in [0,1) s; can flip arbitration",
+      "bound_kind": "analytical",
+      "can_affect_subsystems": [
+        "resource_arbitration",
+        "message_timing"
+      ]
+    },
+    {
+      "source": "weather_sampling",
+      "physical_quantity": "ambient_temperature",
+      "units": "K",
+      "reference_method": "continuous affine T(t) vs floored [n,n+1)",
+      "numerical_method": "sample_time_floor half-open",
+      "configured_tolerance": null,
+      "observed_error": 0.006720492448437199,
+      "resolution_sensitivity_note": "piecewise-constant forcing; not RK4 truncation",
+      "bound_kind": "numerical_estimate",
+      "can_affect_subsystems": [
+        "thermal_temperature",
+        "thermal_energy"
+      ]
+    },
+    {
+      "source": "thermal_energy",
+      "physical_quantity": "energy_balance_residual",
+      "units": "J",
+      "reference_method": "ΔU − ΣQ algebraic identity",
+      "numerical_method": "exact piecewise convection / RK4 weights",
+      "configured_tolerance": 0.001,
+      "observed_error": 2.4556356947869062e-11,
+      "resolution_sensitivity_note": "exact paths ~0; RK4 truncation-scale",
+      "bound_kind": "observed_only",
+      "can_affect_subsystems": []
+    },
+    {
+      "source": "thermal_integration",
+      "physical_quantity": "temperature",
+      "units": "K",
+      "reference_method": "piecewise-constant exact exponential",
+      "numerical_method": "engine convection piecewise",
+      "configured_tolerance": 1e-9,
+      "observed_error": 0.0,
+      "resolution_sensitivity_note": "should be ~0 after M5E half-open + piecewise exact",
+      "bound_kind": "analytical",
+      "can_affect_subsystems": [
+        "energy_ledger"
+      ]
+    }
+  ],
+  "digest": "e8d9fe597bb97589c1167fb0b43ef78d26647366348436628df18d3d6d1b721e"
+}

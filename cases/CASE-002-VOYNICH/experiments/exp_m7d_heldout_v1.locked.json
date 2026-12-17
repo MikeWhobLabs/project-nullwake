@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "experiment_id": "exp-m7d-heldout-v1",
+  "title": "CASE-002 M7D Section-Level Held-Out Validation Experiment",
+  "research_question": "Do section-isolated held-out baseline measurements execute deterministically and verify independently without cross-witness or section leakage across the 6-folio fixture?",
+  "hypothesis_ids": [
+    "H1-MECHANICAL-GENERATION",
+    "H2-ENCODED-NATURAL-LANGUAGE",
+    "H3-HYBRID-MIXED-SYSTEM"
+  ],
+  "hypothesis_registry_digest": "a92308caf69952fa7e662261fc5e88cb627a713cd3b0c73e67fc0abab19bcc42",
+  "corpus_catalog_digest": "9f498f46233878413603a20d4d2fdc6bfe395bb004230ed3124777444ff32888",
+  "source_ids": [
+    "SRC-VOYNICHNU-ZL3B",
+    "SRC-VOYNICHNU-IT2A",
+    "SRC-VOYNICHNU-VT0E",
+    "SRC-VOYNICHNU-CD2A"
+  ],
+  "witness_ids": [
+    "W-ZL3B",
+    "W-IT2A",
+    "W-VT0E",
+    "W-CD2A"
+  ],
+  "normalization_profile_ids": [
+    "norm-eva-conservative-v1",
+    "norm-eva-split-uncertain-space-v1",
+    "norm-currier-conservative-v1"
+  ],
+  "normalization_profile_digests": {
+    "norm-currier-conservative-v1": "7a43cf20e6f04cb8036e26c88ca3f4952b576871ae4688a02fb93d86418ea475",
+    "norm-eva-conservative-v1": "10b379638fbf555adba14a1555a5dbbb368a31b6061441a5c47a7776db909d51",
+    "norm-eva-split-uncertain-space-v1": "5b64e1714dd679c15934c29d95ca0e9dbbd14ac2b5c99984f5b874bb0e3ed550"
+  },
+  "measurement_definitions": [
+    {
+      "measurement_id": "M1-GLYPH-FREQ",
+      "measurement_kind": "glyph_frequencies",
+      "description": "Per-folio and aggregate transcription-symbol frequencies over confirmed tokens plus separate uncertainty-marker counts.",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M2-TOKEN-LEN",
+      "measurement_kind": "token_lengths",
+      "description": "Token-length histogram over confirmed normalized tokens under each compatible profile.",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M3-TOKEN-FREQ",
+      "measurement_kind": "token_frequencies",
+      "description": "Repeated token-type frequency table, hapax count, and top-20 ranked confirmed tokens.",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M4-GLYPH-POS",
+      "measurement_kind": "glyph_positions",
+      "description": "Within-token transcription-symbol position counts (single, initial, medial, final).",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M5-CHAR-NGRAM",
+      "measurement_kind": "char_ngrams",
+      "description": "Within-token character bigram and trigram frequencies without crossing token or line boundaries.",
+      "parameters": {
+        "orders": {
+          "type": "list",
+          "value": [
+            {
+              "type": "unsigned",
+              "value": 2
+            },
+            {
+              "type": "unsigned",
+              "value": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "parameters": {
+    "fixture_only": {
+      "type": "bool",
+      "value": true
+    },
+    "ngram_orders": {
+      "type": "list",
+      "value": [
+        {
+          "type": "unsigned",
+          "value": 2
+        },
+        {
+          "type": "unsigned",
+          "value": 3
+        }
+      ]
+    }
+  },
+  "inclusion_criteria": [
+    "Include all 6 staged validation folios (f1r, f1v, f2r, f2v, f75r, f76r) from VOYNICH-M7B-PILOT-6F.",
+    "Include all 4 registered transcription witnesses under compatible normalization profiles."
+  ],
+  "exclusion_criteria": [
+    "Exclude tokens containing '?', '[...]', '{...}', '@nnn;', or ',' (under conservative profiles) from confirmed statistical counts and account them separately.",
+    "Exclude cross-alphabet direct comparisons between EVA/EvaBasic and Currier without an explicit alphabet mapping."
+  ],
+  "planned_comparisons": [
+    {
+      "comparison_id": "CMP-ZL3B-IT2A-CONS",
+      "left_witness_id": "W-ZL3B",
+      "right_witness_id": "W-IT2A",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Compare two independent primary EVA witnesses under identical conservative normalization."
+    },
+    {
+      "comparison_id": "CMP-IT2A-VT0E-CONS",
+      "left_witness_id": "W-IT2A",
+      "right_witness_id": "W-VT0E",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Demonstrate derivative/non-independent witness warning on two distributions of Takahashi 1999."
+    }
+  ],
+  "evaluation_criteria": [
+    "Section-level disjointness must hold across development (herbal), validation (text_only), and held_out (biological) with zero cross-witness folio overlap.",
+    "Independent re-execution must reproduce identical canonical report_digest and manifest deterministic_digest while ignoring volatile execution metadata.",
+    "Outcome remains insufficient_evidence because the 6-folio corpus is a validation fixture and H1/H2/H3 predictions are not_yet_specified."
+  ],
+  "implementation_version": "0.1.0",
+  "lifecycle_state": "predictions_locked",
+  "lifecycle_history": [
+    {
+      "from": "draft",
+      "to": "registered",
+      "reason": "Lock M7D section-level held-out validation experiment specification before execution",
+      "actor": "nullwake-m7d"
+    },
+    {
+      "from": "registered",
+      "to": "predictions_locked",
+      "reason": "Lock M7D section-level held-out validation experiment specification before execution",
+      "actor": "nullwake-m7d"
+    }
+  ],
+  "partition_id": "part-m7d-6f-section-v1",
+  "partition_manifest_digest": "57b44952aed8009f453bb6348d689f18b92a637e82ff58df0dcdb850e6bd8e8c",
+  "evaluation_mode": "confirmatory_held_out",
+  "random_seed": 0,
+  "digest_strategy": "canonical_btreemap_json_no_floats_sha256",
+  "trust_limitation": "Local SHA-256 lock_digest ensures post-registration integrity only; no external timestamp authority is configured.",
+  "lock_digest": "5924924f3bd350833d996b611ab54ede99bff393a1d5c299d563996e258f927e"
+}

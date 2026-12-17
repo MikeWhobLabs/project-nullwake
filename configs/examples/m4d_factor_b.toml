@@ -1,0 +1,108 @@
+schema_version = "1.0.0"
+experiment_id = "m4d-factor-b"
+assumptions = [
+  "Same cache_expedition policy in all factorial cells.",
+  "Sensing disabled; B cannot discover cache without communication.",
+  "Synthetic FSM; not a human behavioral model.",
+]
+on_agent_policy_failure = "abort_experiment"
+
+[communication]
+enabled = true
+default_latency_seconds = 0
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 180
+time_step_seconds = 10
+seed = 42
+
+[environment]
+ambient_temperature_c = -20.0
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic ambient."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 5.0
+elevation_m = 100.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Domain 100m x 100m."
+
+[[resources]]
+resource_id = "cache-1"
+resource_type = "supply_cache"
+x_m = 60.0
+y_m = 20.0
+initial_quantity = 1
+quantity_unit = "ration"
+interaction_radius_m = 5.0
+observation_radius_m = 5.0
+
+[[agents]]
+agent_id = "agent-a"
+initial_x_m = 10.0
+initial_y_m = 10.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.sensing]
+enabled = false
+radius_m = 0.0
+
+[agents.policy]
+kind = "cache_expedition"
+policy_id = "cache_expedition"
+policy_version = "1.0.0"
+known_x_m = 60.0
+known_y_m = 20.0
+share_with = "agent-b"
+resource_id = "cache-1"
+quantity = 1
+goal_tolerance_m = 0.0
+max_acquire_attempts = 1
+first_decision_unix_seconds = 0
+schedule_decision_on_completion = true
+
+[[agents]]
+agent_id = "agent-b"
+initial_x_m = 80.0
+initial_y_m = 80.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.sensing]
+enabled = false
+radius_m = 0.0
+
+[agents.policy]
+kind = "cache_expedition"
+policy_id = "cache_expedition"
+policy_version = "1.0.0"
+resource_id = "cache-1"
+quantity = 1
+goal_tolerance_m = 0.0
+max_acquire_attempts = 1
+first_decision_unix_seconds = 0
+schedule_decision_on_completion = true
+
+[metadata]
+description = "M4D m4d-factor-b"
+tags = ["m4d", "factorial"]

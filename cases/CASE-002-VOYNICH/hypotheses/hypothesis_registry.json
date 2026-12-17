@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "registry_id": "CASE-002-HYP-M7C-V1",
+  "title": "CASE-002 Voynich Manuscript Competing Hypothesis Families (M7C)",
+  "hypotheses": {
+    "H1-MECHANICAL-GENERATION": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-MECHANICAL-GENERATION",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1: Mechanical or algorithmic generation",
+      "description": "The manuscript's text was produced through a systematic mechanical or rule-based process (such as rotating symbol wheels, state-dependent substitutions, tables, or grilles) that does not require meaningful underlying natural-language content.",
+      "mechanism_family": "mechanical_or_algorithmic_generation",
+      "assumptions": [
+        "Apparent structural regularities (e.g., positional constraints and repeated sequences) can arise from non-semantic deterministic or constrained stochastic procedures.",
+        "EVA and Currier symbol sequences reflect transcription encodings of manuscript glyphs rather than direct 1:1 ground truth."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "Broad hypothesis family in M7C; quantitative complexity-bounded generator predictions are deferred to M7D/M8."
+        }
+      ],
+      "potential_falsifiers": [
+        "Evidence of consistent, independently attested natural-language semantic correspondence across multiple manuscript sections under held-out evaluation.",
+        "Failure of any bounded-complexity mechanical generator family to jointly match held-out positional, n-gram, and line-boundary statistics without over-parameterization."
+      ],
+      "required_evidence": [
+        "Multi-witness transcription baselines across diverse sections (beyond the 6-folio M7B/M7C fixture).",
+        "Held-out folio/section evaluation comparing candidate mechanical generators against natural-language and cipher controls (M7D/M8)."
+      ],
+      "known_limitations": [
+        "Statistical similarity between generated text and Voynichese does not prove historical fabrication or mechanism.",
+        "Unbounded mechanical parameterization can overfit any finite statistical profile."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-16T17:40:00Z",
+      "content_digest": "7b030cbe7b1a6326336eeafc30e70b27a4a3a5d3244da1520255e695864afd7e"
+    },
+    "H2-ENCODED-NATURAL-LANGUAGE": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H2-ENCODED-NATURAL-LANGUAGE",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H2: Encoded natural language",
+      "description": "The manuscript's writing represents meaningful natural-language linguistic information transformed through an encoding, cipher, shorthand, or orthographic mapping.",
+      "mechanism_family": "encoded_natural_language",
+      "assumptions": [
+        "Underlying plaintext language exhibits structured distributional and sequential dependencies preserved or systematically transformed by the encoding.",
+        "Observed Voynichese positional constraints may reflect cipher/encoding structure, phonetic/abbreviated orthography, or transcription-alphabet artifacts."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "Broad hypothesis family in M7C; specific cipher/language encodings are not parameterized or evaluated in M7C."
+        }
+      ],
+      "potential_falsifiers": [
+        "Demonstration that structural invariants (such as rigid intra-token slot grammars and line-boundary effects) cannot be produced by historically plausible natural-language encodings without destroying plaintext recoverability.",
+        "Superior out-of-sample predictive fit by non-linguistic generative processes under equal or lower complexity budgets."
+      ],
+      "required_evidence": [
+        "Expanded multi-section corpus separating transcription uncertainty from glyph identity.",
+        "Explicitly specified natural-language and cipher-control baselines evaluated on held-out folios (M7D/M8)."
+      ],
+      "known_limitations": [
+        "M7C does not perform decipherment, plaintext recovery, or linguistic attribution.",
+        "Multiple distinct encodings can yield similar low-order symbol frequencies."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-16T17:40:00Z",
+      "content_digest": "7e8ce6cd6c4091783eb913060a501c1024ad2c77fbb622e0dc3bb0b72303ff27"
+    },
+    "H3-HYBRID-MIXED-SYSTEM": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H3-HYBRID-MIXED-SYSTEM",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H3: Hybrid or mixed system",
+      "description": "The manuscript combines meaningful linguistic content with mechanical/algorithmic padding or generation, or employs materially different generating mechanisms across manuscript sections or scribal hands.",
+      "mechanism_family": "hybrid_or_mixed_system",
+      "assumptions": [
+        "Different manuscript sections (e.g., Herbal vs. Biological vs. Stars/Recipes) or scribal hands may reflect heterogeneous production mechanisms or mixed signal-and-nulls encodings.",
+        "Apparent Currier A/B distinctions could reflect either mixed mechanisms or distinct source texts."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "Broad hypothesis family in M7C; section-conditioned mixture predictions require expanded held-out section coverage in M7D/M8."
+        }
+      ],
+      "potential_falsifiers": [
+        "Demonstration that a single homogeneous mechanism accounts for cross-section variation within sampling and scribal variance.",
+        "Failure of mixed-model hypotheses to justify added model complexity over single-mechanism alternatives on held-out sections."
+      ],
+      "required_evidence": [
+        "Stratified held-out folios spanning all major manuscript sections and scribal hands.",
+        "Complexity-penalized comparison against H1 and H2 controls (M7D/M8)."
+      ],
+      "known_limitations": [
+        "Hybrid hypotheses carry more degrees of freedom and are vulnerable to post-hoc overfitting unless penalized by strict complexity budgets."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-16T17:40:00Z",
+      "content_digest": "7e98b0922a193017c022ed239e0f259bfb912d6d2bca54d84b622da63cf276d3"
+    }
+  },
+  "epistemic_note": "These three entries register broad competing hypothesis families without assigning prior weights, likelihoods, or support scores.",
+  "trust_limitation": "Local SHA-256 content digests establish snapshot integrity only; no external timestamp authority proves analyst blindness.",
+  "registry_digest": "a92308caf69952fa7e662261fc5e88cb627a713cd3b0c73e67fc0abab19bcc42"
+}

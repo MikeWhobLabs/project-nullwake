@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "title": "Voynich Manuscript Investigation",
+  "subject": "Beinecke MS 408 (Voynich Manuscript) writing system",
+  "summary": "Evidence-driven comparative evaluation of competing explanations for the Voynich Manuscript writing system. M7C registers H1/H2/H3 competing hypothesis families and locked baseline statistical counts; M7D adds section-level held-out partitioning, locked confirmatory held-out experiments, standalone reproducibility manifests, and independent re-execution verification; mechanical generation (M8) remains deferred.",
+  "domain": "manuscript_corpus_investigation",
+  "status": "proposed",
+  "namespace": {
+    "case_id": "CASE-002-VOYNICH",
+    "data_dir_name": "CASE-002-VOYNICH",
+    "output_dir_name": "CASE-002-VOYNICH"
+  },
+  "created_utc": "2026-12-16T00:00:00Z",
+  "updated_utc": "2026-12-16T17:50:00Z",
+  "epistemic_boundaries": [
+    "Nullwake evaluates competing explanations; it does not manufacture certainty or claim decipherment.",
+    "Reproducing observed statistical properties does not prove historical mechanism or authorship.",
+    "EVA is a transcription alphabet and IVTFF is a file format; independent witness provenance must be established before comparison (M7B).",
+    "M7C/M7D six-folio baseline and held-out runs are software-validation fixture exercises only and do not evaluate hypothesis likelihoods or generalize to the full manuscript (M8)."
+  ],
+  "catalog_refs": [
+    {
+      "ref_id": "VOYNICH-M7B-PILOT-6F",
+      "kind": "voynich_corpus_catalog",
+      "relative_path": "corpus_catalog.json",
+      "expected_digest": "9f498f46233878413603a20d4d2fdc6bfe395bb004230ed3124777444ff32888",
+      "expected_file_sha256": "daae38bf139c0dcdc354e7b2b4d96a1b54aacc3fe7356d27441763f7b8dcb62a",
+      "locked": false,
+      "notes": "M7B six-folio multi-witness corpus (ZL3b-n, IT2a-n, VT0e-n, CD2a-n)"
+    },
+    {
+      "ref_id": "CASE-002-HYP-M7C-V1",
+      "kind": "hypothesis_registry",
+      "relative_path": "hypotheses/hypothesis_registry.json",
+      "expected_digest": "a92308caf69952fa7e662261fc5e88cb627a713cd3b0c73e67fc0abab19bcc42",
+      "expected_file_sha256": "4ea68f66918f3fc5cb8f2141ceea0c176fbb0325916aa4084ce58723ea533d28",
+      "locked": false,
+      "notes": "M7C competing hypothesis families (H1, H2, H3) with not_yet_specified predictions"
+    },
+    {
+      "ref_id": "exp-m7c-baseline-v1",
+      "kind": "locked_experiment_definition",
+      "relative_path": "experiments/exp_m7c_baseline_v1.locked.json",
+      "expected_digest": "6471a039e5460e3aef56732eed5ff1ecbfaa1b1c1796d4f8a5f5453347ec4f22",
+      "expected_file_sha256": "be2290edacc301ca7652b459aa4b2c7861b475e9d270d4fadb38243f836aabe1",
+      "locked": true,
+      "notes": "Locked M7C baseline statistical experiment definition"
+    },
+    {
+      "ref_id": "part-m7d-6f-section-v1",
+      "kind": "partition_manifest",
+      "relative_path": "partitions/part_m7d_6f_section_v1.json",
+      "expected_digest": "57b44952aed8009f453bb6348d689f18b92a637e82ff58df0dcdb850e6bd8e8c",
+      "expected_file_sha256": "dae8c4fbdd15e48d9fac629d7c15b7d53355de062e54476b863e6e38d0f93a94",
+      "locked": true,
+      "notes": "M7D section-level validation fixture partition (herbal=dev, text_only=val, biological=held_out)"
+    },
+    {
+      "ref_id": "exp-m7d-heldout-v1",
+      "kind": "locked_experiment_definition",
+      "relative_path": "experiments/exp_m7d_heldout_v1.locked.json",
+      "expected_digest": "5924924f3bd350833d996b611ab54ede99bff393a1d5c299d563996e258f927e",
+      "expected_file_sha256": "c7600320732815a451137eb57398c62c8ecb22d6d99238a1fd04b25f5f6f02b8",
+      "locked": true,
+      "notes": "Locked M7D confirmatory held-out validation experiment definition"
+    }
+  ],
+  "tags": [
+    "voynich",
+    "beinecke-ms-408",
+    "m7a-foundation",
+    "m7b-evidence",
+    "m7c-hypotheses-baseline",
+    "m7d-held-out-reproducibility"
+  ],
+  "trust_limitation": "Local SHA-256 manifest digest establishes content integrity only; no external trust root is configured.",
+  "manifest_digest": "8e876dd40ce3c378b6240287625fd21d0a9a7385efee13cf744b6206640e7d4a"
+}

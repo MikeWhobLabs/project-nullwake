@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_digest": "f393dfb416f496c03b070ff8427cfbd22345b66198ef52ddb14d1f6be26cee60",
+  "model_count": 15,
+  "dependency_count": 3,
+  "constraint_count": 1,
+  "integrity_note": "Content digests establish integrity against a known digest only. They do not establish authenticity of assumptions or credibility of underlying evidence. No authenticated trust root is configured for M6B synthetic uncertainty catalogs unless trust_root is explicitly set."
+}

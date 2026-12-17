@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "registry_id": "CASE-002-HYP-M8D1-V3",
+  "title": "CASE-002 Voynich Competing Hypotheses & M8D.1 Dose-Response Extensions",
+  "hypotheses": {
+    "H1-M8D1-A-INTERMITTENT-LOCAL-ADVANCEMENT": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-M8D1-A-INTERMITTENT-LOCAL-ADVANCEMENT",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1-M8D.1-A: Intermittent Local Advancement",
+      "description": "Interspersing single-ring steps at 6.25%-50% among simultaneous multi-ring steps may reduce 100% edit-1 overshoot (~35.8%) toward observed Voynichese (~3.7%-4.1%) while preserving token diversity.",
+      "mechanism_family": "intermittent_local_rotational_advancement",
+      "assumptions": [
+        "State-dependent nonlinearities may alter both adjacent edit-1 and n-gram statistics."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M8D1-A",
+          "target_measurement": "adjacent_edit_1_ppm and aggregate_distance_ppm",
+          "expectation": "Intermediate local step rates (6.25%-25%) bring adjacent_edit_1_ppm closer to ~37,000-41,000 ppm than 0% (~0) or 100% (~358,000), while maintaining Val matched TTR >= 300,000 ppm.",
+          "conditions": [
+            "Arm A periodic 0..100% + carry-triggered deterministic schedules"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Intermediate local rates still worsen overall Validation aggregate discrepancy relative to M8D-00 (0%) or degrade bigram/entropy structure."
+      ],
+      "required_evidence": [
+        "Arm A dose-response table across Dev and Val"
+      ],
+      "known_limitations": [
+        "Counter-driven schedules require an additional beat counter unless carry-triggered."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-16T20:45:00Z",
+      "content_digest": "03ebc20becd9d07cc143e07ac06ad4391536e6bd31e4bedbe66ae3ccdbac3ea2"
+    },
+    "H1-M8D1-B-GRADED-BOUNDARY-MODULATION": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-M8D1-B-GRADED-BOUNDARY-MODULATION",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1-M8D.1-B: Graded Line-Boundary Modulation",
+      "description": "Periodic line resets (12.5%-50% of lines) or 3-slot cyclic initial sub-arcs may shift line_initial_tvd_ppm toward empirical Voynichese (~286,000-335,000 ppm) without forcing 100% concentration (~996,000 ppm).",
+      "mechanism_family": "graded_boundary_state_modulation",
+      "assumptions": [
+        "Line-initial differentiation need not be all-or-nothing on every manuscript line."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M8D1-B",
+          "target_measurement": "line_initial_tvd_ppm and abs_line_init_tvd_diff_ppm",
+          "expectation": "Graded boundary modulation lowers abs_line_init_tvd_diff_ppm relative to both 0% (no boundary signal) and 100% (extreme overshoot).",
+          "conditions": [
+            "Arm B periodic resets & 3-slot cyclic sub-arc"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "All graded boundary rules either stay noisy near 0 or trigger short cycles / worsen Validation aggregate fit."
+      ],
+      "required_evidence": [
+        "Arm B graded dose-response curve + cycle audit"
+      ],
+      "known_limitations": [
+        "Periodic line resets assume line parity or beat counting."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-16T20:45:00Z",
+      "content_digest": "fc541ee8931edeefb89809341bb0abb906d1022b0c6c208f47ca75829ef58a6f"
+    },
+    "H1-M8D1-C-STATE-SPACE-PRESERVATION": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-M8D1-C-STATE-SPACE-PRESERVATION",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1-M8D.1-C: State-Space & Vocabulary Preservation under Intermittent Interaction",
+      "description": "Combining intermittent local steps (6.25%-12.5%) with graded/sub-arc boundary modulation preserves >= 500 mathematically reachable ring states and Val matched TTR >= 300,000 ppm, avoiding M8D-11 collapse.",
+      "mechanism_family": "intermittent_interaction_state_preservation",
+      "assumptions": [
+        "Sparse local steps leave multi-ring mixing intact across lines."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M8D1-C",
+          "target_measurement": "mathematically_reachable_ring_states and matched_ttr_ppm",
+          "expectation": "Arm C configurations retain >=500 reachable ring states and Val matched TTR >= 300,000 ppm while beating universal M8D-11 in Validation aggregate distance.",
+          "conditions": [
+            "4 bounded Arm C combinations only"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Even sparse Arm C combinations collapse below 500 reachable states or fail to beat M8D-00/0% endpoint controls on Validation."
+      ],
+      "required_evidence": [
+        "Exact graph reachability & saturation counts alongside Dev/Val/Q13 comparison"
+      ],
+      "known_limitations": [
+        "Q13 remains exploratory cross-section evidence; formal confirmatory testing deferred to M8E."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-16T20:45:00Z",
+      "content_digest": "66b091e791609e50ea936fcd3d0a10f67afd7a40ed63e8e7b1164b131e740760"
+    },
+    "H1-MECHANICAL-GENERATION": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-MECHANICAL-GENERATION",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1: Mechanical or algorithmic generation",
+      "description": "Compact rotating-element generator without semantic source plaintext.",
+      "mechanism_family": "mechanical_or_algorithmic_generation",
+      "assumptions": [
+        "Compact rotating rings can approximate statistical distributions."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-H1-M8D1",
+          "target_measurement": "10-metric M8C/M8D evaluation suite",
+          "expectation": "Bounded <=44-slot wheel rules exhibit nonlinear trade-offs across transition dose levels.",
+          "conditions": [
+            "Deterministic schedules prioritized; stochastic variants segregated"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "No tested dose improves Validation aggregate distance without failing diversity/entropy gates."
+      ],
+      "required_evidence": [
+        "Arm A, Arm B, and Arm C dose-response curves"
+      ],
+      "known_limitations": [
+        "Resemblance never implies historical authorship."
+      ],
+      "registration_version": "3.0.0",
+      "registered_at_utc": "2026-12-16T20:45:00Z",
+      "revises": "CASE-002-HYP-M8D-V2",
+      "revision_reason": "M8D.1 bounded dose-response refinement",
+      "content_digest": "6df36cf46419d5ddc1957789a40300a014d35ca80bf3e58688da709ab41e301a"
+    },
+    "H2-ENCODED-NATURAL-LANGUAGE": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H2-ENCODED-NATURAL-LANGUAGE",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H2: Encoded natural language",
+      "description": "Reversible cipher encoding of natural-language source text (Pliny NH 20 comparator).",
+      "mechanism_family": "encoded_natural_language",
+      "assumptions": [
+        "Encoding preserves recoverability of plaintext."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "External baseline retained unmodified from M8C."
+        }
+      ],
+      "potential_falsifiers": [
+        "Outperformed on unseen sections."
+      ],
+      "required_evidence": [
+        "Unmodified M8C control output"
+      ],
+      "known_limitations": [
+        "Single verbose cipher control tested; external plaintext required."
+      ],
+      "registration_version": "3.0.0",
+      "registered_at_utc": "2026-12-16T20:45:00Z",
+      "revises": "CASE-002-HYP-M8D-V2",
+      "revision_reason": "Preserved unmodified as comparator",
+      "content_digest": "a0b4e57a210fb73aec670ab2ac798a07baf900fb555f2ab4118a371c9ca69fe1"
+    },
+    "H3-HYBRID-MIXED-SYSTEM": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H3-HYBRID-MIXED-SYSTEM",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H3: Hybrid or mixed system (Deferred Comparator)",
+      "description": "Combined linguistic/semantic stems with mechanical affixing (deferred beyond M8D.1).",
+      "mechanism_family": "hybrid_or_mixed_system",
+      "assumptions": [
+        "Regime variation across Currier A/B."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "Deferred beyond M8D.1; no superiority over H3 claimed."
+        }
+      ],
+      "potential_falsifiers": [
+        "Outperformed on M8E+ held-out sections."
+      ],
+      "required_evidence": [
+        "Concrete hybrid specification in M8E+"
+      ],
+      "known_limitations": [
+        "Untested in M8D.1."
+      ],
+      "registration_version": "3.0.0",
+      "registered_at_utc": "2026-12-16T20:45:00Z",
+      "revises": "CASE-002-HYP-M8D-V2",
+      "revision_reason": "Preserved unmodified as deferred comparator",
+      "content_digest": "d802625d95ca932f2dc7b5ad24a322f2877375a29fc3779eb16e0aeb755dbafe"
+    }
+  },
+  "epistemic_note": "Tests intermittent local advancement and graded boundary modulation in bounded dose-response design prior to M8E independent evaluation.",
+  "trust_limitation": "Local SHA-256 registry digests guarantee snapshot immutability after registration.",
+  "registry_digest": "9084932ba884d72bc70e337bea9b077f9f731ac5896fd7676ea7406fb54e3760"
+}

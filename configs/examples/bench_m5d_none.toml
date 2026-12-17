@@ -1,0 +1,42 @@
+schema_version = "1.0.0"
+experiment_id = "bench-m5d-none"
+assumptions = ["Matched M5D bench without thermal objects."]
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 600
+time_step_seconds = 10
+seed = 42
+
+[environment]
+ambient_temperature_c = -10.0
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Bench ambient."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 5.0
+elevation_m = 100.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic flat."
+
+[metadata]
+description = "M5D bench no thermal"
+tags = ["m5d", "bench"]

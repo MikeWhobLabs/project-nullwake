@@ -1,0 +1,46 @@
+# Fixture for time-step remainder testing (duration not divisible by step).
+
+schema_version = "1.0.0"
+experiment_id = "synthetic-uneven-duration-001"
+assumptions = [
+  "Duration 125s with step 60s yields 2 full ticks and 5s remainder.",
+]
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 125
+time_step_seconds = 60
+seed = 1
+
+[environment]
+ambient_temperature_c = -10.0
+wind_speed_m_s = 2.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic fixture for clock remainder semantics."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 4
+height_cells = 4
+cell_size_m = 5.0
+elevation_m = 100.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic flat terrain."
+
+[metadata]
+description = "Clock remainder acceptance fixture"
+tags = ["synthetic", "m1", "clock"]

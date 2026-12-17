@@ -1,0 +1,46 @@
+[package]
+name = "nullwake-voynich"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "CASE-002 Voynich Manuscript evidence, transcription provenance, and normalization"
+publish = false
+
+[features]
+default = []
+# Requires external Pliny Naturalis Historia Book 20 plaintext control (excluded from public v0.1.0 pending clearance).
+pliny-external-control = []
+
+[dependencies]
+nullwake-research = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[test]]
+name = "m8c_comparative_experiment"
+path = "tests/m8c_comparative_experiment.rs"
+required-features = ["pliny-external-control"]
+
+[[test]]
+name = "m8d_mechanical_ablation"
+path = "tests/m8d_mechanical_ablation.rs"
+required-features = ["pliny-external-control"]
+
+[[test]]
+name = "m8d1_dose_response"
+path = "tests/m8d1_dose_response.rs"
+required-features = ["pliny-external-control"]
+
+[[test]]
+name = "m8e_package_and_synthetic"
+path = "tests/m8e_package_and_synthetic.rs"
+required-features = ["pliny-external-control"]
+
+[lints]
+workspace = true

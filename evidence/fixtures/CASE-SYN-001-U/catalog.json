@@ -1,0 +1,484 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "CASE-SYN-001-U",
+  "title": "Remote Research Station — uncertainty models (synthetic)",
+  "evidence_catalog_ref": "CASE-SYN-001",
+  "models": {
+    "UM-A-UNKNOWN-FAIL-TIME": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-A-UNKNOWN-FAIL-TIME",
+      "quantity_id": "failure_time",
+      "uncertainty_kind": "epistemic",
+      "representation": {
+        "kind": "unknown",
+        "reason": "Available record does not justify a numerical interval for failure time",
+        "classification_note": "Epistemic unknown — does not imply uniform or any distribution"
+      },
+      "units": {
+        "kind": "second"
+      },
+      "evidence_refs": [
+        "EV-GAP-INSP"
+      ],
+      "originator": "analyst-synth",
+      "hypothetical": false,
+      "digest": "61b596ef6eb6765c407ec3658c87764adae7aba530a7898763c59274315c217f"
+    },
+    "UM-ALT-TIMING-SET": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-ALT-TIMING-SET",
+      "quantity_id": "failure_window_model_choice",
+      "uncertainty_kind": "unspecified",
+      "representation": {
+        "kind": "model_alternatives",
+        "alternatives": [
+          {
+            "name": "uniform",
+            "model_id": "UM-C-UNIFORM-TIMING"
+          },
+          {
+            "name": "triangular",
+            "model_id": "UM-D-TRIANGULAR-TIMING"
+          }
+        ]
+      },
+      "units": {
+        "kind": "dimensionless",
+        "declaration": "model_choice"
+      },
+      "hypothetical": true,
+      "digest": "37b8aaadc17018f8e63044865da3e11c387acf16d5c45fc0ee4f894181033d90"
+    },
+    "UM-B-BOUNDED-WINDOW": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-B-BOUNDED-WINDOW",
+      "quantity_id": "failure_window",
+      "uncertainty_kind": "epistemic",
+      "representation": {
+        "kind": "bounded_interval",
+        "interval": {
+          "schema_version": "1.0.0",
+          "lower": 4078620000.0,
+          "upper": 4078640000.0,
+          "lower_endpoint": "closed",
+          "upper_endpoint": "closed",
+          "units": {
+            "kind": "second"
+          },
+          "digest": "69126dddc270b9d51c02cc605df97bcc2267cae9ddbe0b85421f17d262aa89d2"
+        }
+      },
+      "units": {
+        "kind": "second"
+      },
+      "assumption_justification": "Interval from derived calc evidence; no probability model selected",
+      "evidence_refs": [
+        "EV-CALC-01",
+        "CL-FAIL-WINDOW"
+      ],
+      "originator": "analyst-synth",
+      "hypothetical": false,
+      "digest": "94ab4e9dbe717bb68f2e2654a490afcad31e782a6253be4eeadaddeacffe6dff"
+    },
+    "UM-C-UNIFORM-TIMING": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-C-UNIFORM-TIMING",
+      "quantity_id": "failure_window",
+      "uncertainty_kind": "epistemic",
+      "representation": {
+        "kind": "probability_distribution",
+        "distribution": {
+          "family": "uniform",
+          "schema_version": "1.0.0",
+          "lower": 4078620000.0,
+          "upper": 4078640000.0,
+          "units": {
+            "kind": "second"
+          }
+        }
+      },
+      "units": {
+        "kind": "second"
+      },
+      "assumption_justification": "Researcher explicitly assumes uniform probability within the supported interval — this is a modeling decision, not implied by the interval alone",
+      "evidence_refs": [
+        "EV-CALC-01"
+      ],
+      "originator": "researcher-A-synth",
+      "hypothetical": true,
+      "digest": "c87c862393a34075418420107bb48d2b5b60cffc195fba21dfac9f0b94333823"
+    },
+    "UM-C-UNIFORM-TIMING-R1": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-C-UNIFORM-TIMING-R1",
+      "quantity_id": "failure_window",
+      "uncertainty_kind": "epistemic",
+      "representation": {
+        "kind": "probability_distribution",
+        "distribution": {
+          "family": "uniform",
+          "schema_version": "1.0.0",
+          "lower": 4078621000.0,
+          "upper": 4078639000.0,
+          "units": {
+            "kind": "second"
+          }
+        }
+      },
+      "units": {
+        "kind": "second"
+      },
+      "assumption_justification": "Revised uniform window after excluding edge hours; original UM-C retained",
+      "evidence_refs": [
+        "EV-CALC-01"
+      ],
+      "originator": "researcher-A-synth",
+      "hypothetical": true,
+      "revises": "UM-C-UNIFORM-TIMING",
+      "revision_reason": "Narrowed support",
+      "revision_id": "r1",
+      "digest": "911f93ac534f39631cc7399d377ce0d3d181b1ac6ada4e3e37a0f28ac74c584a"
+    },
+    "UM-D-TRIANGULAR-TIMING": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-D-TRIANGULAR-TIMING",
+      "quantity_id": "failure_window",
+      "uncertainty_kind": "epistemic",
+      "representation": {
+        "kind": "probability_distribution",
+        "distribution": {
+          "family": "triangular",
+          "schema_version": "1.0.0",
+          "min": 4078620000.0,
+          "mode": 4078630000.0,
+          "max": 4078640000.0,
+          "units": {
+            "kind": "second"
+          }
+        }
+      },
+      "units": {
+        "kind": "second"
+      },
+      "assumption_justification": "Second researcher proposes triangular emphasis near mid-window; alternative mathematical model, not an automatic replacement of UM-C",
+      "evidence_refs": [
+        "EV-CALC-01"
+      ],
+      "originator": "researcher-B-synth",
+      "hypothetical": true,
+      "digest": "cbe35f2a54c1d77b256c89636e0e1e2af03081f290a2f915fa93d4fae90b5440"
+    },
+    "UM-E-INSTRUMENT-V": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-E-INSTRUMENT-V",
+      "quantity_id": "rail_voltage",
+      "uncertainty_kind": "aleatory",
+      "representation": {
+        "kind": "probability_distribution",
+        "distribution": {
+          "family": "normal",
+          "schema_version": "1.0.0",
+          "mean": 48.2,
+          "std_dev": 0.5,
+          "units": {
+            "kind": "dimensionless",
+            "declaration": "V"
+          }
+        }
+      },
+      "units": {
+        "kind": "dimensionless",
+        "declaration": "V"
+      },
+      "assumption_justification": "Manufacturer states ±0.5 V as 1σ under logger conditions; mathematical uncertainty separated from source credibility",
+      "evidence_refs": [
+        "EV-MEAS-01"
+      ],
+      "originator": "metrology-synth",
+      "hypothetical": false,
+      "digest": "6f2cd028e0f255373815af40de13d025ffb3bdff28e58d5cfd860c6b8af84729"
+    },
+    "UM-F1-READING-A": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-F1-READING-A",
+      "quantity_id": "rail_voltage_chA",
+      "uncertainty_kind": "mixed",
+      "representation": {
+        "kind": "probability_distribution",
+        "distribution": {
+          "family": "normal",
+          "schema_version": "1.0.0",
+          "mean": 48.2,
+          "std_dev": 0.5,
+          "units": {
+            "kind": "dimensionless",
+            "declaration": "V"
+          }
+        }
+      },
+      "units": {
+        "kind": "dimensionless",
+        "declaration": "V"
+      },
+      "assumption_justification": "Channel A reading under shared calibration",
+      "evidence_refs": [
+        "EV-MEAS-01"
+      ],
+      "hypothetical": false,
+      "digest": "9e12907064dbb43a540f95672b4a979560ed6548b810d4af90e3490bc89ec04d"
+    },
+    "UM-F2-READING-B": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-F2-READING-B",
+      "quantity_id": "rail_voltage_chB",
+      "uncertainty_kind": "mixed",
+      "representation": {
+        "kind": "probability_distribution",
+        "distribution": {
+          "family": "normal",
+          "schema_version": "1.0.0",
+          "mean": 48.0,
+          "std_dev": 0.5,
+          "units": {
+            "kind": "dimensionless",
+            "declaration": "V"
+          }
+        }
+      },
+      "units": {
+        "kind": "dimensionless",
+        "declaration": "V"
+      },
+      "assumption_justification": "Channel B reading under shared calibration",
+      "evidence_refs": [
+        "EV-MEAS-01-CORR"
+      ],
+      "hypothetical": false,
+      "digest": "a816f22a2feadf14f450988c198240232153c8e4613ce2dca6c07cb44e08eb67"
+    },
+    "UM-G-MASS-NORMAL": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-G-MASS-NORMAL",
+      "quantity_id": "equipment_mass",
+      "uncertainty_kind": "aleatory",
+      "representation": {
+        "kind": "probability_distribution",
+        "distribution": {
+          "family": "normal",
+          "schema_version": "1.0.0",
+          "mean": 2.0,
+          "std_dev": 1.5,
+          "units": {
+            "kind": "kilogram"
+          }
+        }
+      },
+      "units": {
+        "kind": "kilogram"
+      },
+      "assumption_justification": "Hypothetical normal on mass — support includes negatives (modeling conflict expected)",
+      "originator": "modeler-synth",
+      "hypothetical": true,
+      "digest": "fe431a3334e83572e98b8ccf48b9c91ab92c8be39981bac7f95d796fd4034e11"
+    },
+    "UM-H-END": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-H-END",
+      "quantity_id": "failure_end",
+      "uncertainty_kind": "epistemic",
+      "representation": {
+        "kind": "probability_distribution",
+        "distribution": {
+          "family": "uniform",
+          "schema_version": "1.0.0",
+          "lower": 4078630000.0,
+          "upper": 4078640000.0,
+          "units": {
+            "kind": "second"
+          }
+        }
+      },
+      "units": {
+        "kind": "second"
+      },
+      "assumption_justification": "Hypothetical uniform end",
+      "hypothetical": true,
+      "digest": "853a636750fe2f5a6c5a7e3655b17584d50ae5a2b529c9b481d5950d75f3a21e"
+    },
+    "UM-H-START": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-H-START",
+      "quantity_id": "failure_start",
+      "uncertainty_kind": "epistemic",
+      "representation": {
+        "kind": "probability_distribution",
+        "distribution": {
+          "family": "uniform",
+          "schema_version": "1.0.0",
+          "lower": 4078620000.0,
+          "upper": 4078630000.0,
+          "units": {
+            "kind": "second"
+          }
+        }
+      },
+      "units": {
+        "kind": "second"
+      },
+      "assumption_justification": "Hypothetical uniform start",
+      "hypothetical": true,
+      "digest": "a28f1246b19748afd89d46799c4a04c47d4f2870d5aed6a0f719ee119a2ef044"
+    },
+    "UM-TEMP-C": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-TEMP-C",
+      "quantity_id": "ambient_temp_c",
+      "uncertainty_kind": "epistemic",
+      "representation": {
+        "kind": "bounded_interval",
+        "interval": {
+          "schema_version": "1.0.0",
+          "lower": -20.0,
+          "upper": -10.0,
+          "lower_endpoint": "closed",
+          "upper_endpoint": "closed",
+          "units": {
+            "kind": "celsius_absolute"
+          },
+          "digest": "301312fb9b5637550e261a56e53f8b9dec9998c4293e5f0f98e4f5a14e5e5381"
+        }
+      },
+      "units": {
+        "kind": "celsius_absolute"
+      },
+      "assumption_justification": "Synthetic ambient temperature interval in °C absolute",
+      "hypothetical": true,
+      "digest": "bfdbafa9284a2abedbd17810b608aea7a4ec9b90676855dc4104c7d3cfe789b6"
+    },
+    "UM-UNWEIGHTED-CAUSE": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-UNWEIGHTED-CAUSE",
+      "quantity_id": "shutdown_cause_set",
+      "uncertainty_kind": "epistemic",
+      "representation": {
+        "kind": "unweighted_alternatives",
+        "alternatives": {
+          "labels": [
+            "ice_load",
+            "human_error",
+            "equipment_fault"
+          ],
+          "units": {
+            "kind": "dimensionless",
+            "declaration": "category"
+          }
+        }
+      },
+      "units": {
+        "kind": "dimensionless",
+        "declaration": "category"
+      },
+      "evidence_refs": [
+        "EV-HYP-01"
+      ],
+      "hypothetical": true,
+      "digest": "2837417deabe9321797e5797d49becebb7ec404aeb865fa8e9dc8c8137d9796c"
+    },
+    "UM-WEIGHTED-MODE": {
+      "schema_version": "1.0.0",
+      "model_id": "UM-WEIGHTED-MODE",
+      "quantity_id": "operating_mode",
+      "uncertainty_kind": "aleatory",
+      "representation": {
+        "kind": "weighted_alternatives",
+        "distribution": {
+          "family": "discrete_weighted",
+          "schema_version": "1.0.0",
+          "outcomes": [
+            {
+              "label": "idle",
+              "value": 0.0,
+              "probability": 0.25
+            },
+            {
+              "label": "nominal",
+              "value": 1.0,
+              "probability": 0.5
+            },
+            {
+              "label": "peak",
+              "value": 2.0,
+              "probability": 0.25
+            }
+          ],
+          "units": {
+            "kind": "dimensionless",
+            "declaration": "mode_code"
+          },
+          "weights_normalized": false
+        }
+      },
+      "units": {
+        "kind": "dimensionless",
+        "declaration": "mode_code"
+      },
+      "assumption_justification": "Explicit weighted operating-mode model for synthetic bench",
+      "hypothetical": true,
+      "digest": "1c5483388956b987179a043fc7263b6e9d298e458aa6b554a7ed6e9aabfe2b37"
+    }
+  },
+  "dependencies": {
+    "DEP-F-SHARED-CAL": {
+      "schema_version": "1.0.0",
+      "dependency_id": "DEP-F-SHARED-CAL",
+      "quantity_a": "rail_voltage_chA",
+      "quantity_b": "rail_voltage_chB",
+      "kind": "provenance_dependency",
+      "statistical": {
+        "relation": "unknown_dependence"
+      },
+      "shared_evidence_refs": [
+        "SRC-INSTR-01"
+      ],
+      "notes": "Shared calibration reference — provenance dependency recorded; statistical dependence remains unspecified (no invented ρ)",
+      "digest": "555182d2a528ce2b6ce563e5ec9bcc342d78cfc127f706a16386245fbeaa2a5b"
+    },
+    "DEP-H-DURATION-UNKNOWN": {
+      "schema_version": "1.0.0",
+      "dependency_id": "DEP-H-DURATION-UNKNOWN",
+      "quantity_a": "failure_start",
+      "quantity_b": "failure_end",
+      "kind": "unknown_dependency",
+      "statistical": {
+        "relation": "unknown_dependence"
+      },
+      "notes": "Duration variance requires dependency information; unknown ≠ independence",
+      "digest": "aa0d8d042803e0011280817db2dca57172c9ce5249e0291d14c50e908e38ae53"
+    },
+    "DEP-INDEP-DEMO": {
+      "schema_version": "1.0.0",
+      "dependency_id": "DEP-INDEP-DEMO",
+      "quantity_a": "operating_mode",
+      "quantity_b": "failure_window",
+      "kind": "statistical_dependency",
+      "statistical": {
+        "relation": "explicit_independence"
+      },
+      "notes": "Synthetic explicit independence declaration for tests",
+      "digest": "718b4c6ec0fd63cbb04692fbbde42501800026dd0adc2e7c6ea91f3b6dcb765f"
+    }
+  },
+  "constraints": {
+    "CON-G-MASS-POSITIVE": {
+      "schema_version": "1.0.0",
+      "constraint_id": "CON-G-MASS-POSITIVE",
+      "definition": {
+        "kind": "positive",
+        "quantity_id": "equipment_mass"
+      },
+      "notes": "Mass must be positive; do not silently truncate normal",
+      "digest": "2e72939024124f8baa41ae3bcc949b370b84a4e905b18321fb0071ae6641d7e7"
+    }
+  },
+  "catalog_digest": "f393dfb416f496c03b070ff8427cfbd22345b66198ef52ddb14d1f6be26cee60"
+}

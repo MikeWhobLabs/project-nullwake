@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "experiment_id": "exp-m8d-ablation-v1",
+  "title": "CASE-002 M8D Controlled 2x2 Mechanical Mechanism Ablation & Refinement",
+  "research_question": "Does advancing one ring per step (Factor A: H1-M8D-A), resetting rings at line start (Factor B: H1-M8D-B), or their combination explain adjacent edit-1, conditional entropy H2, repetition distance, and line-initial deficiencies of M8C H1-C4 without adding lookup complexity?",
+  "hypothesis_ids": [
+    "H1-M8D-A-LOCAL-ROTATIONAL-ADVANCEMENT",
+    "H1-M8D-AB-INTERACTION",
+    "H1-M8D-B-BOUNDARY-DEPENDENT-STATE",
+    "H1-MECHANICAL-GENERATION",
+    "H2-ENCODED-NATURAL-LANGUAGE",
+    "H3-HYBRID-MIXED-SYSTEM"
+  ],
+  "hypothesis_registry_digest": "a6ffe7f9c3c413d6b703cff3c7edd2942f8737660746978b554dd73301ea7494",
+  "corpus_catalog_digest": "e102ecf46601981e46e4e92fe45fe61b795cdc59f828ac6a1ad5f7dedbaf0ed1",
+  "source_ids": [
+    "SRC-BEINECKE-MS408",
+    "SRC-VOYNICHNU-CD2A-M8B",
+    "SRC-VOYNICHNU-IT2A-M8B",
+    "SRC-VOYNICHNU-VT0E-M8B",
+    "SRC-VOYNICHNU-ZL3B-M8B"
+  ],
+  "witness_ids": [
+    "W-CD2A",
+    "W-IT2A",
+    "W-VT0E",
+    "W-ZL3B"
+  ],
+  "normalization_profile_ids": [
+    "norm-currier-conservative-v1",
+    "norm-eva-conservative-v1",
+    "norm-eva-split-uncertain-space-v1"
+  ],
+  "normalization_profile_digests": {
+    "norm-currier-conservative-v1": "7a43cf20e6f04cb8036e26c88ca3f4952b576871ae4688a02fb93d86418ea475",
+    "norm-eva-conservative-v1": "10b379638fbf555adba14a1555a5dbbb368a31b6061441a5c47a7776db909d51",
+    "norm-eva-split-uncertain-space-v1": "5b64e1714dd679c15934c29d95ca0e9dbbd14ac2b5c99984f5b874bb0e3ed550"
+  },
+  "measurement_definitions": [
+    {
+      "measurement_id": "M8D-PRIMARY-METRICS",
+      "measurement_kind": "adj_edit1_line_init_h2_rep_dist",
+      "description": "Primary M8D endpoints: adjacent edit-distance-1 rate, line-initial symbol TVD, conditional entropy H2, repetition-distance TVD.",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M8D-SECONDARY-AND-MATCHED-TTR",
+      "measurement_kind": "10_dim_aggregate_and_matched_ttr",
+      "description": "Full 10-dimension M8C secondary metrics plus matched-size prefix TTR/hapax (n=min and fixed N=1991).",
+      "parameters": {}
+    }
+  ],
+  "parameters": {
+    "factorial_cells": {
+      "type": "list",
+      "value": [
+        {
+          "type": "text",
+          "value": "M8D-00"
+        },
+        {
+          "type": "text",
+          "value": "M8D-10"
+        },
+        {
+          "type": "text",
+          "value": "M8D-01"
+        },
+        {
+          "type": "text",
+          "value": "M8D-11"
+        }
+      ]
+    },
+    "generated_folios_primary": {
+      "type": "unsigned",
+      "value": 20
+    },
+    "generated_lines_primary": {
+      "type": "unsigned",
+      "value": 400
+    },
+    "h1_max_rings": {
+      "type": "unsigned",
+      "value": 4
+    },
+    "h1_max_slot_chars": {
+      "type": "unsigned",
+      "value": 4
+    },
+    "h1_max_slots_per_ring": {
+      "type": "unsigned",
+      "value": 12
+    },
+    "h1_max_total_slots": {
+      "type": "unsigned",
+      "value": 44
+    },
+    "matched_vocab_window_n": {
+      "type": "unsigned",
+      "value": 1991
+    },
+    "refit_candidates_per_cell": {
+      "type": "unsigned",
+      "value": 4
+    },
+    "sensitivity_seeds": {
+      "type": "list",
+      "value": [
+        {
+          "type": "unsigned",
+          "value": 0
+        },
+        {
+          "type": "unsigned",
+          "value": 1
+        },
+        {
+          "type": "unsigned",
+          "value": 2
+        }
+      ]
+    }
+  },
+  "inclusion_criteria": [
+    "Use VOYNICH-M8B-RESEARCH-80F with Dev(42f) / Val(18f) strict fitting boundary; Q13 HeldOut(20f) strictly exploratory stress test."
+  ],
+  "exclusion_criteria": [
+    "Exclude uncertain tokens (?, [...], {...}, @nnn;, ,) from confirmed statistics; retain W-VT0E strictly as Takahashi derivative sensitivity control."
+  ],
+  "planned_comparisons": [
+    {
+      "comparison_id": "CMP-M8D-FACTORIAL-MAIN-A",
+      "left_witness_id": "W-ZL3B",
+      "right_witness_id": "W-ZL3B",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Fixed-parameter and refitted effect of single-ring advancement (M8D-10 & M8D-11 vs M8D-00 & M8D-01)."
+    },
+    {
+      "comparison_id": "CMP-M8D-FACTORIAL-MAIN-B",
+      "left_witness_id": "W-ZL3B",
+      "right_witness_id": "W-ZL3B",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Fixed-parameter and refitted effect of line-boundary resets (M8D-01 & M8D-11 vs M8D-00 & M8D-10)."
+    }
+  ],
+  "evaluation_criteria": [
+    "Report all primary and secondary metrics individually, separate fixed-parameter ablation from budget-matched Dev refitting, preserve negative findings cleanly, and classify Q13 HeldOut strictly Exploratory."
+  ],
+  "implementation_version": "0.1.0",
+  "lifecycle_state": "predictions_locked",
+  "lifecycle_history": [
+    {
+      "from": "draft",
+      "to": "registered",
+      "reason": "Register M8D 2x2 factorial ablation hypotheses and complexity bounds prior to Stages C-G",
+      "actor": "nullwake-m8d",
+      "recorded_at_utc": "2026-12-16T20:15:00Z"
+    },
+    {
+      "from": "registered",
+      "to": "predictions_locked",
+      "reason": "Lock M8D factorial protocol, seeds, matched vocab window, and search grid before execution",
+      "actor": "nullwake-m8d",
+      "recorded_at_utc": "2026-12-16T20:15:00Z"
+    }
+  ],
+  "revises": "exp-m8c-comparative-v1",
+  "revision_reason": "Controlled 2x2 mechanical ablation & M8C audit refinements",
+  "partition_id": "part-m8b-80f-quire-section-v1",
+  "partition_manifest_digest": "0c207222639893f8860a883027d839dd44e4bfb5162b1189094ad1ca872555c9",
+  "evaluation_mode": "exploratory",
+  "random_seed": 0,
+  "digest_strategy": "canonical_btreemap_json_no_floats_sha256",
+  "trust_limitation": "Local SHA-256 lock digest protects locked predictions against post-hoc mutation; Q13 remains exploratory because Q13 stats were observed in M8B/M8C.",
+  "lock_digest": "53d404a9e302df0714b980211aea5ade259df3cbea40151825811cc85bc64604"
+}

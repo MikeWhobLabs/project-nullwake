@@ -1,0 +1,85 @@
+schema_version = "1.0.0"
+experiment_id = "bench-m5c-multi"
+assumptions = ["Matched M5C multi-agent surface."]
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 120
+time_step_seconds = 1
+seed = 42
+movement_mode = "terrain_surface"
+
+[environment]
+ambient_temperature_c = -10.0
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Bench ambient."
+
+[terrain]
+schema_version = "1.1.0"
+
+[terrain.kind]
+type = "inclined_plane"
+a = 0.5
+b = 0.0
+c = 0.0
+min_x_m = 0.0
+min_y_m = 0.0
+max_x_m = 100.0
+max_y_m = 100.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic incline."
+
+[[agents]]
+agent_id = "hiker-1"
+initial_x_m = 10.0
+initial_y_m = 20.0
+walk_speed_m_s = 1.0
+
+[[agents.script]]
+action_id = "walk-a"
+at_unix_seconds = 0
+type = "walk_to"
+x_m = 50.0
+y_m = 20.0
+
+[[agents]]
+agent_id = "hiker-2"
+initial_x_m = 10.0
+initial_y_m = 40.0
+walk_speed_m_s = 1.0
+
+[[agents.script]]
+action_id = "walk-b"
+at_unix_seconds = 0
+type = "walk_to"
+x_m = 50.0
+y_m = 40.0
+
+[[agents]]
+agent_id = "hiker-3"
+initial_x_m = 10.0
+initial_y_m = 60.0
+walk_speed_m_s = 1.0
+
+[[agents.script]]
+action_id = "walk-c"
+at_unix_seconds = 0
+type = "walk_to"
+x_m = 50.0
+y_m = 60.0
+
+[metadata]
+description = "M5C bench multi-agent"
+tags = ["m5c", "bench"]

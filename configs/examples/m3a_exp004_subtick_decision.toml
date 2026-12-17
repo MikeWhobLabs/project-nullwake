@@ -1,0 +1,58 @@
+# Experiment 004: First decision at t=5 between 10s physics ticks.
+
+schema_version = "1.0.0"
+experiment_id = "m3a-exp004-subtick-decision"
+assumptions = ["Decision at t=5; movement begins at correct sim time."]
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 120
+time_step_seconds = 10
+seed = 7
+
+[environment]
+ambient_temperature_c = -12.0
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 5.0
+elevation_m = 0.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic."
+
+[[agents]]
+agent_id = "hiker-1"
+initial_x_m = 0.0
+initial_y_m = 0.0
+initial_orientation_deg = 90.0
+walk_speed_m_s = 1.0
+
+[agents.policy]
+kind = "goal_seek"
+goal_x_m = 50.0
+goal_y_m = 0.0
+goal_tolerance_m = 0.0
+first_decision_unix_seconds = 5
+
+[metadata]
+description = "M3A Experiment 004: sub-tick decision"
+tags = ["m3a", "exp004", "subtick"]

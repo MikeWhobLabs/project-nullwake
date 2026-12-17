@@ -1,0 +1,19 @@
+{
+    "schema_version":  "1.0.0",
+    "source_id":  "SRC-PERSEUS-PLINY-NH20-LATIN",
+    "title":  "Pliny the Elder, Naturalis Historia, Book XX (botanical/medicinal remedies, Latin control excerpt)",
+    "source_url":  "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0978/phi001/phi0978.phi001.perseus-lat2.xml",
+    "edition_provenance":  "Naturalis Historia Pliny the Elder Karl Friedrich Theodor Mayhoff Lipsiae Teubner 1906",
+    "license_and_availability":  "Unpublished electronic edition",
+    "retrieval_date_utc":  "2026-12-16T19:46:00Z",
+    "upstream_full_file_sha256":  "113b3df1fa7efe9fbb337fac01aec07cee474ca533386c1b6f3332fd34251c37",
+    "local_relative_path":  "controls/pliny_nh20_latin_excerpt.txt",
+    "content_sha256":  "8b77da9b09fca7e645ad74ec65fbd674c35dc996d2ca37b63f4310dc7ff61884",
+    "word_count":  3500,
+    "line_count":  292,
+    "normalization_rules":  [
+                                "Excluded TEI \u003cnote\u003e editorial apparatus and XML markup.",
+                                "Lowercased classical Latin orthography, mapped j-\u003ei and v-\u003eu, stripped non-[a-z] punctuation.",
+                                "Excluded standalone Roman numeral tokens so plaintext consists purely of 23-letter classical Latin lexicon."
+                            ]
+}

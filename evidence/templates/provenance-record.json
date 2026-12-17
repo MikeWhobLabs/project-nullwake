@@ -1,0 +1,31 @@
+{
+  "record_id": "EVD-TEMPLATE-000",
+  "schema_version": "1.0.0",
+  "title": "Template only — replace with acquired source metadata",
+  "evidence_class": "documented_observation",
+  "confidence": "unknown",
+  "uncertainty": {
+    "absolute": null,
+    "relative": null,
+    "notes": "Populate when a real measurement exists."
+  },
+  "source": {
+    "source_id": null,
+    "citation": null,
+    "url": null,
+    "accessed_date": null,
+    "license": null,
+    "language": null
+  },
+  "spatiotemporal": {
+    "location_description": null,
+    "coordinate_frame": null,
+    "time_description": null,
+    "time_uncertainty_notes": null
+  },
+  "original_wording": null,
+  "transformation_history": [],
+  "notes": "Do not invent historical measurements. Leave fields null until sources are acquired.",
+  "case_id": "CASE-001",
+  "held_out": false
+}

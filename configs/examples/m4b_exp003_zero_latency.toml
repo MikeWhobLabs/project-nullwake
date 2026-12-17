@@ -1,0 +1,83 @@
+# M4B Exp003: Zero configured latency still respects snapshot barrier (effective +1s).
+
+schema_version = "1.0.0"
+experiment_id = "m4b-exp003-zero-latency"
+assumptions = [
+  "Configured latency 0; engine bumps delivery to send+1 (ADR-0009).",
+]
+on_agent_policy_failure = "abort_experiment"
+
+[communication]
+enabled = true
+default_latency_seconds = 0
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 30
+time_step_seconds = 10
+seed = 42
+
+[environment]
+ambient_temperature_c = -20.0
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic ambient."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 5.0
+elevation_m = 100.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Domain 100m x 100m."
+
+[[agents]]
+agent_id = "agent-a"
+initial_x_m = 10.0
+initial_y_m = 10.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.policy]
+kind = "informant"
+policy_id = "informant"
+policy_version = "1.0.0"
+known_x_m = 60.0
+known_y_m = 20.0
+recipient_id = "agent-b"
+first_decision_unix_seconds = 0
+schedule_decision_on_completion = false
+
+[[agents]]
+agent_id = "agent-b"
+initial_x_m = 80.0
+initial_y_m = 80.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.policy]
+kind = "location_informed"
+policy_id = "location_informed"
+policy_version = "1.0.0"
+goal_tolerance_m = 0.0
+first_decision_unix_seconds = 0
+schedule_decision_on_completion = true
+
+[metadata]
+description = "M4B Exp003: zero-latency snapshot barrier"
+tags = ["m4b", "exp003", "barrier"]

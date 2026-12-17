@@ -1,0 +1,21 @@
+Project Nullwake
+Copyright 2026 MikeWhob Labs LLC
+
+This product includes original software and research documentation developed
+by MikeWhob Labs LLC and licensed under the Apache License, Version 2.0.
+
+Separate Research Attribution (Non-Software):
+The CASE-002 Voynich Manuscript mechanical text-generation investigation (M8A-M8E)
+evaluates an astronomical/mechanical rotating-wheel generation hypothesis
+proposed by Andy Funke. Attribution here recognizes the intellectual origin of
+that research hypothesis under investigation; it does not imply software
+ownership, coauthorship, endorsement by Andy Funke, or scientific confirmation
+of the hypothesis.
+
+Third-Party Materials:
+- Voynich Manuscript transcription excerpts under cases/CASE-002-VOYNICH/ are
+  redistributed from CC0 1.0 Public Domain Dedication sources published at
+  https://www.voynich.nu/ (see DATA_PROVENANCE.md and THIRD_PARTY_NOTICES.md).
+- Rust crate dependency license notices are listed in THIRD_PARTY_NOTICES.md.
+- All third-party datasets and historical source references retain their
+  respective provenance and license terms.

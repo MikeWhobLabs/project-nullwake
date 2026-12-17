@@ -1,0 +1,23 @@
+#=IVTFF Eva- 2.0
+# Synthetic M8E validation fixture witness W-SYNTH-P1 (zero historical Voynich data)
+<f900r> <! $Q=S0 $P=A $L=A $H=1>
+<f900r.1,@P0> daiin.chol.ol.dy.or.al
+<f901r> <! $Q=S1 $P=A $L=A $H=1>
+<f901r.1,@P0> daiin.chedy.qokedy.shol.chol.ol.dy.or
+<f901r.2,+P0> qokain.chedy.shedy.qokaiin.otey.okar.dy.dal
+<f901r.3,+P0> shol.ol.chedy.chedy.qokedy.otol.y?,[a:o].dar
+<f901v> <! $Q=S1 $P=B $L=A $H=1>
+<f901v.1,@P0> chol.qokedy.otedy.daiin.shol.ol.ar.al
+<f901v.2,+P0> qokain.chedy.qokeey.shedy.qokor.dy.dar.ol
+<f902r> <! $Q=S2 $P=C $L=A $H=1>
+<f902r.1,@P0> otedy.chedy.qokaiin.shol.daiin.chol.ol.ey
+<f902r.2,+P0> shol.qokedy.chedy.qokedy.otedy.al.or.dy
+<f902v> <! $Q=S2 $P=D $L=A $H=1>
+<f902v.1,@P0> daiin.ol.qokain.chedy.shedy.otey.dy.ar
+<f902v.2,+P0> qokedy.shol.chol.qokeey.okar.al.ol.or
+<f903r> <! $Q=S3 $P=E $L=B $H=2>
+<f903r.1,@P0> qokedy.qokedy.shedy.chedy.ol.ey.dy.ar
+<f903r.2,+P0> chedy.shedy.qokain.qokedy.otar.al.dy.or
+<f903v> <! $Q=S3 $P=F $L=B $H=2>
+<f903v.1,@P0> shedy.qokedy.chedy.ol.qokain.otol.dy.ey
+<f903v.2,+P0> qokedy.chedy.shedy.daiin.shol.ol.ar.dy

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use Project Nullwake in academic or computational research, please cite it using this metadata."
+title: "Project Nullwake: A Reproducible Computational Research Framework for Investigating Competing Hypotheses"
+type: software
+version: "0.1.0"
+date-released: "2026-12-16"
+license: Apache-2.0
+repository-code: "https://github.com/MikeWhobLabs/project-nullwake"
+authors:
+  - name: "MikeWhob Labs LLC"
+keywords:
+  - rust
+  - scientific-computing
+  - open-science
+  - reproducible-research
+  - simulation
+  - computational-research
+  - hypothesis-testing
+  - voynich-manuscript
+notes: >-
+  CASE-002 (Voynich Manuscript) investigates a rotating-wheel mechanical text-generation
+  hypothesis proposed by Andy Funke alongside null statistical and cipher baselines.
+  Scientific attribution does not imply coauthorship, software ownership, or endorsement.

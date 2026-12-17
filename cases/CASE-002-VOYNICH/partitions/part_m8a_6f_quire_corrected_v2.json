@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "partition_id": "part-m8a-6f-quire-corrected-v2",
+  "grouping_rule": "folio_level",
+  "corpus_catalog_digest": "9f498f46233878413603a20d4d2fdc6bfe395bb004230ed3124777444ff32888",
+  "partitions": {
+    "development": [
+      {
+        "unit_id": "f1r",
+        "group_key": "f1r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      },
+      {
+        "unit_id": "f1v",
+        "group_key": "f1v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      },
+      {
+        "unit_id": "f2r",
+        "group_key": "f2r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      },
+      {
+        "unit_id": "f2v",
+        "group_key": "f2v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      }
+    ],
+    "held_out": [
+      {
+        "unit_id": "f75r",
+        "group_key": "f75r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      },
+      {
+        "unit_id": "f76r",
+        "group_key": "f76r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "M8A corrected 2-way quire/language/scribe partition of the 6-folio infrastructure-validation fixture: development = Quire 1 (Q=A, Herbal gathering, Currier A, Davis Hand 1: f1r,f1v,f2r,f2v; f1r has $I=T layout within Herbal gathering); held_out = Quire 13 (Q=M, Biological gathering, Currier B, Davis Hand 2: f75r,f76r; f76r has $I=T layout within Biological gathering). Supersedes part-m7d-6f-section-v1 without mutating locked M7D artifacts; 3-way true section split requires corpus expansion."
+  ],
+  "partition_digest": "7f470233b4d34142462596b534f7712960e42c6cea4215d578b92cd5ab710ca4"
+}

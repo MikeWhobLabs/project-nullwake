@@ -1,0 +1,61 @@
+schema_version = "1.0.0"
+experiment_id = "bench-m5d-convection"
+assumptions = ["Matched M5D convection bench; not physiology."]
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 600
+time_step_seconds = 10
+seed = 42
+
+[environment]
+ambient_temperature_c = -10.0
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Bench ambient."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 5.0
+elevation_m = 100.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic flat."
+
+[[thermal_objects]]
+schema_version = "1.0.0"
+object_id = "ref-1"
+x_m = 50.0
+y_m = 50.0
+initial_temperature_c = 20.0
+mass_kg = 1.0
+specific_heat_j_per_kg_k = 900.0
+
+[thermal_objects.convection]
+enabled = true
+h_w_per_m2_k = 10.0
+area_m2 = 1.0
+
+[thermal_objects.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic thermal; not physiology."
+
+[metadata]
+description = "M5D bench convection"
+tags = ["m5d", "bench"]

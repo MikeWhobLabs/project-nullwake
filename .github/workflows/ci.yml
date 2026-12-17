@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust 1.96.0 toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.96.0"
+          components: rustfmt, clippy
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run workspace tests (locked)
+        run: cargo test --workspace --locked
+
+      - name: Build release CLI (locked)
+        run: cargo build --release --locked -p nullwake --bin nullwake
+
+      - name: Smoke test public CLI workflows (no private data required)
+        shell: bash
+        run: |
+          ./target/release/nullwake validate --config configs/examples/synthetic_agent_walk.toml
+          ./target/release/nullwake run --config configs/examples/synthetic_agent_walk.toml --output runs/ci-walk
+          ./target/release/nullwake replay --config runs/ci-walk/config.toml --output runs/ci-walk-replay
+          ./target/release/nullwake compare --left runs/ci-walk/result.json --right runs/ci-walk-replay/result.json
+          ./target/release/nullwake case list --cases-dir cases
+          ./target/release/nullwake voynich list-sources --case-dir cases/CASE-002-VOYNICH
+          ./target/release/nullwake voynich validate-corpus --case-dir cases/CASE-002-VOYNICH
+          ./target/release/nullwake voynich check-m8e-corpus \
+            --catalog cases/CASE-002-VOYNICH/m8e_evaluator_package/synthetic_fixture/corpus_catalog_synth_v1.json \
+            --partition cases/CASE-002-VOYNICH/m8e_evaluator_package/synthetic_fixture/part_synth_6f_3q_v1.json \
+            --exposure-inventory cases/CASE-002-VOYNICH/m8e_evaluator_package/evidence_exposure_inventory.json \
+            --primary-witness W-SYNTH-P1 \
+            --allow-synthetic-fixture
+          # Note: Full run-m8e-eval / verify-m8e-eval against frozen_model_package.json
+          # is omitted in public CI until Pliny NH 20 control redistribution rights are cleared.

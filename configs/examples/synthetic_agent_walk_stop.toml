@@ -1,0 +1,66 @@
+# M2 example 3: walk interrupted by stop.
+# Walk toward x=80 starts at t=0; stop at t=30 leaves agent partway.
+
+schema_version = "1.0.0"
+experiment_id = "synthetic-agent-walk-stop-001"
+assumptions = [
+  "stop interrupts active walk_to; agent remains at interrupt position.",
+]
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 120
+time_step_seconds = 10
+seed = 11
+
+[environment]
+ambient_temperature_c = -18.0
+wind_speed_m_s = 1.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic ambient field."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 5.0
+elevation_m = 100.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic flat domain 100m x 100m."
+
+[[agents]]
+agent_id = "hiker-1"
+initial_x_m = 10.0
+initial_y_m = 20.0
+initial_orientation_deg = 90.0
+walk_speed_m_s = 1.0
+
+[[agents.script]]
+action_id = "walk-east"
+at_unix_seconds = 0
+type = "walk_to"
+x_m = 80.0
+y_m = 20.0
+
+[[agents.script]]
+action_id = "stop-early"
+at_unix_seconds = 30
+type = "stop"
+
+[metadata]
+description = "Walk interrupted by stop at t=30s"
+tags = ["synthetic", "m2", "stop"]

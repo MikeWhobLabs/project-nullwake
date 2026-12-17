@@ -1,0 +1,15 @@
+/target/
+**/*.rs.bk
+.DS_Store
+Thumbs.db
+*.pdb
+/out/
+/runs/
+/tmp/
+/benches/out/
+*.exe
+!**/src/**
+dyatlov_simulation_project_plan.md
+.env
+.env.*
+!.env.example

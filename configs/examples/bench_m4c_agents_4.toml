@@ -1,0 +1,111 @@
+# Bench: 4 agent(s), one resource.
+experiment_id = "bench-m4c-agents-4"
+assumptions = ["Performance probe; not a threshold gate."]
+schema_version = "1.0.0"
+on_agent_policy_failure = "abort_experiment"
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 30
+time_step_seconds = 10
+seed = 42
+
+[environment]
+ambient_temperature_c = -20.0
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic ambient."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 5.0
+elevation_m = 100.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Domain 100m x 100m."
+
+[[resources]]
+resource_id = "cache-1"
+resource_type = "supply_cache"
+x_m = 50.0
+y_m = 50.0
+initial_quantity = 9
+quantity_unit = "ration"
+interaction_radius_m = 5.0
+observation_radius_m = 20.0
+
+
+[[agents]]
+agent_id = "agent-a"
+initial_x_m = 50.0
+initial_y_m = 50.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.policy]
+kind = "resource_seeker"
+resource_id = "cache-1"
+quantity = 1
+first_decision_unix_seconds = 0
+schedule_decision_on_completion = false
+
+[[agents]]
+agent_id = "agent-b"
+initial_x_m = 50.0
+initial_y_m = 50.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.policy]
+kind = "resource_seeker"
+resource_id = "cache-1"
+quantity = 1
+first_decision_unix_seconds = 0
+schedule_decision_on_completion = false
+
+[[agents]]
+agent_id = "agent-c"
+initial_x_m = 50.0
+initial_y_m = 50.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.policy]
+kind = "resource_seeker"
+resource_id = "cache-1"
+quantity = 1
+first_decision_unix_seconds = 0
+schedule_decision_on_completion = false
+
+[[agents]]
+agent_id = "agent-d"
+initial_x_m = 50.0
+initial_y_m = 50.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.policy]
+kind = "resource_seeker"
+resource_id = "cache-1"
+quantity = 1
+first_decision_unix_seconds = 0
+schedule_decision_on_completion = false
+
+[metadata]
+description = "M4C bench 4 agents"
+tags = ["m4c", "bench"]

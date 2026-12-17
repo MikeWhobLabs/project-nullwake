@@ -1,0 +1,85 @@
+# Factorial B: sensing only (no communication). Policies do not consume peer observations.
+
+schema_version = "1.0.0"
+experiment_id = "m4b-exp006-factorial-b"
+assumptions = ["Sensing enabled but informant/location_informed policies ignore peers."]
+on_agent_policy_failure = "abort_experiment"
+
+[communication]
+enabled = false
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 120
+time_step_seconds = 10
+seed = 42
+
+[environment]
+ambient_temperature_c = -20.0
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 5.0
+elevation_m = 100.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Domain 100m."
+
+[[agents]]
+agent_id = "agent-a"
+initial_x_m = 5.0
+initial_y_m = 5.0
+walk_speed_m_s = 1.0
+
+[agents.sensing]
+enabled = true
+radius_m = 50.0
+
+[agents.policy]
+kind = "informant"
+policy_id = "informant"
+policy_version = "1.0.0"
+known_x_m = 60.0
+known_y_m = 20.0
+recipient_id = "agent-b"
+first_decision_unix_seconds = 0
+
+[[agents]]
+agent_id = "agent-b"
+initial_x_m = 10.0
+initial_y_m = 10.0
+walk_speed_m_s = 1.0
+
+[agents.sensing]
+enabled = true
+radius_m = 50.0
+
+[agents.policy]
+kind = "location_informed"
+policy_id = "location_informed"
+policy_version = "1.0.0"
+goal_tolerance_m = 0.0
+first_decision_unix_seconds = 0
+schedule_decision_on_completion = true
+
+[metadata]
+description = "Factorial B: sensing only"
+tags = ["m4b", "factorial", "b"]

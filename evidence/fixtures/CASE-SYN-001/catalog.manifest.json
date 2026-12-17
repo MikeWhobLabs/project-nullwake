@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_digest": "3de6740ca020f757ca13510fd608d9bfd8309e67c05cf28daa4a55797c8054ce",
+  "source_count": 11,
+  "evidence_count": 14,
+  "claim_count": 9,
+  "edge_count": 18,
+  "integrity_note": "Content digests establish integrity against a known digest only. They do not establish authenticity, authorship, or evidentiary credibility. No authenticated trust root is configured for M6A synthetic catalogs unless trust_root is explicitly set by an external process."
+}

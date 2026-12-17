@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "partition_id": "part-m8e-synth-6f-3q-v1",
+  "grouping_rule": "folio_level",
+  "corpus_catalog_digest": "840b7a5931b2d2bc2443c72500d10d4baa43544ac32471152e75f82e83f5db12",
+  "partitions": {
+    "development": [
+      {
+        "unit_id": "f900r",
+        "group_key": "SYNTH-Q0",
+        "witness_ids": [
+          "W-SYNTH-P1",
+          "W-SYNTH-P2"
+        ],
+        "declared_groups": {
+          "quire": "SYNTH-Q0"
+        }
+      }
+    ],
+    "held_out": [
+      {
+        "unit_id": "f901r",
+        "group_key": "SYNTH-Q1",
+        "witness_ids": [
+          "W-SYNTH-P1",
+          "W-SYNTH-P2"
+        ],
+        "declared_groups": {
+          "quire": "SYNTH-Q1"
+        }
+      },
+      {
+        "unit_id": "f901v",
+        "group_key": "SYNTH-Q1",
+        "witness_ids": [
+          "W-SYNTH-P1",
+          "W-SYNTH-P2"
+        ],
+        "declared_groups": {
+          "quire": "SYNTH-Q1"
+        }
+      },
+      {
+        "unit_id": "f902r",
+        "group_key": "SYNTH-Q2",
+        "witness_ids": [
+          "W-SYNTH-P1",
+          "W-SYNTH-P2"
+        ],
+        "declared_groups": {
+          "quire": "SYNTH-Q2"
+        }
+      },
+      {
+        "unit_id": "f902v",
+        "group_key": "SYNTH-Q2",
+        "witness_ids": [
+          "W-SYNTH-P1",
+          "W-SYNTH-P2"
+        ],
+        "declared_groups": {
+          "quire": "SYNTH-Q2"
+        }
+      },
+      {
+        "unit_id": "f903r",
+        "group_key": "SYNTH-Q3",
+        "witness_ids": [
+          "W-SYNTH-P1",
+          "W-SYNTH-P2"
+        ],
+        "declared_groups": {
+          "quire": "SYNTH-Q3"
+        }
+      },
+      {
+        "unit_id": "f903v",
+        "group_key": "SYNTH-Q3",
+        "witness_ids": [
+          "W-SYNTH-P1",
+          "W-SYNTH-P2"
+        ],
+        "declared_groups": {
+          "quire": "SYNTH-Q3"
+        }
+      }
+    ]
+  },
+  "notes": [
+    "M8E synthetic validation fixture (zero historical Voynich manuscript folios)."
+  ],
+  "enforced_groupings": [
+    "folio",
+    "quire"
+  ],
+  "partition_digest": "4980295c514710c8d8609e05ed96618fd615442740b8bfd4bb03d602f730bcbe"
+}

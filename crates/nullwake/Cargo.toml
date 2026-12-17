@@ -1,0 +1,53 @@
+[package]
+name = "nullwake"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "CLI for Project Nullwake reproducible investigative research framework"
+publish = false
+
+[[bin]]
+name = "nullwake"
+path = "src/main.rs"
+
+[features]
+default = []
+live-inference = ["nullwake-sim/live-inference"]
+# Requires external Pliny Naturalis Historia Book 20 plaintext control (excluded from public v0.1.0 pending clearance).
+pliny-external-control = []
+
+[dependencies]
+nullwake-sim = { workspace = true }
+nullwake-research = { workspace = true }
+nullwake-voynich = { workspace = true }
+clap = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[test]]
+name = "voynich_cli_m8c"
+path = "tests/voynich_cli_m8c.rs"
+required-features = ["pliny-external-control"]
+
+[[test]]
+name = "voynich_cli_m8d"
+path = "tests/voynich_cli_m8d.rs"
+required-features = ["pliny-external-control"]
+
+[[test]]
+name = "voynich_cli_m8d1"
+path = "tests/voynich_cli_m8d1.rs"
+required-features = ["pliny-external-control"]
+
+[[test]]
+name = "voynich_cli_m8e"
+path = "tests/voynich_cli_m8e.rs"
+required-features = ["pliny-external-control"]
+
+[lints]
+workspace = true

@@ -1,0 +1,1278 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "partition_id": "part-m8b-80f-quire-section-v1",
+  "grouping_rule": "folio_level",
+  "corpus_catalog_digest": "e102ecf46601981e46e4e92fe45fe61b795cdc59f828ac6a1ad5f7dedbaf0ed1",
+  "partitions": {
+    "development": [
+      {
+        "unit_id": "f1r",
+        "group_key": "f1r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f1r",
+          "bifolium": "Q1-B1",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f1v",
+        "group_key": "f1v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f1v",
+          "bifolium": "Q1-B1",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f2r",
+        "group_key": "f2r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f2r",
+          "bifolium": "Q1-B2",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f2v",
+        "group_key": "f2v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f2v",
+          "bifolium": "Q1-B2",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f3r",
+        "group_key": "f3r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f3r",
+          "bifolium": "Q1-B3",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f3v",
+        "group_key": "f3v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f3v",
+          "bifolium": "Q1-B3",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f4r",
+        "group_key": "f4r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f4r",
+          "bifolium": "Q1-B4",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f4v",
+        "group_key": "f4v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f4v",
+          "bifolium": "Q1-B4",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f5r",
+        "group_key": "f5r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f5r",
+          "bifolium": "Q1-B4",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f5v",
+        "group_key": "f5v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f5v",
+          "bifolium": "Q1-B4",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f6r",
+        "group_key": "f6r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f6r",
+          "bifolium": "Q1-B3",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f6v",
+        "group_key": "f6v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f6v",
+          "bifolium": "Q1-B3",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f7r",
+        "group_key": "f7r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f7r",
+          "bifolium": "Q1-B2",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f7v",
+        "group_key": "f7v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f7v",
+          "bifolium": "Q1-B2",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f8r",
+        "group_key": "f8r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f8r",
+          "bifolium": "Q1-B1",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f8v",
+        "group_key": "f8v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f8v",
+          "bifolium": "Q1-B1",
+          "quire": "Q1",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f41r",
+        "group_key": "f41r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f41r",
+          "bifolium": "Q6-B1",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f41v",
+        "group_key": "f41v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f41v",
+          "bifolium": "Q6-B1",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f42r",
+        "group_key": "f42r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f42r",
+          "bifolium": "Q6-B2",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f42v",
+        "group_key": "f42v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f42v",
+          "bifolium": "Q6-B2",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f43r",
+        "group_key": "f43r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f43r",
+          "bifolium": "Q6-B3",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f43v",
+        "group_key": "f43v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f43v",
+          "bifolium": "Q6-B3",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f44r",
+        "group_key": "f44r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f44r",
+          "bifolium": "Q6-B4",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f44v",
+        "group_key": "f44v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f44v",
+          "bifolium": "Q6-B4",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f45r",
+        "group_key": "f45r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f45r",
+          "bifolium": "Q6-B4",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f45v",
+        "group_key": "f45v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f45v",
+          "bifolium": "Q6-B4",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f46r",
+        "group_key": "f46r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f46r",
+          "bifolium": "Q6-B3",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f46v",
+        "group_key": "f46v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f46v",
+          "bifolium": "Q6-B3",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f47r",
+        "group_key": "f47r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f47r",
+          "bifolium": "Q6-B2",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f47v",
+        "group_key": "f47v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f47v",
+          "bifolium": "Q6-B2",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f48r",
+        "group_key": "f48r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f48r",
+          "bifolium": "Q6-B1",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f48v",
+        "group_key": "f48v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f48v",
+          "bifolium": "Q6-B1",
+          "quire": "Q6",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f93r",
+        "group_key": "f93r",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f93r",
+          "bifolium": "Q17-B1",
+          "quire": "Q17",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f93v",
+        "group_key": "f93v",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f93v",
+          "bifolium": "Q17-B1",
+          "quire": "Q17",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f94r",
+        "group_key": "f94r",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f94r",
+          "bifolium": "Q17-B2",
+          "quire": "Q17",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f94v",
+        "group_key": "f94v",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f94v",
+          "bifolium": "Q17-B2",
+          "quire": "Q17",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f95r1",
+        "group_key": "f95r1",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f95r1",
+          "bifolium": "Q17-B2",
+          "quire": "Q17",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f95r2",
+        "group_key": "f95r2",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f95r2",
+          "bifolium": "Q17-B2",
+          "quire": "Q17",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f95v1",
+        "group_key": "f95v1",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f95v1",
+          "bifolium": "Q17-B2",
+          "quire": "Q17",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f95v2",
+        "group_key": "f95v2",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f95v2",
+          "bifolium": "Q17-B2",
+          "quire": "Q17",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f96r",
+        "group_key": "f96r",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f96r",
+          "bifolium": "Q17-B1",
+          "quire": "Q17",
+          "section": "herbal"
+        }
+      },
+      {
+        "unit_id": "f96v",
+        "group_key": "f96v",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f96v",
+          "bifolium": "Q17-B1",
+          "quire": "Q17",
+          "section": "herbal"
+        }
+      }
+    ],
+    "validation": [
+      {
+        "unit_id": "f71r",
+        "group_key": "f71r",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f71r",
+          "bifolium": "Q11-B1",
+          "quire": "Q11",
+          "section": "astrological"
+        }
+      },
+      {
+        "unit_id": "f71v",
+        "group_key": "f71v",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f71v",
+          "bifolium": "Q11-B1",
+          "quire": "Q11",
+          "section": "astrological"
+        }
+      },
+      {
+        "unit_id": "f72r1",
+        "group_key": "f72r1",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f72r1",
+          "bifolium": "Q11-B1",
+          "quire": "Q11",
+          "section": "astrological"
+        }
+      },
+      {
+        "unit_id": "f72r2",
+        "group_key": "f72r2",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f72r2",
+          "bifolium": "Q11-B1",
+          "quire": "Q11",
+          "section": "astrological"
+        }
+      },
+      {
+        "unit_id": "f72r3",
+        "group_key": "f72r3",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f72r3",
+          "bifolium": "Q11-B1",
+          "quire": "Q11",
+          "section": "astrological"
+        }
+      },
+      {
+        "unit_id": "f72v1",
+        "group_key": "f72v1",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f72v1",
+          "bifolium": "Q11-B1",
+          "quire": "Q11",
+          "section": "astrological"
+        }
+      },
+      {
+        "unit_id": "f72v2",
+        "group_key": "f72v2",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f72v2",
+          "bifolium": "Q11-B1",
+          "quire": "Q11",
+          "section": "astrological"
+        }
+      },
+      {
+        "unit_id": "f72v3",
+        "group_key": "f72v3",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f72v3",
+          "bifolium": "Q11-B1",
+          "quire": "Q11",
+          "section": "astrological"
+        }
+      },
+      {
+        "unit_id": "f99r",
+        "group_key": "f99r",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f99r",
+          "bifolium": "Q19-B1",
+          "quire": "Q19",
+          "section": "pharmaceutical"
+        }
+      },
+      {
+        "unit_id": "f99v",
+        "group_key": "f99v",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f99v",
+          "bifolium": "Q19-B1",
+          "quire": "Q19",
+          "section": "pharmaceutical"
+        }
+      },
+      {
+        "unit_id": "f100r",
+        "group_key": "f100r",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f100r",
+          "bifolium": "Q19-B2",
+          "quire": "Q19",
+          "section": "pharmaceutical"
+        }
+      },
+      {
+        "unit_id": "f100v",
+        "group_key": "f100v",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f100v",
+          "bifolium": "Q19-B2",
+          "quire": "Q19",
+          "section": "pharmaceutical"
+        }
+      },
+      {
+        "unit_id": "f101r",
+        "group_key": "f101r",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f101r",
+          "bifolium": "Q19-B2",
+          "quire": "Q19",
+          "section": "pharmaceutical"
+        }
+      },
+      {
+        "unit_id": "f101v",
+        "group_key": "f101v",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f101v",
+          "bifolium": "Q19-B2",
+          "quire": "Q19",
+          "section": "pharmaceutical"
+        }
+      },
+      {
+        "unit_id": "f102r1",
+        "group_key": "f102r1",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f102r1",
+          "bifolium": "Q19-B1",
+          "quire": "Q19",
+          "section": "pharmaceutical"
+        }
+      },
+      {
+        "unit_id": "f102r2",
+        "group_key": "f102r2",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f102r2",
+          "bifolium": "Q19-B1",
+          "quire": "Q19",
+          "section": "pharmaceutical"
+        }
+      },
+      {
+        "unit_id": "f102v1",
+        "group_key": "f102v1",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f102v1",
+          "bifolium": "Q19-B1",
+          "quire": "Q19",
+          "section": "pharmaceutical"
+        }
+      },
+      {
+        "unit_id": "f102v2",
+        "group_key": "f102v2",
+        "witness_ids": [
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f102v2",
+          "bifolium": "Q19-B1",
+          "quire": "Q19",
+          "section": "pharmaceutical"
+        }
+      }
+    ],
+    "held_out": [
+      {
+        "unit_id": "f75r",
+        "group_key": "f75r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f75r",
+          "bifolium": "Q13-B1",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f75v",
+        "group_key": "f75v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f75v",
+          "bifolium": "Q13-B1",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f76r",
+        "group_key": "f76r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f76r",
+          "bifolium": "Q13-B2",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f76v",
+        "group_key": "f76v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f76v",
+          "bifolium": "Q13-B2",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f77r",
+        "group_key": "f77r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f77r",
+          "bifolium": "Q13-B3",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f77v",
+        "group_key": "f77v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f77v",
+          "bifolium": "Q13-B3",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f78r",
+        "group_key": "f78r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f78r",
+          "bifolium": "Q13-B4",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f78v",
+        "group_key": "f78v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f78v",
+          "bifolium": "Q13-B4",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f79r",
+        "group_key": "f79r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f79r",
+          "bifolium": "Q13-B5",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f79v",
+        "group_key": "f79v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f79v",
+          "bifolium": "Q13-B5",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f80r",
+        "group_key": "f80r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f80r",
+          "bifolium": "Q13-B5",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f80v",
+        "group_key": "f80v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f80v",
+          "bifolium": "Q13-B5",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f81r",
+        "group_key": "f81r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f81r",
+          "bifolium": "Q13-B4",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f81v",
+        "group_key": "f81v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f81v",
+          "bifolium": "Q13-B4",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f82r",
+        "group_key": "f82r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f82r",
+          "bifolium": "Q13-B3",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f82v",
+        "group_key": "f82v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f82v",
+          "bifolium": "Q13-B3",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f83r",
+        "group_key": "f83r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f83r",
+          "bifolium": "Q13-B2",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f83v",
+        "group_key": "f83v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f83v",
+          "bifolium": "Q13-B2",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f84r",
+        "group_key": "f84r",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f84r",
+          "bifolium": "Q13-B1",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      },
+      {
+        "unit_id": "f84v",
+        "group_key": "f84v",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ],
+        "declared_groups": {
+          "folio": "f84v",
+          "bifolium": "Q13-B1",
+          "quire": "Q13",
+          "section": "biological"
+        }
+      }
+    ]
+  },
+  "notes": [
+    "M8B stratified 80-folio 6-quire partition enforcing folio, bifolium, quire, and codicological section disjointness: development=Herbal (Q1+Q6+Q17, 42 folios, 10 bifolia); validation=Pharmaceutical+Astrological (Q19+Q11, 18 folios, 3 bifolia); held_out=Biological (Q13, 20 folios, 5 bifolia)."
+  ],
+  "enforced_groupings": [
+    "folio",
+    "bifolium",
+    "quire",
+    "section"
+  ],
+  "unknown_group_policy": "reject_unknown",
+  "partition_digest": "0c207222639893f8860a883027d839dd44e4bfb5162b1189094ad1ca872555c9"
+}

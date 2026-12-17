@@ -1,0 +1,58 @@
+# Experiment 002: Already at destination — no unnecessary movement.
+
+schema_version = "1.0.0"
+experiment_id = "m3a-exp002-already-at-goal"
+assumptions = ["Start equals goal; policy must not walk."]
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 60
+time_step_seconds = 10
+seed = 1
+
+[environment]
+ambient_temperature_c = -10.0
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 5.0
+elevation_m = 0.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic."
+
+[[agents]]
+agent_id = "hiker-1"
+initial_x_m = 25.0
+initial_y_m = 25.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.policy]
+kind = "goal_seek"
+goal_x_m = 25.0
+goal_y_m = 25.0
+goal_tolerance_m = 0.0
+first_decision_unix_seconds = 0
+
+[metadata]
+description = "M3A Experiment 002: already at goal"
+tags = ["m3a", "exp002"]

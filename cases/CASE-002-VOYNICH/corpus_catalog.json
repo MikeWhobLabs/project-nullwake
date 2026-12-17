@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "corpus_id": "VOYNICH-M7B-PILOT-6F",
+  "title": "Voynich Manuscript M7B Six-Folio Multi-Witness Evidence Package",
+  "folios": {
+    "f1r": {
+      "folio_id": "f1r",
+      "section": "text_only",
+      "quire": "A",
+      "currier_language_tag": "A",
+      "davis_hand_tag": "1",
+      "beinecke_reference_url": "https://collections.library.yale.edu/catalog/2002046",
+      "interpretive_metadata_note": "Section ($I=T), Currier Language ($L=A), and Davis Hand ($H=1) tags follow IVTFF 2.0 scholarly metadata conventions and are interpretive classifications, not raw physical observations."
+    },
+    "f1v": {
+      "folio_id": "f1v",
+      "section": "herbal",
+      "quire": "A",
+      "currier_language_tag": "A",
+      "davis_hand_tag": "1",
+      "beinecke_reference_url": "https://collections.library.yale.edu/catalog/2002046",
+      "interpretive_metadata_note": "Section ($I=H), Currier Language ($L=A), and Davis Hand ($H=1) tags follow IVTFF 2.0 scholarly metadata conventions and are interpretive classifications, not raw physical observations."
+    },
+    "f2r": {
+      "folio_id": "f2r",
+      "section": "herbal",
+      "quire": "A",
+      "currier_language_tag": "A",
+      "davis_hand_tag": "1",
+      "beinecke_reference_url": "https://collections.library.yale.edu/catalog/2002046",
+      "interpretive_metadata_note": "Section ($I=H), Currier Language ($L=A), and Davis Hand ($H=1) tags follow IVTFF 2.0 scholarly metadata conventions and are interpretive classifications, not raw physical observations."
+    },
+    "f2v": {
+      "folio_id": "f2v",
+      "section": "herbal",
+      "quire": "A",
+      "currier_language_tag": "A",
+      "davis_hand_tag": "1",
+      "beinecke_reference_url": "https://collections.library.yale.edu/catalog/2002046",
+      "interpretive_metadata_note": "Section ($I=H), Currier Language ($L=A), and Davis Hand ($H=1) tags follow IVTFF 2.0 scholarly metadata conventions and are interpretive classifications, not raw physical observations."
+    },
+    "f75r": {
+      "folio_id": "f75r",
+      "section": "biological",
+      "quire": "M",
+      "currier_language_tag": "B",
+      "davis_hand_tag": "2",
+      "beinecke_reference_url": "https://collections.library.yale.edu/catalog/2002046",
+      "interpretive_metadata_note": "Section ($I=B), Currier Language ($L=B), and Davis Hand ($H=2) tags follow IVTFF 2.0 scholarly metadata conventions and are interpretive classifications, not raw physical observations."
+    },
+    "f76r": {
+      "folio_id": "f76r",
+      "section": "text_only",
+      "quire": "M",
+      "currier_language_tag": "B",
+      "davis_hand_tag": "2",
+      "beinecke_reference_url": "https://collections.library.yale.edu/catalog/2002046",
+      "interpretive_metadata_note": "Section ($I=T), Currier Language ($L=B), and Davis Hand ($H=2) tags follow IVTFF 2.0 scholarly metadata conventions and are interpretive classifications, not raw physical observations."
+    }
+  },
+  "sources": {
+    "SRC-BEINECKE-MS408": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-BEINECKE-MS408",
+      "title": "Yale University Beinecke Rare Book & Manuscript Library MS 408 (Voynich Manuscript Digital Facsimile)",
+      "kind": "primary_manuscript_facsimile",
+      "source_url": "https://collections.library.yale.edu/catalog/2002046",
+      "publisher_or_maintainer": "Yale University Library (Beinecke Rare Book & Manuscript Library)",
+      "retrieval_date_utc": "2026-12-16T00:00:00Z",
+      "version_or_revision": "Beinecke Digital Collections catalog record 2002046",
+      "license_status": "public_domain",
+      "license_or_usage_conditions": "15th-century manuscript (Beinecke MS 408) in the public domain; reference catalog URL only (full scan images not mirrored locally).",
+      "excerpt_folio_scope": ["f1r", "f1v", "f2r", "f2v", "f75r", "f76r"],
+      "known_uncertainties": [
+        "Physical folio scans are referenced via Yale Digital Collections rather than archived locally in M7B."
+      ],
+      "provenance_limitations": [
+        "No local scan image byte digest verified in M7B; transcriptions rely on published scholarly transliteration witnesses."
+      ]
+    },
+    "SRC-VOYNICHNU-ZL3B": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-VOYNICHNU-ZL3B",
+      "title": "Zandbergen-Landini (ZL) Voynich Transliteration v3b (6-folio IVTFF 2.0 excerpt)",
+      "kind": "transcription_excerpt",
+      "source_url": "https://www.voynich.nu/data/ZL3b-n.txt",
+      "publisher_or_maintainer": "Rene Zandbergen / voynich.nu",
+      "retrieval_date_utc": "2026-12-16T16:50:00Z",
+      "version_or_revision": "Version 3b of 13/05/2025 (Last-Modified: Thu, 05 Jun 2025 00:03:05 GMT)",
+      "license_status": "cc0_public_domain_dedication",
+      "license_or_usage_conditions": "Creative Commons CC0 1.0 Public Domain Dedication per https://www.voynich.nu/roadmap.html#cop (acknowledgement requested).",
+      "local_relative_path": "sources/raw/ZL3b-n_excerpt_m7b.ivtff.txt",
+      "content_sha256": "631c78d71353f630f305dd8bdce349c72aa9278d0ca5d1580251bacbcce539c0",
+      "upstream_full_file_sha256": "bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc",
+      "excerpt_folio_scope": ["f1r", "f1v", "f2r", "f2v", "f75r", "f76r"],
+      "transcription_conventions": "EVA alphabet with IVTFF 2.0 locus/uncertainty markers ([alt:alt], ?, ',', {...}, @nnn;, <!...>)",
+      "known_uncertainties": [
+        "Preserves explicit alternative glyph readings [a:b], uncertain glyphs '?', uncertain word spaces ',', and rare glyph codes @nnn;."
+      ],
+      "provenance_limitations": [
+        "Local file is a verbatim 6-folio excerpt (CRLF normalized to LF at extraction); updated from EVMT project per file header."
+      ]
+    },
+    "SRC-VOYNICHNU-IT2A": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-VOYNICHNU-IT2A",
+      "title": "Takeshi Takahashi Transliteration via Stolfi Interlinear (IT2a-n, 6-folio IVTFF 2.0 excerpt)",
+      "kind": "transcription_excerpt",
+      "source_url": "https://www.voynich.nu/data/IT2a-n.txt",
+      "publisher_or_maintainer": "Rene Zandbergen / voynich.nu (transcribed by Takeshi Takahashi; extracted from Jorge Stolfi 1999 interlinear)",
+      "retrieval_date_utc": "2026-12-16T16:50:00Z",
+      "version_or_revision": "IVTFF v2a of 02/02/2023 modified 25/06/2025 (Last-Modified: Wed, 25 Jun 2025 07:09:22 GMT)",
+      "license_status": "cc0_public_domain_dedication",
+      "license_or_usage_conditions": "Creative Commons CC0 1.0 Public Domain Dedication per https://www.voynich.nu/roadmap.html#cop (acknowledgement requested).",
+      "local_relative_path": "sources/raw/IT2a-n_excerpt_m7b.ivtff.txt",
+      "content_sha256": "59f20b272a8e3900ca8a80dad345dbb01666a937f0510d1ee204a77b72543400",
+      "upstream_full_file_sha256": "7f27a8b0feed8f6de0a99900df6bf912dd1d295c38e5f830bac8b41c3f536fb5",
+      "excerpt_folio_scope": ["f1r", "f1v", "f2r", "f2v", "f75r", "f76r"],
+      "transcription_conventions": "Basic lowercase EVA (EvaT) in IVTFF 2.0 format; omits some alternative-reading brackets present in ZL.",
+      "known_uncertainties": [
+        "Uses '?' for unreadable glyphs; extracted from LSI_ivtff_0d.txt and reformatted to IVTFF 2.0."
+      ],
+      "provenance_limitations": [
+        "Local file is a verbatim 6-folio excerpt; shares Takahashi 1999 underlying transcription with VT0e-n."
+      ]
+    },
+    "SRC-VOYNICHNU-VT0E": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-VOYNICHNU-VT0E",
+      "title": "Takeshi Takahashi Transliteration via voynichese.com (VT0e-n, 6-folio IVTFF 2.0 excerpt)",
+      "kind": "transcription_excerpt",
+      "source_url": "https://www.voynich.nu/data/VT0e-n.txt",
+      "publisher_or_maintainer": "Rene Zandbergen / voynich.nu (from voynichese.com distribution of Takahashi)",
+      "retrieval_date_utc": "2026-12-16T16:50:00Z",
+      "version_or_revision": "IVTFF EvaT 2.0 D 4 (Last-Modified: Wed, 25 Jun 2025 07:09:41 GMT)",
+      "license_status": "cc0_public_domain_dedication",
+      "license_or_usage_conditions": "Creative Commons CC0 1.0 Public Domain Dedication per https://www.voynich.nu/roadmap.html#cop (acknowledgement requested).",
+      "local_relative_path": "sources/raw/VT0e-n_excerpt_m7b.ivtff.txt",
+      "content_sha256": "4252a9baa5c592cb0eb199083d93c147d4a150b7d1484a9ce07fc047d2c00cab",
+      "upstream_full_file_sha256": "e13ba5e073cae54722bc095db8eb9a1aa9c7105f45a70f66a0aad236077f2426",
+      "excerpt_folio_scope": ["f1r", "f1v", "f2r", "f2v", "f75r", "f76r"],
+      "transcription_conventions": "Basic lowercase EVA (EvaT) in IVTFF 2.0 format; strips paragraph tags and differs from IT2a-n mainly on unreadable characters per 000_README.txt.",
+      "known_uncertainties": [
+        "NOT an independent witness from IT2a-n: both derive from Takeshi Takahashi's transcription."
+      ],
+      "provenance_limitations": [
+        "Included explicitly as a negative control / derivative-lineage witness to verify non-conflation with independent witnesses."
+      ]
+    },
+    "SRC-VOYNICHNU-CD2A": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-VOYNICHNU-CD2A",
+      "title": "Currier-D'Imperio Voynich Transliteration (CD2a-n, 6-folio IVTFF 2.0 excerpt)",
+      "kind": "transcription_excerpt",
+      "source_url": "https://www.voynich.nu/data/CD2a-n.txt",
+      "publisher_or_maintainer": "Rene Zandbergen / voynich.nu (converted from Prescott Currier / Mary D'Imperio voynich.orig)",
+      "retrieval_date_utc": "2026-12-16T16:50:00Z",
+      "version_or_revision": "IVTFF v2a of 02/02/2023 (Last-Modified: Sat, 04 Nov 2023 02:02:13 GMT)",
+      "license_status": "cc0_public_domain_dedication",
+      "license_or_usage_conditions": "Creative Commons CC0 1.0 Public Domain Dedication per https://www.voynich.nu/roadmap.html#cop (acknowledgement requested).",
+      "local_relative_path": "sources/raw/CD2a-n_excerpt_m7b.ivtff.txt",
+      "content_sha256": "06992a43d8897b4cc100eb3d8d10a8f48730c08632590931749a3542eaafb28a",
+      "upstream_full_file_sha256": "edc18e6de699c50d575925d4f469685ccbbe22c9755b9b8a3b002f83253cbde5",
+      "excerpt_folio_scope": ["f1r", "f1v", "f2r", "f2v", "f75r", "f76r"],
+      "transcription_conventions": "Currier alphanumeric alphabet (A-Z, 0-9) mapped into IVTFF 2.0 locus layout.",
+      "known_uncertainties": [
+        "Historical 1970s punchcard transcription; uses '?' for unreadable glyphs and omits some lines present in ZL3b-n (e.g., f2v and f75r)."
+      ],
+      "provenance_limitations": [
+        "Converted from historical voynich.orig file into IVTFF 2.0; page/locus layout tags were harmonized to IVTFF conventions."
+      ]
+    }
+  },
+  "witnesses": {
+    "W-ZL3B": {
+      "schema_version": "1.0.0",
+      "witness_id": "W-ZL3B",
+      "display_name": "Zandbergen-Landini (ZL3b-n)",
+      "transcriber_attribution": "Rene Zandbergen & Gabriel Landini",
+      "source_id": "SRC-VOYNICHNU-ZL3B",
+      "alphabet": "eva",
+      "file_format": "ivtff20",
+      "lineage": {
+        "independence_kind": "independent_primary",
+        "parent_witness_ids": [],
+        "lineage_basis": "Independent EVA transcription compiled and curated by Zandbergen & Landini from manuscript scans/EVMT.",
+        "derivation_operations": []
+      },
+      "ivtff_header_alphabet_code": "Eva-",
+      "covered_folios": ["f1r", "f1v", "f2r", "f2v", "f75r", "f76r"],
+      "known_uncertainties": [
+        "Contains explicit [alt:alt] ambiguities, '?' glyphs, ',' uncertain spaces, and inline <!...> notes."
+      ]
+    },
+    "W-IT2A": {
+      "schema_version": "1.0.0",
+      "witness_id": "W-IT2A",
+      "display_name": "Takeshi Takahashi via Stolfi Interlinear (IT2a-n)",
+      "transcriber_attribution": "Takeshi Takahashi (reformatted from Jorge Stolfi 1999 interlinear)",
+      "source_id": "SRC-VOYNICHNU-IT2A",
+      "alphabet": "eva_basic",
+      "file_format": "ivtff20",
+      "lineage": {
+        "independence_kind": "independent_primary",
+        "parent_witness_ids": [],
+        "lineage_basis": "Independent direct transcription by Takeshi Takahashi (1999), distinct from ZL and Currier.",
+        "derivation_operations": []
+      },
+      "ivtff_header_alphabet_code": "EvaT",
+      "covered_folios": ["f1r", "f1v", "f2r", "f2v", "f75r", "f76r"],
+      "known_uncertainties": [
+        "Basic EVA only; some ambiguous ligatures and alternative readings are resolved into single basic EVA guesses or '?'."
+      ]
+    },
+    "W-VT0E": {
+      "schema_version": "1.0.0",
+      "witness_id": "W-VT0E",
+      "display_name": "Takeshi Takahashi via voynichese.com (VT0e-n)",
+      "transcriber_attribution": "Takeshi Takahashi (repackaged via voynichese.com; shares Takahashi 1999 primary witness with W-IT2A)",
+      "source_id": "SRC-VOYNICHNU-VT0E",
+      "alphabet": "eva_basic",
+      "file_format": "ivtff20",
+      "lineage": {
+        "independence_kind": "derived_from_single_witness",
+        "parent_witness_ids": ["W-IT2A"],
+        "lineage_basis": "Per voynich.nu/data/000_README.txt, VT0e-n and IT2a-n are both distributions of Takeshi Takahashi's transcription differing mainly on unreadable characters.",
+        "derivation_operations": [
+          "Repackaged from voynichese.com distribution of Takahashi transcription",
+          "Reformatted into IVTFF 2.0 with modified unreadable-character handling"
+        ]
+      },
+      "ivtff_header_alphabet_code": "EvaT",
+      "covered_folios": ["f1r", "f1v", "f2r", "f2v", "f75r", "f76r"],
+      "known_uncertainties": [
+        "Derivative / non-independent witness relative to W-IT2A."
+      ]
+    },
+    "W-CD2A": {
+      "schema_version": "1.0.0",
+      "witness_id": "W-CD2A",
+      "display_name": "Currier-D'Imperio (CD2a-n)",
+      "transcriber_attribution": "Prescott Currier & Mary D'Imperio (1976)",
+      "source_id": "SRC-VOYNICHNU-CD2A",
+      "alphabet": "currier",
+      "file_format": "ivtff20",
+      "lineage": {
+        "independence_kind": "independent_primary",
+        "parent_witness_ids": [],
+        "lineage_basis": "Independent 1970s punchcard transcription by Prescott Currier using Currier alphabet, converted to IVTFF 2.0.",
+        "derivation_operations": []
+      },
+      "ivtff_header_alphabet_code": "Curr",
+      "covered_folios": ["f1r", "f1v", "f2r", "f2v", "f75r", "f76r"],
+      "known_uncertainties": [
+        "Uses Currier synthetic symbol alphabet; lower line count on f2v and f75r reflects historical transcription coverage."
+      ]
+    }
+  },
+  "normalization_profiles": {
+    "norm-eva-conservative-v1": {
+      "schema_version": "1.0.0",
+      "profile_id": "norm-eva-conservative-v1",
+      "profile_version": "1.0.0",
+      "target_alphabets": ["eva", "eva_basic"],
+      "transforms": [
+        "strip_paragraph_boundary_tags",
+        "strip_inline_editorial_comments",
+        "replace_drawing_interruption_with_separator",
+        "preserve_alternative_readings_bracketed",
+        "preserve_uncertain_word_boundary_distinct",
+        "validate_alphabet_symbols_strict"
+      ],
+      "allowed_glyph_chars": "abcdefghijklmnopqrstuvwxyz'",
+      "description": "Conservative EVA normalization preserving uncertain word boundaries (','), '?' markers, '[alt:alt]' readings, '{...}' clusters, and '@nnn;' codes."
+    },
+    "norm-eva-split-uncertain-space-v1": {
+      "schema_version": "1.0.0",
+      "profile_id": "norm-eva-split-uncertain-space-v1",
+      "profile_version": "1.0.0",
+      "target_alphabets": ["eva", "eva_basic"],
+      "transforms": [
+        "strip_paragraph_boundary_tags",
+        "strip_inline_editorial_comments",
+        "replace_drawing_interruption_with_separator",
+        "preserve_alternative_readings_bracketed",
+        "promote_uncertain_word_boundary_to_separator",
+        "validate_alphabet_symbols_strict"
+      ],
+      "allowed_glyph_chars": "abcdefghijklmnopqrstuvwxyz'",
+      "description": "Sensitivity EVA profile promoting uncertain word boundaries (',') to '.' token separators while preserving '[alt:alt]' and '?' markers."
+    },
+    "norm-currier-conservative-v1": {
+      "schema_version": "1.0.0",
+      "profile_id": "norm-currier-conservative-v1",
+      "profile_version": "1.0.0",
+      "target_alphabets": ["currier"],
+      "transforms": [
+        "strip_paragraph_boundary_tags",
+        "strip_inline_editorial_comments",
+        "replace_drawing_interruption_with_separator",
+        "preserve_alternative_readings_bracketed",
+        "preserve_uncertain_word_boundary_distinct",
+        "validate_alphabet_symbols_strict"
+      ],
+      "allowed_glyph_chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+      "description": "Conservative Currier normalization preserving '?' and ',' uncertainty markers and validating A-Z/0-9 symbols strictly."
+    }
+  },
+  "trust_limitation": "Content digests establish byte integrity against local excerpts and recorded upstream SHA-256 hashes only; they do not authenticate medieval manuscript authorship or prove independence beyond documented scholarly lineage.",
+  "catalog_digest": "9f498f46233878413603a20d4d2fdc6bfe395bb004230ed3124777444ff32888"
+}

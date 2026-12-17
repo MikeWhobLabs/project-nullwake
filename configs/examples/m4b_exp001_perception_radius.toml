@@ -1,0 +1,94 @@
+# M4B Exp001: Perception radius boundary (exact Euclidean; synthetic).
+
+schema_version = "1.0.0"
+experiment_id = "m4b-exp001-perception-radius"
+assumptions = [
+  "Sensing radius is an idealized synthetic perception rule, not human visibility.",
+  "Exact Euclidean distance; no occlusion/weather attenuation.",
+]
+on_agent_policy_failure = "abort_experiment"
+
+[communication]
+enabled = false
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 20
+time_step_seconds = 10
+seed = 42
+
+[environment]
+ambient_temperature_c = -20.0
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic ambient."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 5.0
+elevation_m = 100.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Domain 100m x 100m."
+
+[[agents]]
+agent_id = "observer"
+initial_x_m = 0.0
+initial_y_m = 0.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.sensing]
+enabled = true
+radius_m = 10.0
+
+[agents.policy]
+kind = "goal_seek"
+policy_id = "goal_seek"
+policy_version = "1.0.0"
+goal_x_m = 0.0
+goal_y_m = 0.0
+goal_tolerance_m = 0.0
+first_decision_unix_seconds = 0
+schedule_decision_on_completion = false
+
+[[agents]]
+agent_id = "peer-near"
+initial_x_m = 10.0
+initial_y_m = 0.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.sensing]
+enabled = false
+radius_m = 0.0
+
+[[agents]]
+agent_id = "peer-far"
+initial_x_m = 20.0
+initial_y_m = 0.0
+initial_orientation_deg = 0.0
+walk_speed_m_s = 1.0
+
+[agents.sensing]
+enabled = false
+radius_m = 0.0
+
+[metadata]
+description = "M4B Exp001: radius boundary — peer-near in, peer-far out"
+tags = ["m4b", "exp001", "sensing"]

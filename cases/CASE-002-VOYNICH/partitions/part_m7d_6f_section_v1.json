@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "partition_id": "part-m7d-6f-section-v1",
+  "grouping_rule": "section_level",
+  "corpus_catalog_digest": "9f498f46233878413603a20d4d2fdc6bfe395bb004230ed3124777444ff32888",
+  "partitions": {
+    "development": [
+      {
+        "unit_id": "f1v",
+        "group_key": "herbal",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      },
+      {
+        "unit_id": "f2r",
+        "group_key": "herbal",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      },
+      {
+        "unit_id": "f2v",
+        "group_key": "herbal",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "unit_id": "f1r",
+        "group_key": "text_only",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      },
+      {
+        "unit_id": "f76r",
+        "group_key": "text_only",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      }
+    ],
+    "held_out": [
+      {
+        "unit_id": "f75r",
+        "group_key": "biological",
+        "witness_ids": [
+          "W-CD2A",
+          "W-IT2A",
+          "W-VT0E",
+          "W-ZL3B"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "M7D section-level validation fixture partition: herbal=development, text_only=validation, biological=held_out."
+  ],
+  "partition_digest": "57b44952aed8009f453bb6348d689f18b92a637e82ff58df0dcdb850e6bd8e8c"
+}

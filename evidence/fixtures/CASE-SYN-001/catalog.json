@@ -1,0 +1,1543 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "CASE-SYN-001",
+  "title": "Remote Research Station Incident (synthetic)",
+  "sources": {
+    "SRC-CALC-01": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-CALC-01",
+      "category": "derived_analysis",
+      "title": "Calculated equipment-failure window",
+      "originator": "Analyst desk (synthetic)",
+      "creation": {
+        "known": "2099-03 (synthetic)"
+      },
+      "acquisition_date": {
+        "known": "synthetic-fixture"
+      },
+      "original_reference": "synthetic://case-syn-001/SRC-CALC-01",
+      "document_locator": "fixtures/CASE-SYN-001/SRC-CALC-01",
+      "source_language": "en",
+      "parent_sources": [
+        "SRC-INSTR-01",
+        "SRC-MAINT-01"
+      ],
+      "provenance_notes": "Derived analysis; inputs required.",
+      "accessibility": "synthetic_only",
+      "record_digest": "0ed3693606d83d1fef1afaca70f58fc83808a0322d807e3a9a9b0c74b53172b3"
+    },
+    "SRC-HYP-01": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-HYP-01",
+      "category": "derived_analysis",
+      "title": "Hypothetical ice-load explanation memo",
+      "originator": "Hypothesis author (synthetic)",
+      "creation": {
+        "known": "2099-03 (synthetic)"
+      },
+      "acquisition_date": {
+        "known": "synthetic-fixture"
+      },
+      "original_reference": "synthetic://case-syn-001/SRC-HYP-01",
+      "document_locator": "fixtures/CASE-SYN-001/SRC-HYP-01",
+      "source_language": "en",
+      "provenance_notes": "Hypothesis document — not established evidence of cause.",
+      "accessibility": "synthetic_only",
+      "record_digest": "e1500deb8373f885e2d93ef2d61be9fe50ee99778b07797225b0ba5df7eba910"
+    },
+    "SRC-INSP-MISSING": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-INSP-MISSING",
+      "category": "contemporaneous_document",
+      "title": "Scheduled 14 Mar evening panel inspection form",
+      "originator": "Duty inspector (unassigned)",
+      "creation": {
+        "known": "2099-03 (synthetic)"
+      },
+      "acquisition_date": {
+        "known": "synthetic-fixture"
+      },
+      "original_reference": "synthetic://case-syn-001/SRC-INSP-MISSING",
+      "document_locator": "fixtures/CASE-SYN-001/SRC-INSP-MISSING",
+      "source_language": "en",
+      "provenance_notes": "Form was scheduled but no completed record is available.",
+      "accessibility": "unavailable",
+      "record_digest": "8d9ad2afd38f57ad6cee2558ef522cb431859a629917099655a221283ef4a1a3"
+    },
+    "SRC-INSTR-01": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-INSTR-01",
+      "category": "measurement_record",
+      "title": "Station power-rail voltmeter log (channel A)",
+      "originator": "Automated logger A-12",
+      "creation": {
+        "known": "2099-03 (synthetic)"
+      },
+      "acquisition_date": {
+        "known": "synthetic-fixture"
+      },
+      "original_reference": "synthetic://case-syn-001/SRC-INSTR-01",
+      "document_locator": "fixtures/CASE-SYN-001/SRC-INSTR-01",
+      "source_language": "en",
+      "provenance_notes": "Synthetic instrument file; not a real station.",
+      "accessibility": "synthetic_only",
+      "record_digest": "d5d7a691d465d3f442a58e1e0a8ab72bfa023d761624dca7acb7a4a72a8006a5"
+    },
+    "SRC-MAINT-01": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-MAINT-01",
+      "category": "contemporaneous_document",
+      "title": "Overnight maintenance log — 14 Mar 2099",
+      "originator": "Tech R. Vale",
+      "creation": {
+        "known": "2099-03 (synthetic)"
+      },
+      "acquisition_date": {
+        "known": "synthetic-fixture"
+      },
+      "original_reference": "synthetic://case-syn-001/SRC-MAINT-01",
+      "document_locator": "fixtures/CASE-SYN-001/SRC-MAINT-01",
+      "source_language": "en",
+      "provenance_notes": "Synthetic contemporaneous log.",
+      "accessibility": "synthetic_only",
+      "record_digest": "9df38ef8fdbcf9ceb4d17286a10b1f422d7dd694dce423cb2825d20bfc219ab9"
+    },
+    "SRC-PHOTO-01": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-PHOTO-01",
+      "category": "photograph",
+      "title": "Corridor photograph near breaker panel",
+      "originator": "Unknown camera",
+      "creation": {
+        "known": "2099-03 (synthetic)"
+      },
+      "acquisition_date": {
+        "known": "synthetic-fixture"
+      },
+      "original_reference": "synthetic://case-syn-001/SRC-PHOTO-01",
+      "document_locator": "fixtures/CASE-SYN-001/SRC-PHOTO-01",
+      "source_language": "en",
+      "accessibility": "synthetic_only",
+      "record_digest": "40b9f8859d0bbc27c6c0b725ebb5aeaf33cb974a880705c2dd46987e457806fa"
+    },
+    "SRC-QUOTE-01": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-QUOTE-01",
+      "category": "secondary_summary",
+      "title": "Regional bulletin quoting Witness A",
+      "originator": "Northern Ridge Bulletin (synthetic)",
+      "creation": {
+        "known": "2099-03 (synthetic)"
+      },
+      "acquisition_date": {
+        "known": "synthetic-fixture"
+      },
+      "original_reference": "synthetic://case-syn-001/SRC-QUOTE-01",
+      "document_locator": "fixtures/CASE-SYN-001/SRC-QUOTE-01",
+      "source_language": "en",
+      "parent_sources": [
+        "SRC-WIT-A"
+      ],
+      "provenance_notes": "Secondary summary; not independent of Witness A.",
+      "accessibility": "synthetic_only",
+      "record_digest": "996f77b957f8559a04be0410f298b3c68718f2d8698a528f7a9076f8dd1c00b8"
+    },
+    "SRC-SEARCH-01": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-SEARCH-01",
+      "category": "physical_observation_record",
+      "title": "Perimeter search notes — morning of 15 Mar 2099",
+      "originator": "Search lead K. Orth",
+      "creation": {
+        "known": "2099-03 (synthetic)"
+      },
+      "acquisition_date": {
+        "known": "synthetic-fixture"
+      },
+      "original_reference": "synthetic://case-syn-001/SRC-SEARCH-01",
+      "document_locator": "fixtures/CASE-SYN-001/SRC-SEARCH-01",
+      "source_language": "en",
+      "accessibility": "synthetic_only",
+      "record_digest": "4c4a2a534c61eca1223a29ae6e5a58514249928055ebd402c2f664df08b3a055"
+    },
+    "SRC-SUMMARY-01": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-SUMMARY-01",
+      "category": "secondary_summary",
+      "title": "Weekly ops digest repeating maintenance log excerpt",
+      "originator": "Ops digest editor (synthetic)",
+      "creation": {
+        "known": "2099-03 (synthetic)"
+      },
+      "acquisition_date": {
+        "known": "synthetic-fixture"
+      },
+      "original_reference": "synthetic://case-syn-001/SRC-SUMMARY-01",
+      "document_locator": "fixtures/CASE-SYN-001/SRC-SUMMARY-01",
+      "source_language": "en",
+      "parent_sources": [
+        "SRC-MAINT-01"
+      ],
+      "provenance_notes": "Repeats SRC-MAINT-01; not independent confirmation.",
+      "accessibility": "synthetic_only",
+      "record_digest": "9680d8366bfaa22353b6be3aaf954458f41d626dd34a5c7b48ae9cd581a86255"
+    },
+    "SRC-WIT-A": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-WIT-A",
+      "category": "witness_account",
+      "title": "Witness A overnight statement",
+      "originator": "Witness A (synthetic)",
+      "creation": {
+        "known": "2099-03 (synthetic)"
+      },
+      "acquisition_date": {
+        "known": "synthetic-fixture"
+      },
+      "original_reference": "synthetic://case-syn-001/SRC-WIT-A",
+      "document_locator": "fixtures/CASE-SYN-001/SRC-WIT-A",
+      "source_language": "en",
+      "accessibility": "synthetic_only",
+      "record_digest": "0656e48e20ff3a7b03069fcc4a3301ca2301007e4517efc4bd6543ba297d81e8"
+    },
+    "SRC-WIT-B": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-WIT-B",
+      "category": "witness_account",
+      "title": "Witness B overnight statement",
+      "originator": "Witness B (synthetic)",
+      "creation": {
+        "known": "2099-03 (synthetic)"
+      },
+      "acquisition_date": {
+        "known": "synthetic-fixture"
+      },
+      "original_reference": "synthetic://case-syn-001/SRC-WIT-B",
+      "document_locator": "fixtures/CASE-SYN-001/SRC-WIT-B",
+      "source_language": "en",
+      "accessibility": "synthetic_only",
+      "record_digest": "c76c49b4798031e893196a2f577ba415cbd5ccad8cd041e1d996ea2d3e23764c"
+    }
+  },
+  "evidence": {
+    "EV-CALC-01": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-CALC-01",
+      "source": {
+        "source": "SRC-CALC-01"
+      },
+      "record_type": "derived_calculation",
+      "epistemic_class": "derived_calculation",
+      "content": {
+        "kind": "structured",
+        "fields": [
+          [
+            "method",
+            "voltage_drop_window_v1"
+          ],
+          [
+            "inputs",
+            "EV-MEAS-01,EV-MAINT-01"
+          ],
+          [
+            "window_start_unix",
+            "4078620000"
+          ],
+          [
+            "window_end_unix",
+            "4078640000"
+          ],
+          [
+            "units",
+            "s"
+          ]
+        ]
+      },
+      "original_wording": "Failure window calculated from voltage drop after last clear maintenance note",
+      "event_time": {
+        "known": {
+          "kind": "bounded_interval",
+          "start": {
+            "epoch_seconds": 4078620000,
+            "reference_frame": "unix_utc_seconds"
+          },
+          "end_inclusive": {
+            "epoch_seconds": 4078640000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "observation_time": {
+        "not_applicable": {
+          "notes": "Calculation, not an observation"
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078800000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "not_applicable": {
+          "notes": null
+        }
+      },
+      "collection_method": "voltage_drop_window_v1",
+      "uncertainty_notes": "Window inherits approximate constraints from inputs",
+      "actor": "analyst-synth",
+      "digest": "8d005e59170f78083807ad9348c77561aba7f0d0ad48e1193a2ead2279d7de03"
+    },
+    "EV-GAP-INSP": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-GAP-INSP",
+      "source": {
+        "source": "SRC-INSP-MISSING"
+      },
+      "record_type": "documentary_gap",
+      "epistemic_class": "unknown",
+      "content": {
+        "kind": "empty",
+        "reason": {
+          "not_recorded": {
+            "notes": "Scheduled inspection form was never filed; absence of form is a documentary gap"
+          }
+        }
+      },
+      "event_time": {
+        "not_recorded": {
+          "notes": "No completed inspection to timestamp"
+        }
+      },
+      "observation_time": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "recording_time": {
+        "source_unavailable": {
+          "notes": "Source unavailable"
+        }
+      },
+      "location": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "uncertainty_notes": "Missing evidence must not become evidence of absence",
+      "unknown_fields": [
+        "event_time",
+        "observation_time",
+        "findings"
+      ],
+      "digest": "acc2a203a90edf1cb93801290a018ab484962d62f3d4ff58d56d6ca5d897e94c"
+    },
+    "EV-HYP-01": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-HYP-01",
+      "source": {
+        "source": "SRC-HYP-01"
+      },
+      "record_type": "hypothesis",
+      "epistemic_class": "hypothetical_assumption",
+      "content": {
+        "kind": "text",
+        "body": "Hypothesis: ice load on feed line caused overnight shutdown."
+      },
+      "original_wording": "Possible explanation: ice load on the external feed line.",
+      "event_time": {
+        "unknown": {
+          "notes": null
+        }
+      },
+      "observation_time": {
+        "not_applicable": {
+          "notes": "Hypothesis is not an observation"
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078900000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "unknown": {
+          "notes": null
+        }
+      },
+      "uncertainty_notes": "Compatible with some records; remains hypothetical — not promoted to observation",
+      "unknown_fields": [
+        "supporting_physical_proof"
+      ],
+      "digest": "ed319ac3578b20f3afb380a9914e34b6f054ed52d1ef6619236bd3395fa1f40f"
+    },
+    "EV-LOC-EXACT": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-LOC-EXACT",
+      "source": {
+        "source": "SRC-SEARCH-01"
+      },
+      "record_type": "observation",
+      "epistemic_class": "direct_recorded_observation",
+      "content": {
+        "kind": "text",
+        "body": "Stake P1 position logged."
+      },
+      "event_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078655100,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "observation_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078655100,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078655100,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "known": {
+          "kind": "exact",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "crs": "nullwake_local_metres",
+          "units": "m"
+        }
+      },
+      "collection_method": "Tape from datum stake",
+      "digest": "b49aeb80e751c107147969505fff5c7cda3dc7712b85e2d82cc2cc596aa070bd"
+    },
+    "EV-MAINT-01": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-MAINT-01",
+      "source": {
+        "source": "SRC-MAINT-01"
+      },
+      "record_type": "report",
+      "epistemic_class": "direct_recorded_observation",
+      "content": {
+        "kind": "text",
+        "body": "Breaker panel checked at 22:10 station clock; no alarms visible."
+      },
+      "original_wording": "Breaker panel checked at 22:10 station clock; no alarms visible.",
+      "event_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078618200,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "observation_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078618200,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078618500,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "known": {
+          "kind": "approximate",
+          "description": "Main corridor near breaker panel"
+        }
+      },
+      "collection_method": "Handwritten contemporaneous log",
+      "uncertainty_notes": "Station clock not synchronized to UTC in this fixture",
+      "digest": "c7fd02d8b160e7ecdc2cff831e70c891798342392e6635ba0adf550d6f5534f5"
+    },
+    "EV-MEAS-01": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-MEAS-01",
+      "source": {
+        "source": "SRC-INSTR-01"
+      },
+      "record_type": "measurement",
+      "epistemic_class": "measurement",
+      "content": {
+        "kind": "measurement",
+        "quantity": "rail_voltage",
+        "value": 48.2,
+        "units": "V",
+        "uncertainty_absolute": 0.5,
+        "conditions": "channel A, indoor enclosure, logger interval 60s"
+      },
+      "original_wording": "48.2 V ±0.5 (ch A)",
+      "event_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078627200,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "observation_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078627200,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078627260,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "known": {
+          "kind": "named_unresolved",
+          "name": "Station lab rack A",
+          "notes": "Name only; no CRS coordinates"
+        }
+      },
+      "collection_method": "Automated digital voltmeter log",
+      "uncertainty_notes": "Manufacturer stated range ±0.5 V",
+      "digest": "5f51d972e79da4549225493dfe6493d0663ba2c979dcf446f47ff35fa67e61e7"
+    },
+    "EV-MEAS-01-CORR": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-MEAS-01-CORR",
+      "source": {
+        "source": "SRC-INSTR-01"
+      },
+      "record_type": "correction",
+      "epistemic_class": "measurement",
+      "content": {
+        "kind": "measurement",
+        "quantity": "rail_voltage",
+        "value": 48.2,
+        "units": "V",
+        "uncertainty_absolute": 0.5,
+        "conditions": "channel A — corrected from logger file"
+      },
+      "original_wording": "Corrected to 48.2 V from file hash match",
+      "event_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078627200,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "observation_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078627200,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078630000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "collection_method": "File re-read after transcription error found",
+      "corrects": "EV-MEAS-01-ORIG",
+      "correction_reason": "Transcription error; original retained",
+      "revision_id": "rev-1",
+      "actor": "reviewer-synth",
+      "revision_time": "2099-03-15T12:00:00Z",
+      "digest": "131e13251821a86ef18047a17d764a87a592c66c6b68418ea3eda123f35da94e"
+    },
+    "EV-MEAS-01-ORIG": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-MEAS-01-ORIG",
+      "source": {
+        "source": "SRC-INSTR-01"
+      },
+      "record_type": "measurement",
+      "epistemic_class": "measurement",
+      "content": {
+        "kind": "measurement",
+        "quantity": "rail_voltage",
+        "value": 52.0,
+        "units": "V",
+        "uncertainty_absolute": 0.5,
+        "conditions": "channel A — initial transcription"
+      },
+      "original_wording": "52.0 V (mis-transcribed)",
+      "event_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078627200,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "observation_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078627200,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078628000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "collection_method": "Manual transcription from logger display",
+      "unknown_fields": [
+        "location"
+      ],
+      "revision_id": "rev-0",
+      "actor": "transcriber-synth",
+      "revision_time": "2099-03-15T08:00:00Z",
+      "digest": "98f2dc847d77378aae35add02997ecfc543970699ab70822364f45dd05e90a76"
+    },
+    "EV-PHOTO-01": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-PHOTO-01",
+      "source": {
+        "source": "SRC-PHOTO-01"
+      },
+      "record_type": "photograph",
+      "epistemic_class": "direct_recorded_observation",
+      "content": {
+        "kind": "text",
+        "body": "Photograph shows breaker panel with green indicator lamps."
+      },
+      "event_time": {
+        "unknown": {
+          "notes": "EXIF timestamp missing / camera clock unset"
+        }
+      },
+      "observation_time": {
+        "unknown": {
+          "notes": null
+        }
+      },
+      "recording_time": {
+        "approximate": {
+          "value": {
+            "kind": "approximate",
+            "description": "downloaded morning of 15 Mar 2099",
+            "anchor": {
+              "epoch_seconds": 4078660000,
+              "reference_frame": "unix_utc_seconds"
+            }
+          },
+          "notes": "Download time is not event time"
+        }
+      },
+      "location": {
+        "known": {
+          "kind": "bounded_region",
+          "min_x": 10.0,
+          "max_x": 12.0,
+          "min_y": 4.0,
+          "max_y": 6.0,
+          "crs": "nullwake_local_metres",
+          "units": "m"
+        }
+      },
+      "collection_method": "Still photograph",
+      "uncertainty_notes": "Timestamp uncertain; location approximate to corridor segment",
+      "unknown_fields": [
+        "event_time"
+      ],
+      "digest": "3e0e5f278e33c2d6d62cddb885583eff0688b650f86c470924b9876b2e886e18"
+    },
+    "EV-QUOTE-01": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-QUOTE-01",
+      "source": {
+        "source": "SRC-QUOTE-01"
+      },
+      "record_type": "report",
+      "epistemic_class": "reported_secondhand",
+      "content": {
+        "kind": "text",
+        "body": "Bulletin: Witness A said generators cut out after sunset."
+      },
+      "original_wording": "According to Witness A, generators cut out after sunset.",
+      "event_time": {
+        "not_recorded": {
+          "notes": "Bulletin does not independently establish event time"
+        }
+      },
+      "observation_time": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078700000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "unknown": {
+          "notes": null
+        }
+      },
+      "collection_method": "Secondary quotation",
+      "uncertainty_notes": "Dependent on SRC-WIT-A / EV-WIT-A",
+      "unknown_fields": [
+        "event_time",
+        "location"
+      ],
+      "digest": "97f1ecafa65f9fb89b84df0145134613f500e95aa99a68a6caad0046ef8d9aca"
+    },
+    "EV-SEARCH-NEG": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-SEARCH-NEG",
+      "source": {
+        "source": "SRC-SEARCH-01"
+      },
+      "record_type": "negative_finding",
+      "epistemic_class": "direct_recorded_observation",
+      "content": {
+        "kind": "empty",
+        "reason": {
+          "negative_observation": {
+            "observational_context": "Investigator walked the marked outer perimeter (flagged stakes P1–P8) between 07:00–07:40 station clock and recorded no visible footprints in fresh snow on that path",
+            "notes": "Negative observation with explicit search process — not a documentary gap"
+          }
+        }
+      },
+      "original_wording": "Searched marked perimeter P1–P8; no visible footprints recorded.",
+      "event_time": {
+        "known": {
+          "kind": "bounded_interval",
+          "start": {
+            "epoch_seconds": 4078655000,
+            "reference_frame": "unix_utc_seconds"
+          },
+          "end_inclusive": {
+            "epoch_seconds": 4078657400,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "observation_time": {
+        "known": {
+          "kind": "bounded_interval",
+          "start": {
+            "epoch_seconds": 4078655000,
+            "reference_frame": "unix_utc_seconds"
+          },
+          "end_inclusive": {
+            "epoch_seconds": 4078657400,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078658000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "known": {
+          "kind": "named_unresolved",
+          "name": "Outer perimeter P1–P8"
+        }
+      },
+      "collection_method": "Visual walk-search of marked perimeter; daylight; snow surface inspection",
+      "uncertainty_notes": "No detection ≠ proof no footprints existed elsewhere or earlier",
+      "digest": "dedcdf1525454295161dc7dc1033404cf8247c64b1f158474c86eb4fae41614e"
+    },
+    "EV-SUMMARY-01": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-SUMMARY-01",
+      "source": {
+        "source": "SRC-SUMMARY-01"
+      },
+      "record_type": "report",
+      "epistemic_class": "reported_secondhand",
+      "content": {
+        "kind": "text",
+        "body": "Ops digest: maintenance log noted no alarms at 22:10."
+      },
+      "event_time": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "observation_time": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078720000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "collection_method": "Secondary summary",
+      "uncertainty_notes": "Depends on EV-MAINT-01; not independent",
+      "digest": "0b10d67e612900ab44b4087de39ce8f63c6fb70cc323ec95899bfab33c2af4c6"
+    },
+    "EV-WIT-A": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-WIT-A",
+      "source": {
+        "source": "SRC-WIT-A"
+      },
+      "record_type": "report",
+      "epistemic_class": "reported_secondhand",
+      "content": {
+        "kind": "text",
+        "body": "I heard the generators cut out sometime after sunset."
+      },
+      "original_wording": "I heard the generators cut out sometime after sunset.",
+      "event_time": {
+        "approximate": {
+          "value": {
+            "kind": "approximate",
+            "description": "sometime after sunset"
+          },
+          "notes": "Must not be normalized to a precise clock timestamp"
+        }
+      },
+      "observation_time": {
+        "approximate": {
+          "value": {
+            "kind": "approximate",
+            "description": "overnight, after sunset"
+          },
+          "notes": null
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078650000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "known": {
+          "kind": "approximate",
+          "description": "Bunk room, east wing"
+        }
+      },
+      "collection_method": "Oral statement transcribed next morning",
+      "uncertainty_notes": "Report that Witness A made a statement — not established that generators cut out exactly as described",
+      "unknown_fields": [
+        "precise_event_time"
+      ],
+      "digest": "9f6a437dc5740347f73f140e3ec40ba5f1064b0fb6f8a19bdf77eae5a58f115e"
+    },
+    "EV-WIT-B": {
+      "schema_version": "1.0.0",
+      "evidence_id": "EV-WIT-B",
+      "source": {
+        "source": "SRC-WIT-B"
+      },
+      "record_type": "report",
+      "epistemic_class": "reported_secondhand",
+      "content": {
+        "kind": "text",
+        "body": "The lights stayed on all night; I read until 02:00."
+      },
+      "original_wording": "The lights stayed on all night; I read until 02:00.",
+      "event_time": {
+        "known": {
+          "kind": "bounded_interval",
+          "start": {
+            "epoch_seconds": 4078620000,
+            "reference_frame": "unix_utc_seconds"
+          },
+          "end_inclusive": {
+            "epoch_seconds": 4078640000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "observation_time": {
+        "known": {
+          "kind": "bounded_interval",
+          "start": {
+            "epoch_seconds": 4078620000,
+            "reference_frame": "unix_utc_seconds"
+          },
+          "end_inclusive": {
+            "epoch_seconds": 4078640000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "recording_time": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078651000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location": {
+        "known": {
+          "kind": "approximate",
+          "description": "Bunk room, west wing"
+        }
+      },
+      "collection_method": "Oral statement transcribed next morning",
+      "digest": "65aad59bf35d0b6a549363212ea917f6f4930243910fe9592e72155b68216447"
+    }
+  },
+  "claims": {
+    "CL-FAIL-WINDOW": {
+      "schema_version": "1.0.0",
+      "claim_id": "CL-FAIL-WINDOW",
+      "subject": "equipment_failure_window",
+      "claim_type": "temporal",
+      "value": {
+        "kind": "temporal",
+        "qualifier": {
+          "kind": "bounded_interval",
+          "start": {
+            "epoch_seconds": 4078620000,
+            "reference_frame": "unix_utc_seconds"
+          },
+          "end_inclusive": {
+            "epoch_seconds": 4078640000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "context": "derived_voltage_drop_window_v1",
+      "time_qualifier": {
+        "known": {
+          "kind": "bounded_interval",
+          "start": {
+            "epoch_seconds": 4078620000,
+            "reference_frame": "unix_utc_seconds"
+          },
+          "end_inclusive": {
+            "epoch_seconds": 4078640000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location_qualifier": {
+        "not_applicable": {
+          "notes": null
+        }
+      },
+      "units": "s",
+      "supporting_evidence": [
+        "EV-CALC-01",
+        "EV-MEAS-01",
+        "EV-MAINT-01"
+      ],
+      "provenance": {
+        "epistemic_class": "interpretation",
+        "method": "voltage_drop_window_v1",
+        "notes": "Interpretation from derived calculation; not a direct observation"
+      },
+      "status": "supported",
+      "digest": "b7ed629cd31a7f122385bb163df97b711cc0190accb081be96c84040f70150d3"
+    },
+    "CL-FOOT-NEG": {
+      "schema_version": "1.0.0",
+      "claim_id": "CL-FOOT-NEG",
+      "subject": "visible_footprints",
+      "claim_type": "boolean_presence",
+      "value": {
+        "kind": "boolean",
+        "value": false,
+        "scope": "marked_perimeter_P1_P8_morning_15_mar"
+      },
+      "context": "perimeter_search",
+      "time_qualifier": {
+        "known": {
+          "kind": "bounded_interval",
+          "start": {
+            "epoch_seconds": 4078655000,
+            "reference_frame": "unix_utc_seconds"
+          },
+          "end_inclusive": {
+            "epoch_seconds": 4078657400,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location_qualifier": {
+        "known": {
+          "kind": "named_unresolved",
+          "name": "Outer perimeter P1–P8"
+        }
+      },
+      "supporting_evidence": [
+        "EV-SEARCH-NEG"
+      ],
+      "provenance": {
+        "epistemic_class": "direct_recorded_observation",
+        "method": "negative search finding"
+      },
+      "status": "supported",
+      "digest": "2aacb61c14082fd7ee4e8e2eac60ddf2696bd972eb40b9cecfaf48e950f54ff7"
+    },
+    "CL-HYP-ICE": {
+      "schema_version": "1.0.0",
+      "claim_id": "CL-HYP-ICE",
+      "subject": "shutdown_cause",
+      "claim_type": "categorical",
+      "value": {
+        "kind": "categorical",
+        "value": "ice_load_on_feed_line",
+        "exclusive": false
+      },
+      "context": "hypothetical_explanations",
+      "time_qualifier": {
+        "unknown": {
+          "notes": null
+        }
+      },
+      "location_qualifier": {
+        "unknown": {
+          "notes": null
+        }
+      },
+      "supporting_evidence": [
+        "EV-HYP-01"
+      ],
+      "provenance": {
+        "epistemic_class": "hypothetical_assumption",
+        "notes": "Remains unresolved; no confidence score assigned"
+      },
+      "status": "unresolved",
+      "digest": "c762294910eefd5b0cd9fa5262fe2b5ea19edffcc7ae15e1fe4bbfd46147539f"
+    },
+    "CL-POWER-A": {
+      "schema_version": "1.0.0",
+      "claim_id": "CL-POWER-A",
+      "subject": "station_power_overnight",
+      "claim_type": "categorical",
+      "value": {
+        "kind": "categorical",
+        "value": "shutdown",
+        "exclusive": true
+      },
+      "context": "overnight_14_15_mar_2099",
+      "time_qualifier": {
+        "approximate": {
+          "value": {
+            "kind": "approximate",
+            "description": "sometime after sunset"
+          },
+          "notes": null
+        }
+      },
+      "location_qualifier": {
+        "unknown": {
+          "notes": null
+        }
+      },
+      "supporting_evidence": [
+        "EV-WIT-A"
+      ],
+      "provenance": {
+        "epistemic_class": "reported_secondhand",
+        "method": "extracted from witness statement",
+        "notes": "Status=reported: evidentiary description, not objective truth"
+      },
+      "status": "reported",
+      "freeform_notes": "Witness A report",
+      "digest": "6305621adb73d7e7ac61c290fb5caf9a38e0ceb667a555489453cb5256dc7aa5"
+    },
+    "CL-POWER-B": {
+      "schema_version": "1.0.0",
+      "claim_id": "CL-POWER-B",
+      "subject": "station_power_overnight",
+      "claim_type": "categorical",
+      "value": {
+        "kind": "categorical",
+        "value": "powered",
+        "exclusive": true
+      },
+      "context": "overnight_14_15_mar_2099",
+      "time_qualifier": {
+        "known": {
+          "kind": "bounded_interval",
+          "start": {
+            "epoch_seconds": 4078620000,
+            "reference_frame": "unix_utc_seconds"
+          },
+          "end_inclusive": {
+            "epoch_seconds": 4078640000,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location_qualifier": {
+        "unknown": {
+          "notes": null
+        }
+      },
+      "supporting_evidence": [
+        "EV-WIT-B"
+      ],
+      "provenance": {
+        "epistemic_class": "reported_secondhand",
+        "method": "extracted from witness statement"
+      },
+      "status": "disputed",
+      "freeform_notes": "Witness B report; conflicts with CL-POWER-A",
+      "digest": "1cd04ffadf389525665cf2734a2ba87f7c4014d490a578445a5faf061f7aeff4"
+    },
+    "CL-V-A": {
+      "schema_version": "1.0.0",
+      "claim_id": "CL-V-A",
+      "subject": "rail_voltage",
+      "claim_type": "measurement",
+      "value": {
+        "kind": "number",
+        "value": 48.2,
+        "units": "V",
+        "uncertainty_absolute": 0.5
+      },
+      "context": "channel_A_t0",
+      "time_qualifier": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078627200,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location_qualifier": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "units": "V",
+      "supporting_evidence": [
+        "EV-MEAS-01"
+      ],
+      "provenance": {
+        "epistemic_class": "measurement",
+        "method": "logger"
+      },
+      "status": "supported",
+      "measurement_conditions": "channel A, indoor enclosure",
+      "freeform_notes": "narrative only; not used for conflict comparison",
+      "digest": "d8492ff12cadd1f8436a9b91041626816618da1e637bed8458442c7bb9e9cf3c"
+    },
+    "CL-V-B": {
+      "schema_version": "1.0.0",
+      "claim_id": "CL-V-B",
+      "subject": "rail_voltage",
+      "claim_type": "measurement",
+      "value": {
+        "kind": "number",
+        "value": 48.0,
+        "units": "V",
+        "uncertainty_absolute": 0.5
+      },
+      "context": "channel_A_t0",
+      "time_qualifier": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078627200,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location_qualifier": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "units": "V",
+      "supporting_evidence": [
+        "EV-MEAS-01-CORR"
+      ],
+      "provenance": {
+        "epistemic_class": "measurement",
+        "method": "corrected logger read"
+      },
+      "status": "supported",
+      "measurement_conditions": "channel A, indoor enclosure",
+      "freeform_notes": "different freeform text must not affect comparison",
+      "digest": "ca7faca0a0f56614d3faf4d023125d6708f15673680180fb50abe199ce49eb48"
+    },
+    "CL-V-T1": {
+      "schema_version": "1.0.0",
+      "claim_id": "CL-V-T1",
+      "subject": "rail_voltage",
+      "claim_type": "measurement",
+      "value": {
+        "kind": "number",
+        "value": 48.2,
+        "units": "V",
+        "uncertainty_absolute": 0.1
+      },
+      "context": "channel_A_series",
+      "time_qualifier": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078627200,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location_qualifier": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "units": "V",
+      "supporting_evidence": [
+        "EV-MEAS-01"
+      ],
+      "provenance": {
+        "epistemic_class": "measurement"
+      },
+      "status": "supported",
+      "measurement_conditions": "channel A series",
+      "freeform_notes": "t=t0",
+      "digest": "0eee40fab874ee29f3a7f7a5a20ada0c505a12216572a612dbed60a8563daeef"
+    },
+    "CL-V-T2": {
+      "schema_version": "1.0.0",
+      "claim_id": "CL-V-T2",
+      "subject": "rail_voltage",
+      "claim_type": "measurement",
+      "value": {
+        "kind": "number",
+        "value": 12.0,
+        "units": "V",
+        "uncertainty_absolute": 0.1
+      },
+      "context": "channel_A_series",
+      "time_qualifier": {
+        "known": {
+          "kind": "exact",
+          "instant": {
+            "epoch_seconds": 4078630800,
+            "reference_frame": "unix_utc_seconds"
+          }
+        }
+      },
+      "location_qualifier": {
+        "not_recorded": {
+          "notes": null
+        }
+      },
+      "units": "V",
+      "supporting_evidence": [
+        "EV-MEAS-01"
+      ],
+      "provenance": {
+        "epistemic_class": "measurement"
+      },
+      "status": "supported",
+      "measurement_conditions": "channel A series",
+      "freeform_notes": "t=t1 later",
+      "digest": "06b3105c7154d7bf73f62b0152ced4d35038230011f5efd13a0048f132cd2aa2"
+    }
+  },
+  "edges": [
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "source",
+        "id": "SRC-QUOTE-01"
+      },
+      "to": {
+        "kind": "source",
+        "id": "SRC-WIT-A"
+      },
+      "relation": "depends_on"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "evidence",
+        "id": "EV-CALC-01"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-MAINT-01"
+      },
+      "relation": "derived_from"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "evidence",
+        "id": "EV-CALC-01"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-MEAS-01"
+      },
+      "relation": "derived_from"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "evidence",
+        "id": "EV-MEAS-01-CORR"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-MEAS-01-ORIG"
+      },
+      "relation": "corrects",
+      "notes": "Transcription error; original retained"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "evidence",
+        "id": "EV-QUOTE-01"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-WIT-A"
+      },
+      "relation": "quotes",
+      "notes": "Bulletin quotes Witness A"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "evidence",
+        "id": "EV-SUMMARY-01"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-MAINT-01"
+      },
+      "relation": "summarizes",
+      "notes": "Ops digest summarizes maintenance log"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-FAIL-WINDOW"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-CALC-01"
+      },
+      "relation": "derived_from"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-FAIL-WINDOW"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-CALC-01"
+      },
+      "relation": "supports"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-FAIL-WINDOW"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-MAINT-01"
+      },
+      "relation": "supports"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-FAIL-WINDOW"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-MEAS-01"
+      },
+      "relation": "supports"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-FOOT-NEG"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-SEARCH-NEG"
+      },
+      "relation": "supports"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-HYP-ICE"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-HYP-01"
+      },
+      "relation": "supports"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-POWER-A"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-WIT-A"
+      },
+      "relation": "supports"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-POWER-B"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-WIT-B"
+      },
+      "relation": "supports"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-V-A"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-MEAS-01"
+      },
+      "relation": "supports"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-V-B"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-MEAS-01-CORR"
+      },
+      "relation": "supports"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-V-T1"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-MEAS-01"
+      },
+      "relation": "supports"
+    },
+    {
+      "schema_version": "1.0.0",
+      "from": {
+        "kind": "claim",
+        "id": "CL-V-T2"
+      },
+      "to": {
+        "kind": "evidence",
+        "id": "EV-MEAS-01"
+      },
+      "relation": "supports"
+    }
+  ],
+  "catalog_digest": "3de6740ca020f757ca13510fd608d9bfd8309e67c05cf28daa4a55797c8054ce"
+}

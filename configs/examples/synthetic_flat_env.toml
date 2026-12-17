@@ -1,0 +1,53 @@
+# Synthetic environment-only fixture for M1 validation.
+# NOT historical Dyatlov Pass conditions.
+#
+# Note: root-level keys such as assumptions must appear before tables
+# for reliable TOML decoding with serde.
+
+schema_version = "1.0.0"
+experiment_id = "synthetic-flat-env-001"
+assumptions = [
+  "Ambient temperature and wind are prescribed constants (no weather dynamics).",
+  "Terrain is a synthetic flat elevation field.",
+  "No human agents are present in this experiment.",
+]
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+# Simulation-time coordinate (Unix seconds). Synthetic; not a historical claim.
+start_unix_seconds = 0
+duration_seconds = 3600
+time_step_seconds = 60
+seed = 42
+
+[environment]
+ambient_temperature_c = -20.0
+wind_speed_m_s = 5.0
+wind_direction_deg = 270.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Prescribed constant ambient field for engine validation. Not reconstructed 1959 weather."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 10.0
+elevation_m = 900.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Uniform flat grid. Not historical Kholat Syakhl topography."
+
+[metadata]
+description = "M1 synthetic flat-world environment fixture"
+tags = ["synthetic", "m1", "environment-only"]

@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "experiment_id": "exp-m8e-synth-val-v1",
+  "title": "CASE-002 M8E Frozen-Model Independent Evaluation Protocol [Bound: part-m8e-synth-6f-3q-v1]",
+  "research_question": "Q1: Does frozen M8D1-C1-A125-BPER4 generalize beyond Dev/Val to outperform original M8C/M8D wheels on previously unexamined quires? Q2: How does it rank against N0, N1, N2, H2, and segregated stochastic M8D1-A-STOCH-125?",
+  "hypothesis_ids": [
+    "H1-M8D1-A-INTERMITTENT-LOCAL-ADVANCEMENT",
+    "H1-M8D1-B-GRADED-BOUNDARY-MODULATION",
+    "H1-M8D1-C-STATE-SPACE-PRESERVATION",
+    "H1-MECHANICAL-GENERATION",
+    "H2-ENCODED-NATURAL-LANGUAGE",
+    "H3-HYBRID-MIXED-SYSTEM"
+  ],
+  "hypothesis_registry_digest": "9084932ba884d72bc70e337bea9b077f9f731ac5896fd7676ea7406fb54e3760",
+  "corpus_catalog_digest": "840b7a5931b2d2bc2443c72500d10d4baa43544ac32471152e75f82e83f5db12",
+  "source_ids": [
+    "SRC-SYNTH-W1",
+    "SRC-SYNTH-W2"
+  ],
+  "witness_ids": [
+    "W-SYNTH-P1"
+  ],
+  "normalization_profile_ids": [
+    "norm-eva-conservative-v1",
+    "norm-eva-split-uncertain-space-v1"
+  ],
+  "normalization_profile_digests": {
+    "norm-eva-conservative-v1": "10b379638fbf555adba14a1555a5dbbb368a31b6061441a5c47a7776db909d51",
+    "norm-eva-split-uncertain-space-v1": "5b64e1714dd679c15934c29d95ca0e9dbbd14ac2b5c99984f5b874bb0e3ed550"
+  },
+  "measurement_definitions": [
+    {
+      "measurement_id": "M8E-PRIMARY-AND-BOOTSTRAP",
+      "measurement_kind": "10_dim_aggregate_per_folio_quire_and_2000_cluster_bootstrap",
+      "description": "Unaltered M8C 10-dimension distances + matched-size TTR/hapax + per-folio/per-quire/per-section paired differences + 2,000-replicate cluster bootstrap.",
+      "parameters": {}
+    }
+  ],
+  "parameters": {
+    "bootstrap_replicates": {
+      "type": "unsigned",
+      "value": 2000
+    },
+    "min_folios": {
+      "type": "unsigned",
+      "value": 60
+    },
+    "min_quires": {
+      "type": "unsigned",
+      "value": 3
+    },
+    "primary_model_id": {
+      "type": "text",
+      "value": "M8D1-C1-A125-BPER4"
+    },
+    "sensitivity_seeds": {
+      "type": "list",
+      "value": [
+        {
+          "type": "unsigned",
+          "value": 0
+        },
+        {
+          "type": "unsigned",
+          "value": 1
+        },
+        {
+          "type": "unsigned",
+          "value": 2
+        }
+      ]
+    }
+  },
+  "inclusion_criteria": [
+    "Real M8E-B requires >= 60 previously unexamined folios across >= 3 complete unseen quires disjoint from Q1,Q6,Q11,Q13,Q17,Q19."
+  ],
+  "exclusion_criteria": [
+    "Exclude all 80 M8B folios, exclude all 6 exposed quires, never treat derivative witnesses as independent samples, never tune models after unblinding."
+  ],
+  "planned_comparisons": [
+    {
+      "comparison_id": "Q1-M8D1-VS-M8C-M8D",
+      "left_witness_id": "W-SYNTH-P1",
+      "right_witness_id": "W-SYNTH-P1",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Test whether M8D1-C1 improves generalization over M8C H1-C4 & M8D wheels on unseen quires."
+    },
+    {
+      "comparison_id": "Q2-M8D1-VS-CONTROLS",
+      "left_witness_id": "W-SYNTH-P1",
+      "right_witness_id": "W-SYNTH-P1",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Benchmark M8D1-C1 against N0, N1, N2, H2, and segregated stochastic M8D1-A-STOCH-125."
+    }
+  ],
+  "evaluation_criteria": [
+    "Preserve all negative results, maintain strict segregation of M8D1-A-STOCH-125, and never claim support from Q1 improvement alone if controls still dominate or uncertainty intervals are limited."
+  ],
+  "implementation_version": "0.1.0",
+  "lifecycle_state": "predictions_locked",
+  "lifecycle_history": [
+    {
+      "from": "draft",
+      "to": "registered",
+      "reason": "Register bound M8E evaluation revision referencing frozen M8E-A protocol",
+      "actor": "nullwake-m8e-bind",
+      "recorded_at_utc": "2026-12-16T21:15:00Z"
+    },
+    {
+      "from": "registered",
+      "to": "predictions_locked",
+      "reason": "Lock bound catalog, partition, and witness identifiers prior to execution",
+      "actor": "nullwake-m8e-bind",
+      "recorded_at_utc": "2026-12-16T21:15:00Z"
+    }
+  ],
+  "revises": "exp-m8e-independent-eval-v1",
+  "revision_reason": "Bind frozen M8E-A protocol to catalog VOYNICH-M8E-SYNTHETIC-FIXTURE and partition part-m8e-synth-6f-3q-v1 without parameter changes",
+  "partition_id": "part-m8e-synth-6f-3q-v1",
+  "partition_manifest_digest": "4980295c514710c8d8609e05ed96618fd615442740b8bfd4bb03d602f730bcbe",
+  "evaluation_mode": "infrastructure_validation_fixture",
+  "random_seed": 0,
+  "digest_strategy": "canonical_btreemap_json_no_floats_sha256",
+  "trust_limitation": "Locked SHA-256 package/spec digests establish pre-commitment; real blind independence depends on third-party corpus selection before execution, then binding via bind_m8e_confirmatory_spec.",
+  "lock_digest": "21a276f77a48bf90e7eaa1012fe837aae61a01a83a4bbd936af0c13e558ec4e9"
+}

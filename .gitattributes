@@ -1,0 +1,2 @@
+# Content-addressed ingest artifacts must retain exact bytes (SHA-256 identity).
+cases/**/store/objects/** binary

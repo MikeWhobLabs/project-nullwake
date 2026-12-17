@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "registry_id": "CASE-002-HYP-M8D-V2",
+  "title": "CASE-002 Voynich Competing Hypotheses & M8D Ablation Extensions",
+  "hypotheses": {
+    "H1-M8D-A-LOCAL-ROTATIONAL-ADVANCEMENT": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-M8D-A-LOCAL-ROTATIONAL-ADVANCEMENT",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1-M8D-A: Local Rotational Advancement",
+      "description": "Advancing a single rotating element per token step keeps prefix/core/suffix contexts locally sticky and shifts adjacent near-duplicate tokens, repetition distances, and conditional entropy.",
+      "mechanism_family": "mechanical_local_rotational_advancement",
+      "assumptions": [
+        "Single-ring advancement alters one surface slot at a time, preserving shared affixes across adjacent tokens.",
+        "Actual edit-distance-1 rate depends empirically on slot lengths and must be measured rather than assumed."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M8D-A1-ADJ-EDIT1",
+          "target_measurement": "adjacent_edit_1_ppm",
+          "expectation": "Single-ring stepping alters adjacent edit-1 near-duplicate rate relative to simultaneous multi-ring stepping (M8D-10 vs M8D-00), contingent on single-character slot substitutions vs multi-character morpheme swaps.",
+          "conditions": [
+            "Fixed M8C ring slots (Stage C) and Dev-refitted single-ring variants (Stage D)"
+          ]
+        },
+        {
+          "status": "specified",
+          "prediction_id": "P-M8D-A2-ENTROPY-REPETITION",
+          "target_measurement": "h2_micro_bits and repetition_distance_tvd_ppm",
+          "expectation": "Single-ring stepping alters token repetition spacing and conditional character entropy relative to M8D-00.",
+          "conditions": [
+            "Matched 400-line / 20-folio sample across Dev, Val, and Q13"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Observed zero or negative improvement on adjacent_edit_1_ppm and repetition_distance_tvd_ppm under fixed-parameter and budget-matched refitted M8D-10 compared to M8D-00.",
+        "Severe secondary degradation on symbol frequencies or n-gram distributions that outweighs primary gains."
+      ],
+      "required_evidence": [
+        "Fixed-parameter main effect A across Dev and Val plus periodicity audit."
+      ],
+      "known_limitations": [
+        "Multi-character slots (2-3 chars) swapped atomically produce Levenshtein distance 2-3 rather than edit distance 1 even when advancing a single ring."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-16T20:15:00Z",
+      "content_digest": "b458bd8f8336c0b094d14ee38f3b4587b800a45c615591bc5af5cdf11b7fcc08"
+    },
+    "H1-M8D-AB-INTERACTION": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-M8D-AB-INTERACTION",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1-M8D-AB: Interaction of Single-Ring Advancement and Line-Boundary Reset",
+      "description": "Combining single-ring advancement with partial line-boundary resets creates non-additive changes in local line-level repetition and vocabulary ceilings distinct from either factor alone.",
+      "mechanism_family": "mechanical_factorial_interaction",
+      "assumptions": [
+        "Partial boundary resets re-anchor the slow/fast cycle of single-ring stepping cleanly on each line."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M8D-AB1-INTERACTION",
+          "target_measurement": "2x2 interaction contrast (M8D-11 - M8D-10) - (M8D-01 - M8D-00)",
+          "expectation": "Non-zero interaction contrast on line-initial TVD, conditional entropy H2, or repetition distance accompanied by altered TTR/distinct token counts.",
+          "conditions": [
+            "Symmetric 2x2 Stage C fixed-parameter factorial design"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Strictly additive behavior across all primary metrics with destructive vocabulary collapse in M8D-11."
+      ],
+      "required_evidence": [
+        "Complete 2x2 factorial main effects and interaction contrasts"
+      ],
+      "known_limitations": [
+        "Unrestricted interaction optimization is prohibited; M8D allows <=4 candidates per cell in Stage D."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-16T20:15:00Z",
+      "content_digest": "50ca6e4b1ffd596d26bcb630a064e14770c8687602f373ebcd8c29bfcb02f870"
+    },
+    "H1-M8D-B-BOUNDARY-DEPENDENT-STATE": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-M8D-B-BOUNDARY-DEPENDENT-STATE",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1-M8D-B: Boundary-Dependent Mechanical State",
+      "description": "Resetting or repositioning one or more rotating elements at line start introduces line-initial symbol and position differentiation without storing line-specific word tables.",
+      "mechanism_family": "mechanical_line_boundary_reset",
+      "assumptions": [
+        "Scribe returns an index ring (e.g. prefix ring) or core alignment when moving to a fresh manuscript line."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M8D-B1-LINE-INIT",
+          "target_measurement": "initial_vs_medial_first_symbol_tvd_ppm and abs_line_init_tvd_diff_ppm",
+          "expectation": "Line-boundary resets raise generator line_initial_tvd_ppm above M8D-00 (~31,245 ppm) toward empirical Voynichese levels (~286,000-335,000 ppm).",
+          "conditions": [
+            "BoundaryResetRule != None at pos_in_line == 0"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Line-boundary resets fail to increase line_initial_tvd_ppm over M8D-00 or introduce short deterministic state-cycle collapse without improving validation fit."
+      ],
+      "required_evidence": [
+        "Fixed-parameter main effect B + deterministic cycle length audit for all reset rules."
+      ],
+      "known_limitations": [
+        "Full all-ring resets collapse deterministic machines into periodic line-length loops unless coupled with stochastic nudges or partial resets."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-16T20:15:00Z",
+      "content_digest": "be13738d3760724c1454cc7ae748cd61203e68bcb5c05f3e708281f241d3d073"
+    },
+    "H1-MECHANICAL-GENERATION": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-MECHANICAL-GENERATION",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1: Mechanical or algorithmic generation",
+      "description": "Systematic mechanical or rule-based text generation without meaningful underlying natural-language content.",
+      "mechanism_family": "mechanical_or_algorithmic_generation",
+      "assumptions": [
+        "Structured pseudo-linguistic regularities can emerge from compact rotating-element machines."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-H1-M8D-GENERAL",
+          "target_measurement": "10-metric M8C/M8D evaluation suite",
+          "expectation": "Bounded mechanical wheel configurations trade off complexity against entropy and token-level mimicry without dictionaries.",
+          "conditions": [
+            "<=44 slots, <=4 rings, Development-only fit"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Failure of all bounded mechanical variants to match held-out local edit and line-position signatures jointly."
+      ],
+      "required_evidence": [
+        "Disjoint Dev/Val/HeldOut corpus evaluations"
+      ],
+      "known_limitations": [
+        "Statistical similarity never establishes historical causation."
+      ],
+      "registration_version": "2.0.0",
+      "registered_at_utc": "2026-12-16T20:15:00Z",
+      "revises": "CASE-002-HYP-M7C-V1",
+      "revision_reason": "Included baseline family alongside M8D mechanism hypotheses",
+      "content_digest": "cadd0eeb3fcdba0d7803ae52a723ed489d8bd2d741aa777d612084a82a063f64"
+    },
+    "H2-ENCODED-NATURAL-LANGUAGE": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H2-ENCODED-NATURAL-LANGUAGE",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H2: Encoded natural language",
+      "description": "Meaningful linguistic content transformed through a reversible cipher or encoding (represented in M8C/M8D by Pliny NH 20 lossless verbose cipher).",
+      "mechanism_family": "encoded_natural_language",
+      "assumptions": [
+        "Encoding preserves recoverability of natural-language source words."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "Retained unmodified from M8C comparative baseline as external comparator."
+        }
+      ],
+      "potential_falsifiers": [
+        "Failure of reversible encodings to generalize across section shifts."
+      ],
+      "required_evidence": [
+        "M8C lossless cipher baseline metrics across Dev/Val/Q13"
+      ],
+      "known_limitations": [
+        "Single verbose cipher tested; does not exhaust historical homophonic/Naibbe designs."
+      ],
+      "registration_version": "2.0.0",
+      "registered_at_utc": "2026-12-16T20:15:00Z",
+      "revises": "CASE-002-HYP-M7C-V1",
+      "revision_reason": "Preserved unmodified as M8D reference comparator",
+      "content_digest": "51b579030b10b92345ddb1463a0f296a2c72ff329e3e92484b6490b127aaf41d"
+    },
+    "H3-HYBRID-MIXED-SYSTEM": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H3-HYBRID-MIXED-SYSTEM",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H3: Hybrid or mixed system (Deferred Comparator)",
+      "description": "Mixed semantic stems with mechanical affixes or regime shifts across scribal hands.",
+      "mechanism_family": "hybrid_or_mixed_system",
+      "assumptions": [
+        "Different Currier languages/sections may invoke mixed production rules."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "Deferred beyond M8D factorial ablation; M8D establishes no superiority over H3."
+        }
+      ],
+      "potential_falsifiers": [
+        "Outperformed cleanly by simpler homogeneous mechanism on untouched holdout quires."
+      ],
+      "required_evidence": [
+        "Stratified multi-section evaluation in M8E+"
+      ],
+      "known_limitations": [
+        "Deferred comparator — untested in M8D."
+      ],
+      "registration_version": "2.0.0",
+      "registered_at_utc": "2026-12-16T20:15:00Z",
+      "revises": "CASE-002-HYP-M7C-V1",
+      "revision_reason": "Retained as untested competing explanation in M8D",
+      "content_digest": "95f2e50e983a58af091364daed22e1cca99dd410180fd72ec9e0eb9cc78ac695"
+    }
+  },
+  "epistemic_note": "Extends M7C baseline hypothesis families with testable M8D mechanical state-transition hypotheses without assigning prior probabilities.",
+  "trust_limitation": "Local SHA-256 registry digests guarantee snapshot immutability after registration.",
+  "registry_digest": "a6ffe7f9c3c413d6b703cff3c7edd2942f8737660746978b554dd73301ea7494"
+}

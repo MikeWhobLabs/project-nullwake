@@ -1,0 +1,38 @@
+[package]
+name = "nullwake-sim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Deterministic headless simulation core for Project Nullwake"
+publish = false
+
+[features]
+default = []
+# Optional OpenAI-compatible HTTP adapter (Ollama, LM Studio, etc.).
+# Not required for CI; enable for live local inference experiments.
+live-inference = ["dep:ureq"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+thiserror = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+rand = { workspace = true }
+rand_chacha = { workspace = true }
+ureq = { workspace = true, optional = true }
+libm = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[test]]
+name = "gates_m3b_http"
+path = "tests/gates_m3b_http.rs"
+required-features = ["live-inference"]
+
+[lints]
+workspace = true

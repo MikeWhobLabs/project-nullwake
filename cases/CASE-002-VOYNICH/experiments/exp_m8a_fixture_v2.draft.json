@@ -1,0 +1,151 @@
+{
+    "schema_version":  "1.0.0",
+    "case_id":  "CASE-002-VOYNICH",
+    "experiment_id":  "exp-m8a-fixture-v2",
+    "title":  "CASE-002 M8A Corrected Infrastructure-Validation Fixture Spec (Draft Revision)",
+    "research_question":  "Does the quire/language/scribe-isolated 6-folio validation fixture (Quire 1 vs. Quire 13) execute deterministically and verify without cross-quire leakage, strictly as a software-infrastructure test rather than confirmatory hypothesis evidence?",
+    "hypothesis_ids":  [
+                           "H1-MECHANICAL-GENERATION",
+                           "H2-ENCODED-NATURAL-LANGUAGE",
+                           "H3-HYBRID-MIXED-SYSTEM"
+                       ],
+    "hypothesis_registry_digest":  "a92308caf69952fa7e662261fc5e88cb627a713cd3b0c73e67fc0abab19bcc42",
+    "corpus_catalog_digest":  "9f498f46233878413603a20d4d2fdc6bfe395bb004230ed3124777444ff32888",
+    "source_ids":  [
+                       "SRC-VOYNICHNU-ZL3B",
+                       "SRC-VOYNICHNU-IT2A",
+                       "SRC-VOYNICHNU-VT0E",
+                       "SRC-VOYNICHNU-CD2A"
+                   ],
+    "witness_ids":  [
+                        "W-ZL3B",
+                        "W-IT2A",
+                        "W-VT0E",
+                        "W-CD2A"
+                    ],
+    "normalization_profile_ids":  [
+                                      "norm-eva-conservative-v1",
+                                      "norm-eva-split-uncertain-space-v1",
+                                      "norm-currier-conservative-v1"
+                                  ],
+    "normalization_profile_digests":  {
+                                          "norm-currier-conservative-v1":  "7a43cf20e6f04cb8036e26c88ca3f4952b576871ae4688a02fb93d86418ea475",
+                                          "norm-eva-conservative-v1":  "10b379638fbf555adba14a1555a5dbbb368a31b6061441a5c47a7776db909d51",
+                                          "norm-eva-split-uncertain-space-v1":  "5b64e1714dd679c15934c29d95ca0e9dbbd14ac2b5c99984f5b874bb0e3ed550"
+                                      },
+    "measurement_definitions":  [
+                                    {
+                                        "measurement_id":  "M1-GLYPH-FREQ",
+                                        "measurement_kind":  "glyph_frequencies",
+                                        "description":  "Per-folio and aggregate transcription-symbol frequencies over confirmed tokens plus separate uncertainty-marker counts.",
+                                        "parameters":  {
+
+                                                       }
+                                    },
+                                    {
+                                        "measurement_id":  "M2-TOKEN-LEN",
+                                        "measurement_kind":  "token_lengths",
+                                        "description":  "Token-length histogram over confirmed normalized tokens under each compatible profile.",
+                                        "parameters":  {
+
+                                                       }
+                                    },
+                                    {
+                                        "measurement_id":  "M3-TOKEN-FREQ",
+                                        "measurement_kind":  "token_frequencies",
+                                        "description":  "Repeated token-type frequency table, hapax count, and top-20 ranked confirmed tokens.",
+                                        "parameters":  {
+
+                                                       }
+                                    },
+                                    {
+                                        "measurement_id":  "M4-GLYPH-POS",
+                                        "measurement_kind":  "glyph_positions",
+                                        "description":  "Within-token transcription-symbol position counts (single, initial, medial, final).",
+                                        "parameters":  {
+
+                                                       }
+                                    },
+                                    {
+                                        "measurement_id":  "M5-CHAR-NGRAM",
+                                        "measurement_kind":  "char_ngrams",
+                                        "description":  "Within-token character bigram and trigram frequencies without crossing token or line boundaries.",
+                                        "parameters":  {
+                                                           "orders":  {
+                                                                          "type":  "list",
+                                                                          "value":  [
+                                                                                        {
+                                                                                            "type":  "unsigned",
+                                                                                            "value":  2
+                                                                                        },
+                                                                                        {
+                                                                                            "type":  "unsigned",
+                                                                                            "value":  3
+                                                                                        }
+                                                                                    ]
+                                                                      }
+                                                       }
+                                    }
+                                ],
+    "parameters":  {
+                       "fixture_only":  {
+                                            "type":  "bool",
+                                            "value":  true
+                                        },
+                       "ngram_orders":  {
+                                            "type":  "list",
+                                            "value":  [
+                                                          {
+                                                              "type":  "unsigned",
+                                                              "value":  2
+                                                          },
+                                                          {
+                                                              "type":  "unsigned",
+                                                              "value":  3
+                                                          }
+                                                      ]
+                                        }
+                   },
+    "inclusion_criteria":  [
+                               "Include all 6 staged validation folios (f1r, f1v, f2r, f2v, f75r, f76r) from VOYNICH-M7B-PILOT-6F.",
+                               "Include all 4 registered transcription witnesses under compatible normalization profiles."
+                           ],
+    "exclusion_criteria":  [
+                               "Exclude tokens containing \u0027?\u0027, \u0027[...]\u0027, \u0027{...}\u0027, \u0027@nnn;\u0027, or \u0027,\u0027 (under conservative profiles) from confirmed statistical counts and account them separately.",
+                               "Exclude cross-alphabet direct comparisons between EVA/EvaBasic and Currier without an explicit alphabet mapping."
+                           ],
+    "planned_comparisons":  [
+                                {
+                                    "comparison_id":  "CMP-ZL3B-IT2A-CONS",
+                                    "left_witness_id":  "W-ZL3B",
+                                    "right_witness_id":  "W-IT2A",
+                                    "normalization_profile_id":  "norm-eva-conservative-v1",
+                                    "rationale":  "Compare two independent primary EVA witnesses under identical conservative normalization."
+                                },
+                                {
+                                    "comparison_id":  "CMP-IT2A-VT0E-CONS",
+                                    "left_witness_id":  "W-IT2A",
+                                    "right_witness_id":  "W-VT0E",
+                                    "normalization_profile_id":  "norm-eva-conservative-v1",
+                                    "rationale":  "Demonstrate derivative/non-independent witness warning on two distributions of Takahashi 1999."
+                                }
+                            ],
+    "evaluation_criteria":  [
+                                "Infrastructure-validation fixture only: verifies quire/Currier-language/Davis-hand separation (Quire 1 dev vs. Quire 13 held_out) without Quire 1/13 leakage.",
+                                "Not confirmatory evidence for H1, H2, or H3; outcome classification must remain InsufficientEvidence pending M8B stratified corpus expansion and M8C pre-registered generator models.",
+                                "Independent re-execution reproduces identical canonical digests while excluding volatile metadata."
+                            ],
+    "implementation_version":  "0.1.0",
+    "lifecycle_state":  "draft",
+    "lifecycle_history":  [
+
+                          ],
+    "partition_id":  "part-m8a-6f-quire-corrected-v2",
+    "partition_manifest_digest":  "7f470233b4d34142462596b534f7712960e42c6cea4215d578b92cd5ab710ca4",
+    "evaluation_mode":  "exploratory",
+    "random_seed":  0,
+    "digest_strategy":  "canonical_btreemap_json_no_floats_sha256",
+    "trust_limitation":  "Local SHA-256 lock_digest ensures post-registration integrity only; no external timestamp authority is configured.",
+    "revises":  "exp-m7d-heldout-v1",
+    "revision_reason":  "Correct two M8A audit findings without modifying locked M7D artifacts: (1) IVTFF $I=T page-layout tag (text-only) was conflated with codicological section in corpus_catalog.json and part_m7d_6f_section_v1.json, causing f1r (Quire 1/Herbal/Currier A/Hand 1) and f76r (Quire 13/Biological/Currier B/Hand 2) to split across Quire 1 dev and Quire 13 held_out; (2) rename/reclassify 6-folio validation fixture out of confirmatory_held_out mode into exploratory (proposing InfrastructureValidationFixture enum in M8B) so fixture verification is never mistaken for scientific hypothesis evaluation."
+}

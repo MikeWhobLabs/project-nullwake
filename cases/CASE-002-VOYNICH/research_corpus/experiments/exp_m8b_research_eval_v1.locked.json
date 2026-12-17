@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "experiment_id": "exp-m8b-research-eval-v1",
+  "title": "CASE-002 M8B 80-Folio Six-Quire Model-Independent Research Evaluation",
+  "research_question": "What conditional entropy, line/token positional structure, repetition-distance, cross-folio vocabulary, and correlated block-bootstrap intervals characterize the stratified 80-folio 6-quire corpus across independent witnesses?",
+  "hypothesis_ids": [
+    "H1-MECHANICAL-GENERATION",
+    "H2-ENCODED-NATURAL-LANGUAGE",
+    "H3-HYBRID-MIXED-SYSTEM"
+  ],
+  "hypothesis_registry_digest": "a92308caf69952fa7e662261fc5e88cb627a713cd3b0c73e67fc0abab19bcc42",
+  "corpus_catalog_digest": "e102ecf46601981e46e4e92fe45fe61b795cdc59f828ac6a1ad5f7dedbaf0ed1",
+  "source_ids": [
+    "SRC-VOYNICHNU-ZL3B-M8B",
+    "SRC-VOYNICHNU-IT2A-M8B",
+    "SRC-VOYNICHNU-VT0E-M8B",
+    "SRC-VOYNICHNU-CD2A-M8B"
+  ],
+  "witness_ids": [
+    "W-ZL3B",
+    "W-IT2A",
+    "W-VT0E",
+    "W-CD2A"
+  ],
+  "normalization_profile_ids": [
+    "norm-eva-conservative-v1",
+    "norm-eva-split-uncertain-space-v1",
+    "norm-currier-conservative-v1"
+  ],
+  "normalization_profile_digests": {
+    "norm-currier-conservative-v1": "7a43cf20e6f04cb8036e26c88ca3f4952b576871ae4688a02fb93d86418ea475",
+    "norm-eva-conservative-v1": "10b379638fbf555adba14a1555a5dbbb368a31b6061441a5c47a7776db909d51",
+    "norm-eva-split-uncertain-space-v1": "5b64e1714dd679c15934c29d95ca0e9dbbd14ac2b5c99984f5b874bb0e3ed550"
+  },
+  "measurement_definitions": [
+    {
+      "measurement_id": "M1-GLYPH-FREQ",
+      "measurement_kind": "glyph_frequencies",
+      "description": "Per-folio and aggregate transcription-symbol frequencies over confirmed tokens plus separate uncertainty-marker counts.",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M2-TOKEN-LEN",
+      "measurement_kind": "token_lengths",
+      "description": "Token-length histogram over confirmed normalized tokens under each compatible profile.",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M3-TOKEN-FREQ",
+      "measurement_kind": "token_frequencies",
+      "description": "Repeated token-type frequency table, hapax count, and top-20 ranked confirmed tokens.",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M4-GLYPH-POS",
+      "measurement_kind": "glyph_positions",
+      "description": "Within-token transcription-symbol position counts (single, initial, medial, final).",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M5-CHAR-NGRAM",
+      "measurement_kind": "char_ngrams",
+      "description": "Within-token character bigram and trigram frequencies without crossing token or line boundaries.",
+      "parameters": {
+        "orders": {
+          "type": "list",
+          "value": [
+            {
+              "type": "unsigned",
+              "value": 2
+            },
+            {
+              "type": "unsigned",
+              "value": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "parameters": {
+    "bootstrap_replicates": {
+      "type": "unsigned",
+      "value": 200
+    },
+    "bootstrap_seed": {
+      "type": "unsigned",
+      "value": 0
+    },
+    "fixture_only": {
+      "type": "bool",
+      "value": false
+    },
+    "ngram_orders": {
+      "type": "list",
+      "value": [
+        {
+          "type": "unsigned",
+          "value": 2
+        },
+        {
+          "type": "unsigned",
+          "value": 3
+        }
+      ]
+    }
+  },
+  "inclusion_criteria": [
+    "Include all 80 folios across 6 complete quires (Q1, Q6, Q11, Q13, Q17, Q19) from VOYNICH-M8B-RESEARCH-80F.",
+    "Enforce folio, bifolium, quire, and codicological section isolation per part-m8b-80f-quire-section-v1.",
+    "Retain W-VT0E strictly as a Takahashi derivative control and W-CD2A strictly for its 52-folio verified subset without imputation."
+  ],
+  "exclusion_criteria": [
+    "Exclude tokens containing '?', '[...]', '{...}', '@nnn;', or ',' (under conservative profiles) from confirmed statistical counts and account them separately.",
+    "Exclude cross-alphabet direct comparisons between EVA/EvaBasic and Currier without an explicit alphabet mapping."
+  ],
+  "planned_comparisons": [
+    {
+      "comparison_id": "CMP-ZL3B-IT2A-CONS",
+      "left_witness_id": "W-ZL3B",
+      "right_witness_id": "W-IT2A",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Compare two independent primary EVA witnesses under identical conservative normalization."
+    },
+    {
+      "comparison_id": "CMP-IT2A-VT0E-CONS",
+      "left_witness_id": "W-IT2A",
+      "right_witness_id": "W-VT0E",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Demonstrate derivative/non-independent witness warning on two distributions of Takahashi 1999."
+    }
+  ],
+  "evaluation_criteria": [
+    "Model-independent research observables computed cleanly on confirmed tokens with uncertainty markers isolated.",
+    "Folio and quire block bootstrap intervals verify deterministic seed reproducibility and report small-quire insufficiency honestly.",
+    "Outcome remains InsufficientEvidence because M8B establishes evaluation infrastructure only; H1/H2/H3 generators begin in M8C."
+  ],
+  "implementation_version": "0.1.0",
+  "lifecycle_state": "predictions_locked",
+  "lifecycle_history": [
+    {
+      "from": "draft",
+      "to": "registered",
+      "reason": "Lock M8B 80-folio model-independent evaluation protocol prior to running research observables",
+      "actor": "nullwake-m8b"
+    },
+    {
+      "from": "registered",
+      "to": "predictions_locked",
+      "reason": "Lock M8B 80-folio model-independent evaluation protocol prior to running research observables",
+      "actor": "nullwake-m8b"
+    }
+  ],
+  "partition_id": "part-m8b-80f-quire-section-v1",
+  "partition_manifest_digest": "0c207222639893f8860a883027d839dd44e4bfb5162b1189094ad1ca872555c9",
+  "evaluation_mode": "exploratory",
+  "random_seed": 0,
+  "digest_strategy": "canonical_btreemap_json_no_floats_sha256",
+  "trust_limitation": "Local SHA-256 lock_digest ensures post-registration integrity only; no external timestamp authority is configured.",
+  "lock_digest": "a357a38762609edf8c2aa39201224d7bfb5a890d6faa2b131bfb6ab56911f237"
+}

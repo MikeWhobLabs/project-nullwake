@@ -1,0 +1,74 @@
+schema_version = "1.0.0"
+experiment_id = "m5b-exp002-affine"
+assumptions = [
+  "Affine space-time weather field; synthetic, not historical weather.",
+  "Weather is descriptive only — does not affect agent movement.",
+]
+
+[engine]
+name = "nullwake-sim"
+api_version = "1.0.0"
+
+[simulation]
+start_unix_seconds = 0
+duration_seconds = 120
+time_step_seconds = 10
+seed = 42
+
+[environment]
+ambient_temperature_c = -23.15
+wind_speed_m_s = 0.0
+wind_direction_deg = 0.0
+
+[environment.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Baseline scalars; field overrides via weather."
+
+[environment.weather]
+schema_version = "1.0.0"
+
+[environment.weather.kind]
+type = "affine"
+t0_k = 250.0
+a_k_per_m = 0.01
+b_k_per_m = -0.005
+c_k_per_s = 0.001
+u0_m_s = 1.0
+d_per_s = 0.0
+e_per_s = 0.0
+f_m_per_s2 = 0.0
+v0_m_s = -2.0
+g_per_s = 0.0
+h_per_s = 0.0
+i_m_per_s2 = 0.0
+min_x_m = 0.0
+min_y_m = 0.0
+max_x_m = 100.0
+max_y_m = 100.0
+t_min_unix = 0
+t_max_unix = 3600
+
+[environment.weather.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic affine field; not historical weather."
+
+[terrain]
+schema_version = "1.0.0"
+
+[terrain.kind]
+type = "flat"
+width_cells = 20
+height_cells = 20
+cell_size_m = 5.0
+elevation_m = 100.0
+
+[terrain.provenance]
+evidence_class = "synthetic_fixture"
+confidence = "unknown"
+notes = "Synthetic flat; not geography."
+
+[metadata]
+description = "M5B experiment 002"
+tags = ["m5b", "weather"]

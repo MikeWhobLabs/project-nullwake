@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "corpus_id": "VOYNICH-M8E-SYNTHETIC-FIXTURE",
+  "title": "M8E Synthetic Validation Fixture (Zero Historical Manuscript Data)",
+  "folios": {
+    "f900r": {
+      "folio_id": "f900r",
+      "section": "herbal",
+      "illustration_type": "herbal",
+      "codicological_section": "herbal",
+      "quire": "SYNTH-Q0",
+      "bifolium_id": "SYNTH-BF0",
+      "currier_language_tag": "CurrierA",
+      "davis_hand_tag": "Hand1",
+      "interpretive_metadata_note": "Synthetic validation folio only (zero manuscript text)."
+    },
+    "f901r": {
+      "folio_id": "f901r",
+      "section": "herbal",
+      "illustration_type": "herbal",
+      "codicological_section": "herbal",
+      "quire": "SYNTH-Q1",
+      "bifolium_id": "SYNTH-BF1",
+      "currier_language_tag": "CurrierA",
+      "davis_hand_tag": "Hand1",
+      "interpretive_metadata_note": "Synthetic validation folio only (zero manuscript text)."
+    },
+    "f901v": {
+      "folio_id": "f901v",
+      "section": "herbal",
+      "illustration_type": "herbal",
+      "codicological_section": "herbal",
+      "quire": "SYNTH-Q1",
+      "bifolium_id": "SYNTH-BF1",
+      "currier_language_tag": "CurrierA",
+      "davis_hand_tag": "Hand1",
+      "interpretive_metadata_note": "Synthetic validation folio only (zero manuscript text)."
+    },
+    "f902r": {
+      "folio_id": "f902r",
+      "section": "herbal",
+      "illustration_type": "herbal",
+      "codicological_section": "herbal",
+      "quire": "SYNTH-Q2",
+      "bifolium_id": "SYNTH-BF2",
+      "currier_language_tag": "CurrierA",
+      "davis_hand_tag": "Hand1",
+      "interpretive_metadata_note": "Synthetic validation folio only (zero manuscript text)."
+    },
+    "f902v": {
+      "folio_id": "f902v",
+      "section": "herbal",
+      "illustration_type": "herbal",
+      "codicological_section": "herbal",
+      "quire": "SYNTH-Q2",
+      "bifolium_id": "SYNTH-BF2",
+      "currier_language_tag": "CurrierA",
+      "davis_hand_tag": "Hand1",
+      "interpretive_metadata_note": "Synthetic validation folio only (zero manuscript text)."
+    },
+    "f903r": {
+      "folio_id": "f903r",
+      "section": "biological",
+      "illustration_type": "biological",
+      "codicological_section": "biological",
+      "quire": "SYNTH-Q3",
+      "bifolium_id": "SYNTH-BF3",
+      "currier_language_tag": "CurrierB",
+      "davis_hand_tag": "Hand2",
+      "interpretive_metadata_note": "Synthetic validation folio only (zero manuscript text)."
+    },
+    "f903v": {
+      "folio_id": "f903v",
+      "section": "biological",
+      "illustration_type": "biological",
+      "codicological_section": "biological",
+      "quire": "SYNTH-Q3",
+      "bifolium_id": "SYNTH-BF3",
+      "currier_language_tag": "CurrierB",
+      "davis_hand_tag": "Hand2",
+      "interpretive_metadata_note": "Synthetic validation folio only (zero manuscript text)."
+    }
+  },
+  "sources": {
+    "SRC-SYNTH-W1": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-SYNTH-W1",
+      "title": "Synthetic M8E Fixture Witness 1",
+      "kind": "transcription_excerpt",
+      "source_url": "https://localhost/nullwake/m8e-synthetic-fixture",
+      "publisher_or_maintainer": "Nullwake M8E-A Synthetic Fixture",
+      "version_or_revision": "1.0.0",
+      "license_status": "cc0_public_domain_dedication",
+      "license_or_usage_conditions": "Deterministic software test fixture",
+      "local_relative_path": "raw/SYNTH_W1.ivtff.txt",
+      "content_sha256": "dfd751ea364ca1976987ad8cc2a8873c1058819a280e836a7945a118eb44fea0",
+      "excerpt_folio_scope": [
+        "f900r",
+        "f901r",
+        "f901v",
+        "f902r",
+        "f902v",
+        "f903r",
+        "f903v"
+      ],
+      "transcription_conventions": "EVA synthetic",
+      "known_uncertainties": [],
+      "provenance_limitations": [
+        "Synthetic software validation fixture"
+      ],
+      "record_digest": "b2a4bd956e5d5540e0bb5c76a43436a55d4c04a17d8379a523626e6e0f662aac"
+    },
+    "SRC-SYNTH-W2": {
+      "schema_version": "1.0.0",
+      "source_id": "SRC-SYNTH-W2",
+      "title": "Synthetic M8E Fixture Witness 2",
+      "kind": "transcription_excerpt",
+      "source_url": "https://localhost/nullwake/m8e-synthetic-fixture",
+      "publisher_or_maintainer": "Nullwake M8E-A Synthetic Fixture",
+      "version_or_revision": "1.0.0",
+      "license_status": "cc0_public_domain_dedication",
+      "license_or_usage_conditions": "Deterministic software test fixture",
+      "local_relative_path": "raw/SYNTH_W2.ivtff.txt",
+      "content_sha256": "f5c08fe0d48dc15f303a81c2bdb732d5a884352eb79b998a329e9b897d72d0c2",
+      "excerpt_folio_scope": [
+        "f900r",
+        "f901r",
+        "f901v",
+        "f902r",
+        "f902v",
+        "f903r",
+        "f903v"
+      ],
+      "transcription_conventions": "EVA synthetic",
+      "known_uncertainties": [],
+      "provenance_limitations": [
+        "Synthetic software validation fixture"
+      ],
+      "record_digest": "df45fb540859c528eb7353f755332def634c80ac87a01475f5f8909a91542de3"
+    }
+  },
+  "witnesses": {
+    "W-SYNTH-P1": {
+      "schema_version": "1.0.0",
+      "witness_id": "W-SYNTH-P1",
+      "display_name": "Synthetic Primary 1",
+      "transcriber_attribution": "Synthetic Fixture Generator",
+      "source_id": "SRC-SYNTH-W1",
+      "alphabet": "eva",
+      "file_format": "ivtff20",
+      "lineage": {
+        "independence_kind": "independent_primary",
+        "parent_witness_ids": [],
+        "lineage_basis": "Primary synthetic fixture witness",
+        "derivation_operations": []
+      },
+      "ivtff_header_alphabet_code": "Eva-",
+      "covered_folios": [
+        "f900r",
+        "f901r",
+        "f901v",
+        "f902r",
+        "f902v",
+        "f903r",
+        "f903v"
+      ],
+      "known_uncertainties": [],
+      "record_digest": "c4c9094309930a9beb5c39575bfa12a4ac2000e408b973577e7a4831a06bade6"
+    },
+    "W-SYNTH-P2": {
+      "schema_version": "1.0.0",
+      "witness_id": "W-SYNTH-P2",
+      "display_name": "Synthetic Primary 2",
+      "transcriber_attribution": "Synthetic Fixture Generator",
+      "source_id": "SRC-SYNTH-W2",
+      "alphabet": "eva",
+      "file_format": "ivtff20",
+      "lineage": {
+        "independence_kind": "independent_primary",
+        "parent_witness_ids": [],
+        "lineage_basis": "Independent synthetic fixture witness",
+        "derivation_operations": []
+      },
+      "ivtff_header_alphabet_code": "Eva-",
+      "covered_folios": [
+        "f900r",
+        "f901r",
+        "f901v",
+        "f902r",
+        "f902v",
+        "f903r",
+        "f903v"
+      ],
+      "known_uncertainties": [],
+      "record_digest": "00666cc54bec12ddb2b4e1e60873aacbb62e89f8c63e642e5486a939380e79d9"
+    }
+  },
+  "normalization_profiles": {
+    "norm-currier-conservative-v1": {
+      "schema_version": "1.0.0",
+      "profile_id": "norm-currier-conservative-v1",
+      "profile_version": "1.0.0",
+      "target_alphabets": [
+        "currier"
+      ],
+      "transforms": [
+        "strip_paragraph_boundary_tags",
+        "strip_inline_editorial_comments",
+        "replace_drawing_interruption_with_separator",
+        "preserve_alternative_readings_bracketed",
+        "preserve_uncertain_word_boundary_distinct",
+        "validate_alphabet_symbols_strict"
+      ],
+      "allowed_glyph_chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+      "description": "Conservative Currier normalization preserving '?' and ',' uncertainty markers and validating A-Z/0-9 symbols strictly.",
+      "profile_digest": "7a43cf20e6f04cb8036e26c88ca3f4952b576871ae4688a02fb93d86418ea475"
+    },
+    "norm-eva-conservative-v1": {
+      "schema_version": "1.0.0",
+      "profile_id": "norm-eva-conservative-v1",
+      "profile_version": "1.0.0",
+      "target_alphabets": [
+        "eva",
+        "eva_basic"
+      ],
+      "transforms": [
+        "strip_paragraph_boundary_tags",
+        "strip_inline_editorial_comments",
+        "replace_drawing_interruption_with_separator",
+        "preserve_alternative_readings_bracketed",
+        "preserve_uncertain_word_boundary_distinct",
+        "validate_alphabet_symbols_strict"
+      ],
+      "allowed_glyph_chars": "abcdefghijklmnopqrstuvwxyz'",
+      "description": "Conservative EVA normalization preserving uncertain word boundaries (','), '?' markers, '[alt:alt]' readings, '{...}' clusters, and '@nnn;' codes.",
+      "profile_digest": "10b379638fbf555adba14a1555a5dbbb368a31b6061441a5c47a7776db909d51"
+    },
+    "norm-eva-split-uncertain-space-v1": {
+      "schema_version": "1.0.0",
+      "profile_id": "norm-eva-split-uncertain-space-v1",
+      "profile_version": "1.0.0",
+      "target_alphabets": [
+        "eva",
+        "eva_basic"
+      ],
+      "transforms": [
+        "strip_paragraph_boundary_tags",
+        "strip_inline_editorial_comments",
+        "replace_drawing_interruption_with_separator",
+        "preserve_alternative_readings_bracketed",
+        "promote_uncertain_word_boundary_to_separator",
+        "validate_alphabet_symbols_strict"
+      ],
+      "allowed_glyph_chars": "abcdefghijklmnopqrstuvwxyz'",
+      "description": "Sensitivity EVA profile promoting uncertain word boundaries (',') to '.' token separators while preserving '[alt:alt]' and '?' markers.",
+      "profile_digest": "5b64e1714dd679c15934c29d95ca0e9dbbd14ac2b5c99984f5b874bb0e3ed550"
+    }
+  },
+  "trust_limitation": "Synthetic infrastructure fixture only.",
+  "catalog_digest": "840b7a5931b2d2bc2443c72500d10d4baa43544ac32471152e75f82e83f5db12"
+}

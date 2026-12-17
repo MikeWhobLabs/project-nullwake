@@ -1,0 +1,255 @@
+#=IVTFF Eva- 2.0 M 5
+# ZL transliteration file, updated from EVMT project
+# Version 3b of 13/05/2025
+#
+<f1r>      <! $Q=A $P=A $F=a $B=1 $I=T $L=A $H=1 $C=1 $X=V>
+# page 1
+# text only
+# Currier's Language A, hand 1
+# There is a key-like sequence in the right margin apparently added after
+# the main text was written. Unclear in Petersen copies, but seems to be
+# the roman alphabet. It starts at the end of the second line and it
+# is not well aligned with the rest of the lines: a,b,c,d,e,f,g,h,
+# i, (j is missing) k, (l,m,n are not readable),o,p,q,r
+# There is non-Voynich text at bottom of folio: the signature
+# of Jacobus de Tepenecz
+#
+# At the end of the paragraphs there are further words (right justified)
+# as if they were the name of the author in a quotation.
+#
+# Next to the end of the 1st line there is a thick non-Voynich symbol
+# resembling an underlined 29 (commented as @254; )
+# The 2nd and 3rd paragraphs start with thick non-Voynich symbols.
+#
+<f1r.1,@P0>       <%>fachys.ykal.ar.ataiin.shol.shory.[cth:oto]res.y.kor.sholdy<!@254;>
+<f1r.2,+P0>       sory.ckhar.or,y.kair.chtaiin.shar.ase.cthar.cthar,dan
+<f1r.3,+P0>       syaiir.sheky.or.ykaiin.shod.cthoary.cthes.daraiin.sy
+<f1r.4,+P0>       soiin.oteey.oteo[s:r],roloty.cthiar,daiin.okaiin.or.okan
+<f1r.5,+P0>       sair,y.chear.cthaiin.cphar.cfhaiin
+<f1r.6,=Pt>       ydaraishy<$>
+#
+<f1r.7,*P0>       <%><!@252;>odar.{c'y}.shol.cphoy.oydar.sh.s.cfhoaiin.shodary
+<f1r.8,+P0>       yshey.shody.okchoy.otchol.chocthy.os,chy.dain.chor.kos
+<f1r.9,+P0>       daiin.shos.cfhol.shody
+<f1r.10,=Pt>      dain.os.teody<$>
+#
+<f1r.11,*P0>      <%><!@253;>ydain.cphesaiin.ols.cphey.ytain.shoshy.cphodal,es
+<f1r.12,+P0>      oksho.kshoy.otairin.oteol.okan.shodain.sckhey.daiin
+<f1r.13,+P0>      shoy.ckhey.kodaiin.cphy.cphodaiils.cthey.sho.oldain.d
+<f1r.14,+P0>      dain.oiin.chol.odaiin.chodain.chdy.ok[a:o]in.d?n.cthy.kod
+<f1r.15,+P0>      daiin.shckhey.{ck}eo.r.char.shey.kol.chol.chol.kor.chal
+<f1r.16,+P0>      sho.chol.shodan.kshy.kchy.d.or.chodaiin.sho.koeam
+<f1r.17,+P0>      ycho.tchey.chekain.sheo,pshol.dydyd.cthy.dai[{cto}:@194;]y
+<f1r.18,+P0>      yto.shol.she.kodshey.cphealy.dar,ain.dain.ckhyds
+<f1r.19,+P0>      dchar.shcthaiin.okaiir.chey.@192;chy.@130;tol.cthols.dlo{ct}o
+<f1r.20,+P0>      shok.chor.chey.dain.ckhey
+<f1r.21,=Pt>      otol.daiiin<$>
+#
+<f1r.22,*P0>      <%>cpho.shaiin.shokcheey.chol.tshodeesy.shey.pydeey.cha.ro,dar
+<f1r.23,+P0>      ydoin.chol.dain.cthal.dar.shear.kaiin.dar.shey.cthar
+<f1r.24,+P0>      cho.?o.kaiin.shoaiin.okol.daiin.far.cthol.daiin.ctholdar
+<f1r.25,+P0>      ycheey.okeey.oky.daiin.okchey.kokaiin.o?chol.k?dchy.dal
+<f1r.26,+P0>      dcheo.shody.koshey.cthy.ok,chey.keey.keey,dal.chtor
+<f1r.27,+P0>      ?eo?.chol.chok.choty.chotey
+<f1r.28,=Pt>      dchaiin<$>
+#
+#
+<f1v>      <! $Q=A $P=B $F=a $B=1 $I=H $L=A $H=1 $C=1 $X=C>
+# page 2
+# herbal
+# Currier's language A, hand 1
+# Plant ID: uva lupi, aterpa belladonn[a], solatrum d[iv|w]ale, solanum nigrum=morella
+# Ref: Fuchs p.398, Fischer p.17
+# Same plant as f102r1[3,2] (Petersen, Stolfi)
+# Two paragraphs of text, plant cutting through middle
+#
+<f1v.1,@P0>       <%>kchsy.chydaiin.ol<->o,l,tchey.char.cfhar,am
+<f1v.2,+P0>       yteey.char.or.ochy<->dcho.lkody.okodar.chody
+<f1v.3,+P0>       da,ckhy.ckhockhy.shy<->dksheey.cthy.kotchody.dal
+<f1v.4,+P0>       dol.chokeo.dair.dam<->sochey.chokody<$>
+#
+<f1v.5,+P0>       <%>potoy.shol.dair.cphoal<->dar.chey.tody.otoaiin.shoshy
+<f1v.6,+P0>       choky.chol.ctho,l,shol.okal<->dolchey.chodo.lol.chy.cthy
+<f1v.7,+P0>       qo<!bar over o>.ol,choees.cheol.dol.cthey<->ykol.dol.dolo.ykol.do,lchiody<!corr?>
+<f1v.8,+P0>       okolshol.kol,kechy.chol.ky<->chol.cthol.chody.chol.daiin
+<f1v.9,+P0>       shor.okol.chol.dol,ky.dar<->shol.dchor.o,tcho.dar.[sh:{@209;h}]ody
+<f1v.10,+P0>      taor.chotchey.dal.chody<->schody.pol.chodar<$>
+#
+#
+<f2r>      <! $Q=A $P=C $F=b $B=2 $I=H $L=A $H=1 $C=1>
+# page 3
+# herbal
+# Currier's language A, hand 1
+# Plant ID: Cyanus segelis coeruleus (Kornblume), centaurea (cf. Holm)
+# Two paragraphs, top one cut in many places. 1 label near plant leaf
+#
+<f2r.1,@P0>       <%>kydainy.ypchol.daiin.otchal<->ypchaiin.ckholsy
+<f2r.2,+P0>       dorchory<->chkar.s<->shor.cthy.{cto}
+<f2r.3,+P0>       qotaiin<->cthey.y<->chor.chy.ydy<->chaiin
+<f2r.4,+P0>       {c'o}aiidy<->chtod,dy<->cphy.dals<->chokaiin.d
+<f2r.5,+P0>       otochor.al<->shodaiin<->chol,dan<->ytchaiin.dan
+<f2r.6,+P0>       saiin.dain,d<->dkol.sor<->ytoldy<->dchol.dchy.cthy
+<f2r.7,+P0>       shor.ckhy.daiiny<->chol,dan<$>
+#
+<f2r.8,+P0>       <%>kydain.shaiin.qoy.s.shol.fodan<->yksh.olsheey.daiildy
+<f2r.9,+P0>       dls,sho.kol.sheey.qokey.ykody.so<->chol,yky.dain.daiisol
+<f2r.10,+P0>      qo'ky.cholaiin.shol.sheky.daiin<->cthey.keol.saiin.e'a'iin
+<f2r.11,+P0>      ychain.dal.chy.dalor.shan.dan<->olsaiin.sheey.ckhor
+<f2r.12,+P0>      okol.chy.chor.cthor.yor.an.chan<->saiin.chety.chyky.sal
+<f2r.13,+P0>      sho.ykeey.chey.daiin.chcthy<$>
+<f2r.14,@Lp>      ytoail
+<f2r.15,@L0>      ios.an.on
+#
+#
+<f2v>      <! $Q=A $P=D $F=b $B=2 $I=H $L=A $H=1 $C=1 $X=O>
+# page 4
+# herbal
+# Currier's language A, hand 1
+# Plant ID: Collocasia, Egyptian lotus, Nymphoides Peltata (R. Zandbergen)
+# Just 8 lines, all cut by plant
+#
+<f2v.1,@P0>       <%>kooiin.cheo,pchor.otaiin,odain.chor<->dair.shty
+<f2v.2,+P0>       kcho,kchy.sho.shol.qotcho.loeees.qoty<->chor.daiin
+<f2v.3,+P0>       otchy.chor.lshy.chol.chody.chodain<->chcthy.daiin
+<f2v.4,+P0>       sho.cholo.cheor.chodaiin<$>
+#
+<f2v.5,+P0>       <%>kchor<!mark above o>.shy.daiiin.ch{cko}m<->s,shey.dor,chol,daiin
+<f2v.6,+P0>       dor.chol.chor.chol.keol.chy.chty<->daiin.o,tchor.chan
+<f2v.7,+P0>       daiin.chotchey.qoteeey.chokeos<->chees.chr.cheaiin
+<f2v.8,+P0>       chokoishe.chor.cheol.chol.dolody<$>
+#
+#
+<f75r>     <! $Q=M $P=A $F=a $B=1 $I=B $L=B $H=2 $C=2>
+# page 147
+# biological
+# Currier's language B, hand 2
+# 2 lakes and 14 nymphs
+#
+<f75r.1,@P0>      <%>kchedykary<->okeey.qokar.shyk,chedy.qotar.shedy
+<f75r.2,+P0>      dain.shey.ly<->ssheol.qol{chh}dy.chedykar.chekeedy.ror
+<f75r.3,+P0>      qokain.chal<->orchey.qey.kain.sheeky.ltain.olkar.or
+<f75r.4,+P0>      dackhy.lkamo<->ykeey.lshey.kal.dy.shey.ok.shey.qokeedy
+<f75r.5,+P0>      shey,kar.chey<->ckhey.r.ain.ol.olsheedy.qokeey.qoky
+<f75r.6,+P0>      pcheykeeor.olky<->dar.okey.qokain.chcthy.qokeedy.qoky
+<f75r.7,+P0>      pchedy.qokshdy<->ytain.chedy.qokar.chy.lol.chedy.qoky
+<f75r.8,+P0>      sor.chey.qokardy<->dsheckhy.qokain.chckhy.lshedy.okeedy
+<f75r.9,+P0>      qokchdy.chcthy.lo<->qokedy.qokan.checkhy.qokar.olchedy.sal
+<f75r.10,+P0>     dshor.qotar.chdy<->shey.qokain.chckhy.dy.otey.tedy.lchedy
+<f75r.11,+P0>     qokeedy.qokair.oly<->qokeedy.dy.qokal.okar.shedy.dor.chekam
+<f75r.12,+P0>     ssheckhy.qokal.oly<->shey.r.ol.cheey.shey.dy,olshedy.qoky
+<f75r.13,+P0>     pchedy.keedy.qokedy<->qokedy.qokedy.qokedy.qokain.olshedy
+<f75r.14,+P0>     sain.al,keishy.qokain,dy<->olshedy.qokain.chckhy.qokain.otar,aly
+<f75r.15,+P0>     sain.qokain.qolkeeoly<->saiin.chedy<->sol.or.shedy.okchdy.qoky
+<f75r.16,+P0>     dshedy.qokar.sheedy.lch<->shokain.chy<->okshedy.qokain.chedy
+<f75r.17,+P0>     pchedar.shepchy.lshedary<->dal<->shal<->shy,kol.shedy.qokam
+<f75r.18,+P0>     sol.sheedy.qol.shedy.qol<->otain.char.sar.oly
+<f75r.19,+P0>     qokshedy.qol,shey.qoky<->shey.{ith}ey.qokain.ar
+<f75r.20,+P0>     ry,shey.qor.chey.lchey,lo<->ydain.shey.qokain
+<f75r.21,+P0>     oqokain.chey.qckhsy.or<->ysheor.ol.lor.am
+<f75r.22,+P0>     odar,shey.qokain.chedy<->or,shey.kar.chedy,sar
+<f75r.23,+P0>     pchey,kshey.qokeey.qokal<->sshey.qol.chedyqokam
+<f75r.24,+P0>     qokain.olkeey.qolkary<->sain.checthy.lor.ol
+<f75r.25,+P0>     sain.shckhy.qokeedy.shy.dy<->qokeedy.lchedy.ram
+<f75r.26,+P0>     dain.ol.sheol.dain.ol.qoly<->dar,ajy<$>
+#
+<f75r.27,+P0>     <%>pdalshor.shtol.qoty.pshar.shedy.okaldy<->dar.otar.otody.dy.rol
+<f75r.28,+P0>     tchedy.pchedy.qokeey.sol.oldair.shecthy.qol<->l.sheedy.qokeedy.lolchedy
+<f75r.29,+P0>     dain.chkal.dy.lo,lkaiin.ol.okeedyqol.dain.olchey.qokeedy.chedy.qotan
+<f75r.30,+P0>     qo,dain.cheeky.qokey.qokain.cheky.qokal.dain.chedy.o,kalol,shedy.okar,olom
+<f75r.31,+P0>     dshedy.qokey.chckhy.qokar.shedy.chey.qoked.qokedy.daldy<$>
+#
+<f75r.32,+P0>     <%>polshy.dal.shedy.qokain.dar.chsdy.shedy.qotar.shedy.ldy
+<f75r.33,+P0>     qokeey.l,shedy.qo,l.chedy.qokain.chcthedy.ltedy.darom
+<f75r.34,+P0>     s,olkedy.okal.dar.oty.okar.otar.ol,kain.oltedy
+<f75r.35,+P0>     qokain.sheety.qokain.dar.dar.shedy.qoka[in:r].oldy
+<f75r.36,+P0>     sol.keedy.qokeedy.qokey.okar.otar.dardardy
+<f75r.37,+P0>     qokedy.dy.sheety.qokedy.qokeedy.qokechdy.lol
+<f75r.38,+P0>     qokeedy.qokeedy.qokedy.qokedy.qokeedy.ldy
+<f75r.39,+P0>     yshedy.qokeedy.qokeedy.olkeedy.otey.koldy
+<f75r.40,+P0>     dar.shedy.qokain.shedy.dal,keedy.rshedy
+<f75r.41,+P0>     sokeedy.qokeedy.oteedy.qoky.dy,keedy.sy
+<f75r.42,+P0>     dshedy.qokedy.qokeedy.qoteey.qoteedy.d[o:a]r
+<f75r.43,+P0>     yshedy.chekar.oldy.qokain.chkar.otar,oldy
+<f75r.44,+P0>     dchedy.sain.okedy.qokedy.otedy.okoldy.otar.otam.olaiin.ch<->dar.dy
+<f75r.45,+P0>     sshedy.shckhy.qokey.okedy.sarol.oty.otedy.qotedy.otedy.okaiin
+<f75r.46,+P0>     qokey.qokedy.sheol.qokedy.dain.shedy.otol,chedy.ol[o:a]r<$>
+#
+# Text inside loop near top of page transcribed as block
+<f75r.47,@Pb>     <%>sal.okeedy
+<f75r.48,+Pb>     daly.ychey
+<f75r.49,+Pb>     sols.dara
+<f75r.50,+Pb>     ychty
+<f75r.51,+Pb>     saino
+<f75r.52,+Pb>     saldy
+<f75r.53,+Pb>     dainy<$>
+#
+#
+<f76r>     <! $Q=M $P=C $F=b $B=2 $I=T $L=B $H=2 $C=2 $X=S>
+# page 149
+# text only
+# reversed in Brumbaugh p114
+# Currier's language B, hand 2
+# has 'key-like' sequence, here transcribed as L0 labels
+# at approximately the right place reading: sdqsolkrs
+#
+<f76r.1,@P0>      <%>potchokor.chcfhdy.opshdy.qolp.chcphy.chcphdy.opshey.qofshy.opchdy.sain.as,y
+<f76r.2,+P0>      dshedy.qotddyar.cthar.chep.dain.okain.qokeor.shedy.qol.ain.sheals,qokeey
+<f76r.3,+P0>      yshey.qokeey.qokey.qokeed.okedy.shky.qotedy.otedy.shol,qoty.ol,chedy.aiiny
+<f76r.4,*L0>      s
+<f76r.5,=P0>      qokedy.qokeey.or,or.or.chkorol.otey.qokedy.lkedy.chdy.qokchdy.qokal.chdam
+<f76r.6,+P0>      solchedy.qokeedy.qopchedy.qokeeo.rol.shedy.qokedy.sheey.okees.al.al.chedain.dar
+<f76r.7,*L0>      d
+<f76r.8,=P0>      qoaiin.ches.okeedal.qoked.qokeey.shedy.chey.lkeedy.okey.dar.aiin.chekain.oldy
+<f76r.9,+P0>      shed.al,shckhy.[r:s],ain.chcphedy.ain.olkeey.lkar.ain.otchy.lkain.chedy.dar.daly
+<f76r.10,*L0>     q
+<f76r.11,=P0>     qotedshedy.qorain.oteedy.chedy.ol.chdy.raiiin.chekain.dain.chckhy,sal.oty
+<f76r.12,+P0>     solshedy.qool.qctheed.shdy.qa.ol.keey.dain.saiin.s.ar.shedy.qokeor,okeedy
+<f76r.13,+P0>     qokeedy.checthy.chckhey.okal.okaiin.sheckhey.okeedy.otey.dal.y,kal.chedy,sar
+<f76r.14,*L0>     s
+<f76r.15,=P0>     chorshedy.qoked.okees,al.ar.aiin.ar,ain.chckheed,lchedy.shedy.qolair.chedy
+<f76r.16,+P0>     qotes.chedy.shckhy.qokeey.okeey.kain.checkhy.qokeedy.qotey.qotain.chekair
+<f76r.17,+P0>     chey.chckh.shey.qeeey.chol.lkain.shedy.qokeedy.okain.chedy.okeed.qokaloro
+<f76r.18,*L0>     o
+<f76r.19,=P0>     dcheedy.qolchey.qokeey.qokeey.chedy.qokar.shedy.shedy.lshedy.qolchedy.otedyl
+<f76r.20,+P0>     dshedy.qo.chedy.lchedy.qokey.qolchey.qotain.chckhy.shckhy.lchar.okar.alchdy
+<f76r.21,+P0>     qokch[s:?]dy.okeey,lchedy.qo.olain.ot.shedy.qotaly.dar.sain.shedy.oleeed
+<f76r.22,*L0>     l
+<f76r.23,=P0>     sheedy.qokedy.chedy.chedy.qokain.chckhy.olchy.l,ain.shedy.olaiin.chedy,qokey
+<f76r.24,+P0>     dalshedy.qol,sheedy.qokaldy.chepy.dain.alolor.olain.chedy.shecthy.qokey.lor
+<f76r.25,+P0>     qoloin.chey.qokeey.lchedy.chckhy.chey,ky.chey.qolal.lklchey.lchedy.chey.llaiir,y
+<f76r.26,+P0>     shedal.shey.qokey.qolchedy.qolain.ain.chey.qokaiin.okain.cheedy.lchey,l,oly.dy
+<f76r.27,*L0>     k
+<f76r.28,=P0>     soin.sheey.chear.ol,aiin.chodaiin.qokaiin.chey.qokalchey.dal,chdy.dal.ytal
+<f76r.29,+P0>     qokar.shedy.shedy.qokar.shedy.qokain.dar.shey.lshcthy.okar.okain.y,laiin,y
+<f76r.30,+P0>     darchey.cheolchey.shcthy.chedy.qo.qokey.dalaiin.sheeky.qokain.olky.sain.chy
+<f76r.31,*L0>     r
+<f76r.32,=P0>     che[o:a],r.ain.okaiin.dain.chey.dalshedy.qokaiin.che[o:a]l.shy.chedy.rain.chedy.shy
+<f76r.33,+P0>     qokedy.lkey.kal.shedy.qopchey.qo,l,pchedy.okchy.chckhy.shey.lol.r,ol.sheey.dar
+<f76r.34,+P0>     cheor.shey.qoolkal,shedy.shedy.shey.shedy.ollchy.shlches.shcthy.sain.oly
+<f76r.35,+P0>     sain.shedy.lshey.qokal.chcthy.okeolor.cheol.otar.chedy.qol.chcthy.chckhy
+<f76r.36,+P0>     qok[a:o]l.shedy.sheol.cheol.alshy.chol,chdy.talor.ol,alor.chol.okeor,ar,o.oly
+<f76r.37,*L0>     s
+<f76r.38,=P0>     oteey.lchey.chey.olsheol.qokal.chal<$>
+#
+<f76r.39,+P0>     <%>polalchdy.pshedy.opchedy.qokas.yksheol.qokeedy.oty,lshed.chpsheedy.ytal
+<f76r.40,+P0>     qolchey.shckhy.qokey.lchy.opchey.dain.shdy.qokedar.olchdy.sor.oty.dy.lchedy
+<f76r.41,+P0>     sain.ar.okedy.lcheey.qokey.shckhy.otedy.qokal.shey,qoky.dain.chedy.qokchd[y:a]l
+<f76r.42,+P0>     dain.chey.lsh.daiin.chey.lchedy.qol[a:o]in.qotal.shedy.dy.shecthy.otalam
+<f76r.43,+P0>     sor.shey.qokey.qokar.sheeoldy.chol.oly.chaly.lol.chdy<$>
+#
+<f76r.44,+P0>     <%>poleedaran.shckhy.qoty.ykar.alol.lkaiin.ol,shedy.otain.okar.opar.kolpy
+<f76r.45,+P0>     y,shedy.qo.or.okain.shey.qokaiin.okeedy.qochy.as.[o:a]in.sheey.chckhy
+<f76r.46,+P0>     dain.shear.okedy.otedy.okedy.lchedy.chedy.okar.chedy.otarain
+<f76r.47,+P0>     dain.chckhy.[o:a]r,aiin.sheey.qockhey.olchdar.sheey.otedy.olain.oky
+<f76r.48,+P0>     saiin.shckhy.lkeedy.qoky.okain.ytain.oteedy.okedor.shedy.qokal
+<f76r.49,+P0>     saiin.olaiin.oky.shol.sain.oky.l,kar.chedy.lkar.al.loral
+<f76r.50,+P0>     [p:f]chedy.@174;.sal.dol.shdy.olkedy.qokaiin.otal.rory<$>
+#
+<f76r.51,+P0>     <%>qkor.shedy.shey.keedy.sal.raiin.opchdy.dar,chedy.qopchedy.ro[r:s]ol
+<f76r.52,+P0>     olsheed.qokedy.qokeedy.qokedy.lkedy.lsheedy.okar.shedy.otain
+<f76r.53,+P0>     saiin.qol.shedy.ol.chedor.chal.shed.qoteedy.dshdy.okal.chedyl
+<f76r.54,+P0>     dal,or,chedy.qolaiin.okedal.olchedy.chdol.olchedy.choly.aiin,y
+<f76r.55,+P0>     sain.sheey.or.ar.al.solshey.okeedy.ldaiin.checkhey.okedalor
+<f76r.56,+P0>     qokaiin.ol.shedy.qokeey.or.shdy<$>
+#
+#

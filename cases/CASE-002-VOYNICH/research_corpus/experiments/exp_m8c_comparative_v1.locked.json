@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "experiment_id": "exp-m8c-comparative-v1",
+  "title": "CASE-002 M8C First Comparative Generative Experiment (H1 Wheel vs N0/N1/N2 vs H2 Pliny Latin)",
+  "research_question": "Can a compact rotating-wheel state machine (H1-MECH-WHEEL-V1) reproduce multiple statistical characteristics of Voynichese relative to i.i.d. symbol (N0), token-shuffle (N1), order-2 char Markov (N2), and reversible Pliny Latin verbose cipher (H2-VERBOSE-CIPHER-V1) baselines without meaningful content?",
+  "hypothesis_ids": [
+    "H1-MECHANICAL-GENERATION",
+    "H2-ENCODED-NATURAL-LANGUAGE",
+    "H3-HYBRID-MIXED-SYSTEM"
+  ],
+  "hypothesis_registry_digest": "a92308caf69952fa7e662261fc5e88cb627a713cd3b0c73e67fc0abab19bcc42",
+  "corpus_catalog_digest": "e102ecf46601981e46e4e92fe45fe61b795cdc59f828ac6a1ad5f7dedbaf0ed1",
+  "source_ids": [
+    "SRC-VOYNICHNU-ZL3B-M8B",
+    "SRC-VOYNICHNU-IT2A-M8B",
+    "SRC-VOYNICHNU-VT0E-M8B",
+    "SRC-VOYNICHNU-CD2A-M8B"
+  ],
+  "witness_ids": [
+    "W-ZL3B",
+    "W-IT2A",
+    "W-VT0E",
+    "W-CD2A"
+  ],
+  "normalization_profile_ids": [
+    "norm-eva-conservative-v1",
+    "norm-eva-split-uncertain-space-v1",
+    "norm-currier-conservative-v1"
+  ],
+  "normalization_profile_digests": {
+    "norm-currier-conservative-v1": "7a43cf20e6f04cb8036e26c88ca3f4952b576871ae4688a02fb93d86418ea475",
+    "norm-eva-conservative-v1": "10b379638fbf555adba14a1555a5dbbb368a31b6061441a5c47a7776db909d51",
+    "norm-eva-split-uncertain-space-v1": "5b64e1714dd679c15934c29d95ca0e9dbbd14ac2b5c99984f5b874bb0e3ed550"
+  },
+  "measurement_definitions": [
+    {
+      "measurement_id": "M1-GLYPH-FREQ",
+      "measurement_kind": "glyph_frequencies",
+      "description": "Per-folio and aggregate transcription-symbol frequencies over confirmed tokens plus separate uncertainty-marker counts.",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M2-TOKEN-LEN",
+      "measurement_kind": "token_lengths",
+      "description": "Token-length histogram over confirmed normalized tokens under each compatible profile.",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M3-TOKEN-FREQ",
+      "measurement_kind": "token_frequencies",
+      "description": "Repeated token-type frequency table, hapax count, and top-20 ranked confirmed tokens.",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M4-GLYPH-POS",
+      "measurement_kind": "glyph_positions",
+      "description": "Within-token transcription-symbol position counts (single, initial, medial, final).",
+      "parameters": {}
+    },
+    {
+      "measurement_id": "M5-CHAR-NGRAM",
+      "measurement_kind": "char_ngrams",
+      "description": "Within-token character bigram and trigram frequencies without crossing token or line boundaries.",
+      "parameters": {
+        "orders": {
+          "type": "list",
+          "value": [
+            {
+              "type": "unsigned",
+              "value": 2
+            },
+            {
+              "type": "unsigned",
+              "value": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "parameters": {
+    "generated_folios_primary": {
+      "type": "unsigned",
+      "value": 20
+    },
+    "generated_lines_primary": {
+      "type": "unsigned",
+      "value": 400
+    },
+    "h1_candidate_grid_size": {
+      "type": "unsigned",
+      "value": 6
+    },
+    "h1_max_rings": {
+      "type": "unsigned",
+      "value": 4
+    },
+    "h1_max_slot_chars": {
+      "type": "unsigned",
+      "value": 4
+    },
+    "h1_max_slots_per_ring": {
+      "type": "unsigned",
+      "value": 12
+    },
+    "h1_max_total_slots": {
+      "type": "unsigned",
+      "value": 44
+    },
+    "ngram_orders": {
+      "type": "list",
+      "value": [
+        {
+          "type": "unsigned",
+          "value": 2
+        },
+        {
+          "type": "unsigned",
+          "value": 3
+        }
+      ]
+    },
+    "sensitivity_seeds": {
+      "type": "list",
+      "value": [
+        {
+          "type": "unsigned",
+          "value": 0
+        },
+        {
+          "type": "unsigned",
+          "value": 1
+        },
+        {
+          "type": "unsigned",
+          "value": 2
+        }
+      ]
+    }
+  },
+  "inclusion_criteria": [
+    "Include all 80 folios across 6 complete quires (Q1, Q6, Q11, Q13, Q17, Q19) from VOYNICH-M8B-RESEARCH-80F.",
+    "Enforce folio, bifolium, quire, and codicological section isolation per part-m8b-80f-quire-section-v1.",
+    "Retain W-VT0E strictly as a Takahashi derivative control and W-CD2A strictly for its 52-folio verified subset without imputation."
+  ],
+  "exclusion_criteria": [
+    "Exclude tokens containing '?', '[...]', '{...}', '@nnn;', or ',' (under conservative profiles) from confirmed statistical counts and account them separately.",
+    "Exclude cross-alphabet direct comparisons between EVA/EvaBasic and Currier without an explicit alphabet mapping."
+  ],
+  "planned_comparisons": [
+    {
+      "comparison_id": "CMP-ZL3B-IT2A-CONS",
+      "left_witness_id": "W-ZL3B",
+      "right_witness_id": "W-IT2A",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Compare two independent primary EVA witnesses under identical conservative normalization."
+    },
+    {
+      "comparison_id": "CMP-IT2A-VT0E-CONS",
+      "left_witness_id": "W-IT2A",
+      "right_witness_id": "W-VT0E",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Demonstrate derivative/non-independent witness warning on two distributions of Takahashi 1999."
+    }
+  ],
+  "evaluation_criteria": [
+    "Exploratory cross-section stress test ONLY: M8B HeldOut Q13 statistics were previously observed, so M8C does not claim confirmatory statistical independence.",
+    "Compare all 10 metrics individually plus pre-registered equal-weight 10-dimension aggregate without hiding per-metric failures.",
+    "H3-HYBRID-REGIME-V1 is deferred; M8C establishes no superiority over hybrid models and cannot claim historical authorship or hoax proof."
+  ],
+  "implementation_version": "0.1.0",
+  "lifecycle_state": "predictions_locked",
+  "lifecycle_history": [
+    {
+      "from": "draft",
+      "to": "registered",
+      "reason": "Lock M8C comparative experimental protocol prior to Stage B fitting and Stage E cross-section evaluation",
+      "actor": "nullwake-m8c"
+    },
+    {
+      "from": "registered",
+      "to": "predictions_locked",
+      "reason": "Lock M8C comparative experimental protocol prior to Stage B fitting and Stage E cross-section evaluation",
+      "actor": "nullwake-m8c"
+    }
+  ],
+  "partition_id": "part-m8b-80f-quire-section-v1",
+  "partition_manifest_digest": "0c207222639893f8860a883027d839dd44e4bfb5162b1189094ad1ca872555c9",
+  "evaluation_mode": "exploratory",
+  "random_seed": 0,
+  "digest_strategy": "canonical_btreemap_json_no_floats_sha256",
+  "trust_limitation": "Local SHA-256 lock_digest ensures post-registration integrity only; no external timestamp authority is configured.",
+  "lock_digest": "f06856f99eb6ae2783ae57d5a900b2d30f56c7c5040b41437980ee0a8c20a449"
+}

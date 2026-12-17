@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "experiment_id": "exp-m8d1-dose-response-v1",
+  "title": "CASE-002 M8D.1 Bounded Mechanical Dose-Response Refinement",
+  "research_question": "Do intermittent local single-ring advancement (6.25%-50% or carry-triggered) and graded line-boundary modulation (12.5%-50% or cyclic 3-slot sub-arc) resolve M8D's binary overshoots on Dev & Val without collapsing reachable states or vocabulary before M8E?",
+  "hypothesis_ids": [
+    "H1-M8D1-A-INTERMITTENT-LOCAL-ADVANCEMENT",
+    "H1-M8D1-B-GRADED-BOUNDARY-MODULATION",
+    "H1-M8D1-C-STATE-SPACE-PRESERVATION",
+    "H1-MECHANICAL-GENERATION",
+    "H2-ENCODED-NATURAL-LANGUAGE",
+    "H3-HYBRID-MIXED-SYSTEM"
+  ],
+  "hypothesis_registry_digest": "9084932ba884d72bc70e337bea9b077f9f731ac5896fd7676ea7406fb54e3760",
+  "corpus_catalog_digest": "e102ecf46601981e46e4e92fe45fe61b795cdc59f828ac6a1ad5f7dedbaf0ed1",
+  "source_ids": [
+    "SRC-BEINECKE-MS408",
+    "SRC-VOYNICHNU-CD2A-M8B",
+    "SRC-VOYNICHNU-IT2A-M8B",
+    "SRC-VOYNICHNU-VT0E-M8B",
+    "SRC-VOYNICHNU-ZL3B-M8B"
+  ],
+  "witness_ids": [
+    "W-CD2A",
+    "W-IT2A",
+    "W-VT0E",
+    "W-ZL3B"
+  ],
+  "normalization_profile_ids": [
+    "norm-currier-conservative-v1",
+    "norm-eva-conservative-v1",
+    "norm-eva-split-uncertain-space-v1"
+  ],
+  "normalization_profile_digests": {
+    "norm-currier-conservative-v1": "7a43cf20e6f04cb8036e26c88ca3f4952b576871ae4688a02fb93d86418ea475",
+    "norm-eva-conservative-v1": "10b379638fbf555adba14a1555a5dbbb368a31b6061441a5c47a7776db909d51",
+    "norm-eva-split-uncertain-space-v1": "5b64e1714dd679c15934c29d95ca0e9dbbd14ac2b5c99984f5b874bb0e3ed550"
+  },
+  "measurement_definitions": [
+    {
+      "measurement_id": "M8D1-DOSE-RESPONSE-ENDPOINTS",
+      "measurement_kind": "adj_edit1_line_init_h2_matched_ttr_aggregate",
+      "description": "Primary: adj_edit1_ppm, line_initial_tvd_ppm, H2, matched_ttr_ppm (N=min & N=1991). Secondary: full 10-metric M8C breakdown with unchanged equal-weight aggregate.",
+      "parameters": {}
+    }
+  ],
+  "parameters": {
+    "candidate_budget_max": {
+      "type": "unsigned",
+      "value": 18
+    },
+    "generated_folios_primary": {
+      "type": "unsigned",
+      "value": 20
+    },
+    "generated_lines_primary": {
+      "type": "unsigned",
+      "value": 400
+    },
+    "local_dose_levels_ppm": {
+      "type": "list",
+      "value": [
+        {
+          "type": "unsigned",
+          "value": 0
+        },
+        {
+          "type": "unsigned",
+          "value": 62500
+        },
+        {
+          "type": "unsigned",
+          "value": 125000
+        },
+        {
+          "type": "unsigned",
+          "value": 250000
+        },
+        {
+          "type": "unsigned",
+          "value": 500000
+        },
+        {
+          "type": "unsigned",
+          "value": 1000000
+        }
+      ]
+    },
+    "matched_vocab_window_n": {
+      "type": "unsigned",
+      "value": 1991
+    },
+    "min_reachable_states_gate": {
+      "type": "unsigned",
+      "value": 500
+    },
+    "min_val_matched_ttr_gate_ppm": {
+      "type": "unsigned",
+      "value": 300000
+    },
+    "sensitivity_seeds": {
+      "type": "list",
+      "value": [
+        {
+          "type": "unsigned",
+          "value": 0
+        },
+        {
+          "type": "unsigned",
+          "value": 1
+        },
+        {
+          "type": "unsigned",
+          "value": 2
+        }
+      ]
+    }
+  },
+  "inclusion_criteria": [
+    "Dev(42f) & Val(18f) used exclusively for Arms A/B/C evaluation and deterministic finalist selection; Q13(20f) strictly exploratory cross-section check post-freeze."
+  ],
+  "exclusion_criteria": [
+    "No tuning on Q13; stochastic variant M8D1-A-STOCH-125 segregated from deterministic selection; no access to any M8E corpus."
+  ],
+  "planned_comparisons": [
+    {
+      "comparison_id": "CMP-M8D1-ARM-A-CURVE",
+      "left_witness_id": "W-ZL3B",
+      "right_witness_id": "W-ZL3B",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Arm A monotonic vs nonlinear dose-response curve (0%..100% + carry trigger)."
+    },
+    {
+      "comparison_id": "CMP-M8D1-ARM-B-CURVE",
+      "left_witness_id": "W-ZL3B",
+      "right_witness_id": "W-ZL3B",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Arm B graded boundary modulation curve (0%..100% + 3-slot cyclic sub-arc)."
+    }
+  ],
+  "evaluation_criteria": [
+    "Apply strict candidate budget <= 18, segregate stochastic model, enforce vocabulary/state-space preservation gate prior to Q13, and report negative results explicitly if no variant materially beats controls."
+  ],
+  "implementation_version": "0.1.0",
+  "lifecycle_state": "predictions_locked",
+  "lifecycle_history": [
+    {
+      "from": "draft",
+      "to": "registered",
+      "reason": "Register bounded M8D.1 18-candidate dose-response protocol before execution",
+      "actor": "nullwake-m8d1",
+      "recorded_at_utc": "2026-12-16T20:45:00Z"
+    },
+    {
+      "from": "registered",
+      "to": "predictions_locked",
+      "reason": "Lock M8D.1 dose levels, state-space gate, and budget <= 18 before Dev/Val/Q13 run",
+      "actor": "nullwake-m8d1",
+      "recorded_at_utc": "2026-12-16T20:45:00Z"
+    }
+  ],
+  "revises": "exp-m8d-ablation-v1",
+  "revision_reason": "Final bounded dose-response refinement before M8E independent holdout",
+  "partition_id": "part-m8b-80f-quire-section-v1",
+  "partition_manifest_digest": "0c207222639893f8860a883027d839dd44e4bfb5162b1189094ad1ca872555c9",
+  "evaluation_mode": "exploratory",
+  "random_seed": 0,
+  "digest_strategy": "canonical_btreemap_json_no_floats_sha256",
+  "trust_limitation": "Local SHA-256 lock digest prevents post-registration tampering; Q13 remains observed exploratory data.",
+  "lock_digest": "550ba8b5fa948d1fd6241354fde9114af6a866c45744bbcb1e54e5990e0a90d5"
+}
