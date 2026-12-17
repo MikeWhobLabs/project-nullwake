@@ -1,2 +1,5 @@
-# Content-addressed ingest artifacts must retain exact bytes (SHA-256 identity).
+# Content-addressed ingest artifacts and raw transcription witnesses must retain exact LF bytes across platforms (SHA-256 identity).
 cases/**/store/objects/** binary
+cases/**/sources/raw/** text eol=lf
+cases/**/raw/** text eol=lf
+cases/**/*.txt text eol=lf

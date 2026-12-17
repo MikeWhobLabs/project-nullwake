@@ -1,12 +1,12 @@
 {
     "schema_version":  "1.1.0",
-    "generated_utc":  "2026-12-17T00:23:29Z",
+    "generated_utc":  "2026-12-17T00:56:12Z",
     "source_private_commit_sha":  "ae6b4264c37afcacf17fd8a5cf4d7bc23925fc76",
     "target_public_release":  "v0.1.0",
     "target_org_repo":  "MikeWhobLabs/project-nullwake",
     "counts":  {
-                   "byte_identical":  276,
-                   "public_modified":  160,
+                   "byte_identical":  275,
+                   "public_modified":  161,
                    "newly_authored":  13,
                    "total_manifested_public_files":  449,
                    "deliberately_excluded_total":  346
@@ -38,11 +38,6 @@
                                  }
                              ],
     "byte_identical":  [
-                           {
-                               "path":  ".gitattributes",
-                               "sha256":  "b0a8e890a0de00b4cff4f5e558933be2178f3e2e9f7550e54290bdc6312e77a3",
-                               "size_bytes":  114
-                           },
                            {
                                "path":  ".gitignore",
                                "sha256":  "f082162489e28a20a6e63dc607f6057e74f67221fb5d4ae766a19db3ec319b64",
@@ -1420,6 +1415,13 @@
                            }
                        ],
     "public_modified":  [
+                            {
+                                "path":  ".gitattributes",
+                                "private_sha256":  "b0a8e890a0de00b4cff4f5e558933be2178f3e2e9f7550e54290bdc6312e77a3",
+                                "public_sha256":  "0edd38b2a7a4a97ad918c81bdabafd423911ea41248c841ca14964527de9fe9c",
+                                "size_bytes":  257,
+                                "reason":  "Added LF preservation rules for content-addressed raw transcription files under cases/ to prevent Windows core.autocrlf SHA-256 drift."
+                            },
                             {
                                 "path":  "Cargo.toml",
                                 "private_sha256":  "c693d8fe35bc41d0385bf8e299768a6c0455aaef337f0d34d79d3804cf74d385",
