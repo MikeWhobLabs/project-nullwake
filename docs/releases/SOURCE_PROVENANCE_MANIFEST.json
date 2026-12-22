@@ -1,14 +1,14 @@
 {
     "schema_version":  "1.1.0",
-    "generated_utc":  "2026-12-17T00:56:12Z",
-    "source_private_commit_sha":  "ae6b4264c37afcacf17fd8a5cf4d7bc23925fc76",
-    "target_public_release":  "v0.1.0",
+    "generated_utc":  "2026-12-22T19:37:38Z",
+    "source_private_commit_sha":  "2f44f31c83945f07e2f1938010dc6217053f82b5",
+    "target_public_release":  "v0.1.1",
     "target_org_repo":  "MikeWhobLabs/project-nullwake",
     "counts":  {
-                   "byte_identical":  275,
+                   "byte_identical":  277,
                    "public_modified":  161,
-                   "newly_authored":  13,
-                   "total_manifested_public_files":  449,
+                   "newly_authored":  14,
+                   "total_manifested_public_files":  452,
                    "deliberately_excluded_total":  346
                },
     "exclusion_categories":  [
@@ -39,13 +39,18 @@
                              ],
     "byte_identical":  [
                            {
+                               "path":  ".gitattributes",
+                               "sha256":  "0edd38b2a7a4a97ad918c81bdabafd423911ea41248c841ca14964527de9fe9c",
+                               "size_bytes":  257
+                           },
+                           {
                                "path":  ".gitignore",
                                "sha256":  "f082162489e28a20a6e63dc607f6057e74f67221fb5d4ae766a19db3ec319b64",
                                "size_bytes":  172
                            },
                            {
                                "path":  "Cargo.lock",
-                               "sha256":  "f7c61de5a3de4d5e290ecc49ee270eb171fa1fbc5894ae2b0226b58f3b97b51b",
+                               "sha256":  "53ead24e42d07604415b9e0a43759742b1928dd26d95c30e0f18e75f0fbc4219",
                                "size_bytes":  30613
                            },
                            {
@@ -1409,19 +1414,17 @@
                                "size_bytes":  1226
                            },
                            {
+                               "path":  "scripts/reconstruct_pliny_control.py",
+                               "sha256":  "bb073e96dacf743001cc2d132f84b54fab3757e13f491b86e255718647c5b277",
+                               "size_bytes":  5135
+                           },
+                           {
                                "path":  "scripts/replay_decision_log.py",
                                "sha256":  "80d3b2c1c6ed5284ec9ae433af8454b4a4cc356ea100970ac293cf622a03b2eb",
                                "size_bytes":  462
                            }
                        ],
     "public_modified":  [
-                            {
-                                "path":  ".gitattributes",
-                                "private_sha256":  "b0a8e890a0de00b4cff4f5e558933be2178f3e2e9f7550e54290bdc6312e77a3",
-                                "public_sha256":  "0edd38b2a7a4a97ad918c81bdabafd423911ea41248c841ca14964527de9fe9c",
-                                "size_bytes":  257,
-                                "reason":  "Added LF preservation rules for content-addressed raw transcription files under cases/ to prevent Windows core.autocrlf SHA-256 drift."
-                            },
                             {
                                 "path":  "Cargo.toml",
                                 "private_sha256":  "c693d8fe35bc41d0385bf8e299768a6c0455aaef337f0d34d79d3804cf74d385",
@@ -1431,16 +1434,16 @@
                             },
                             {
                                 "path":  "crates/nullwake/Cargo.toml",
-                                "private_sha256":  "2b7721853c204621acbc522619722909c4c968677bac5c17f1c419d41836bbf8",
-                                "public_sha256":  "2b335d2c570f69b6bba1a40d900f0f8344bc59fb1b652f1b958c3860f6f33768",
-                                "size_bytes":  1337,
+                                "private_sha256":  "3288bdc4a05adb1e4889179a5517c825802839a94a257e0f9d06fd45c8cf4abe",
+                                "public_sha256":  "8dfc935bffc24053af05e61e94693b22b095bd0e71c4656d8660c5d919b126e9",
+                                "size_bytes":  1330,
                                 "reason":  "Updated metadata/description, gated Pliny CLI integration tests behind pliny-external-control, added [lints] workspace = true."
                             },
                             {
                                 "path":  "crates/nullwake/src/main.rs",
-                                "private_sha256":  "02b4d2d6c3f1b0736f19f31bfb6380a4f3947c5a77e3b6f0319f3cc84b4c7858",
-                                "public_sha256":  "51e7812e25184c0d8aeb376f96810061d6ade1566ef46d92f90043992211e77a",
-                                "size_bytes":  144214,
+                                "private_sha256":  "62e2cb00675231b4019e229e82eec5e071f58cc7cc1a90891eafe9135af86fa9",
+                                "public_sha256":  "533945a355089c39d4710c1b74603a46827a5d99d2138100a6964abf7c4ee0ea",
+                                "size_bytes":  147527,
                                 "reason":  "Removed CASE-001-specific ingest/hypothesis/fallback subcommands under Option C architecture."
                             },
                             {
@@ -1494,9 +1497,16 @@
                             },
                             {
                                 "path":  "crates/nullwake/tests/voynich_cli_m8e.rs",
-                                "private_sha256":  "3fbb60cf41036743971c2f487539c8ebce81aee21554aa9970df627e39809102",
-                                "public_sha256":  "a18b812b4a7df8dcd9dcf270262213dc42572e1be25218c45edc22e697c3c1d1",
-                                "size_bytes":  7055,
+                                "private_sha256":  "c1b5396bf1e8ac9f1d8207201d82217544de2bbcc59a6212d51c5dc98a8c6706",
+                                "public_sha256":  "c444bd7381e08ab5b163e2a310116632aa7053f8b1788e83f7e013f2b9d31c37",
+                                "size_bytes":  9635,
+                                "reason":  "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+                            },
+                            {
+                                "path":  "crates/nullwake/tests/voynich_cli_m8e_ergonomics.rs",
+                                "private_sha256":  "b95b91fc257c4cc3ca0c5bee3e293786663c75f03d7eb05fd399c9ab8e3aa608",
+                                "public_sha256":  "eab0bf47c41dfdc9f40a0a70c37492f2d580133ef6b1669eb1287bcc6c1c0f3f",
+                                "size_bytes":  2064,
                                 "reason":  "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
                             },
                             {
@@ -2531,8 +2541,8 @@
                             {
                                 "path":  "M8E_EVALUATOR_INSTRUCTIONS.md",
                                 "private_sha256":  "cc03d08e2e04ce6b9df6202bcfbd6ddaba319cf854c8fd291b68f6cc2fb67d84",
-                                "public_sha256":  "5cfe66dc316c8f6514a621c160302dc1d807c53170014f05fb0a68e9839e85d9",
-                                "size_bytes":  5059,
+                                "public_sha256":  "ef3b520a8e1520061975c2c29c1c5de907309b76fccba7a22fabab9fb7262779",
+                                "size_bytes":  5684,
                                 "reason":  "Updated for public repository layout with Pliny/frozen_model_package.json clearance and reconstruction instructions."
                             },
                             {
@@ -2551,12 +2561,12 @@
                            },
                            {
                                "path":  "CHANGELOG.md",
-                               "sha256":  "cb1fccaa914a9502d316318368ce7075415d6a045ca28e153011d71566d451dc",
-                               "size_bytes":  1837
+                               "sha256":  "f1ba0755c6d0e651a062c3e385b3c223832c1e8b857705115ed90265a2d810a1",
+                               "size_bytes":  3293
                            },
                            {
                                "path":  "CITATION.cff",
-                               "sha256":  "6185ec1301679f71041fa65366817da79c740146a14bcc0e119d2349dc0f6452",
+                               "sha256":  "5588b7f0501a61491fc83820e2bd08433b9624a31cc9a8914b232e27f4736640",
                                "size_bytes":  883
                            },
                            {
@@ -2576,13 +2586,18 @@
                            },
                            {
                                "path":  "DATA_PROVENANCE.md",
-                               "sha256":  "a0aadbb81d96206edbd8ebfa54af47805dcbff9b07536419246c1b0a6d6e7b1c",
-                               "size_bytes":  8544
+                               "sha256":  "5665f77690da8f71a4c4c60424829748e545e2158f17f2edcecd58ea2f2f47ab",
+                               "size_bytes":  8925
                            },
                            {
                                "path":  "docs/releases/v0.1.0_RELEASE_NOTES.md",
                                "sha256":  "bd65f2c09209b0f05bb4bfcf079a6b5cb0d90af5a84ddcd9da200efbe68c940a",
                                "size_bytes":  5695
+                           },
+                           {
+                               "path":  "docs/releases/v0.1.1_RELEASE_NOTES.md",
+                               "sha256":  "2a80305b913f0e9db0f1661f144f246803611e7127b6950512544bdad3fc0836",
+                               "size_bytes":  3781
                            },
                            {
                                "path":  "LICENSE",

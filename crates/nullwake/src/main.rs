@@ -604,6 +604,25 @@ enum VoynichCommands {
         #[arg(long, value_name = "PATH")]
         manifest: PathBuf,
     },
+    /// Deterministically reconstruct frozen_model_package.json from M8B Development corpus + verified Pliny control.
+    BuildM8ePackage {
+        /// M8B research corpus directory containing corpus_catalog_m8b_v1.json and controls/pliny_nh20_latin_excerpt.txt.
+        #[arg(
+            long,
+            value_name = "DIR",
+            default_value = "cases/CASE-002-VOYNICH/research_corpus"
+        )]
+        research_dir: PathBuf,
+        /// Output path for frozen_model_package.json.
+        #[arg(long, value_name = "PATH")]
+        output: PathBuf,
+        /// Optional expected canonical package_digest SHA-256 to verify before writing (e.g., M8E-A frozen digest).
+        #[arg(long, value_name = "SHA256")]
+        expected_package_digest: Option<String>,
+        /// Allow overwriting an existing output file.
+        #[arg(long, default_value_t = false)]
+        overwrite: bool,
+    },
 }
 
 #[derive(Debug, Subcommand)]
@@ -2037,6 +2056,12 @@ fn run_voynich(command: VoynichCommands) -> std::result::Result<ExitCode, Nullwa
             report,
             manifest,
         ),
+        VoynichCommands::BuildM8ePackage {
+            research_dir,
+            output,
+            expected_package_digest,
+            overwrite,
+        } => build_m8e_package_cmd(research_dir, output, expected_package_digest, overwrite),
     }
 }
 
@@ -2632,6 +2657,67 @@ fn verify_m8e_eval_cmd(
         stored_report.evaluation_mode,
         stored_report.report_digest.as_deref().unwrap_or("-"),
         stored_manifest.deterministic_digest.as_deref().unwrap_or("-")
+    );
+    Ok(ExitCode::SUCCESS)
+}
+
+fn build_m8e_package_cmd(
+    research_dir: PathBuf,
+    output: PathBuf,
+    expected_package_digest: Option<String>,
+    overwrite: bool,
+) -> std::result::Result<ExitCode, NullwakeError> {
+    use nullwake_research::hash_bytes;
+    use nullwake_voynich::FrozenModelPackage;
+
+    if output.exists() && !overwrite {
+        return Err(NullwakeError::Validation(format!(
+            "refusing to overwrite existing file '{}' without --overwrite",
+            output.display()
+        )));
+    }
+
+    let pliny_path = research_dir.join("controls/pliny_nh20_latin_excerpt.txt");
+    if !pliny_path.exists() {
+        return Err(NullwakeError::Validation(format!(
+            "missing external Pliny Book 20 control at '{}'; reconstruct it via `python scripts/reconstruct_pliny_control.py --fetch --out {}` (see DATA_PROVENANCE.md; expected SHA-256 8b77da9b09fca7e645ad74ec65fbd674c35dc996d2ca37b63f4310dc7ff61884)",
+            pliny_path.display(),
+            pliny_path.display()
+        )));
+    }
+
+    let pkg = FrozenModelPackage::build_from_dev_corpus(&research_dir)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let digest = pkg
+        .verify_all_digests()
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+
+    if let Some(expected) = expected_package_digest {
+        let exp = expected.trim().to_ascii_lowercase();
+        if digest != exp {
+            return Err(NullwakeError::Validation(format!(
+                "reconstructed package_digest mismatch: expected={exp}, computed={digest}"
+            )));
+        }
+    }
+
+    pkg.write_json(&output)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let out_bytes = std::fs::read(&output).map_err(|e| {
+        NullwakeError::Validation(format!(
+            "failed to read written package '{}': {e}",
+            output.display()
+        ))
+    })?;
+    let file_sha = hash_bytes(&out_bytes);
+
+    println!(
+        "OK  package_id={} models={} package_digest={} file_sha256={} output={}",
+        pkg.package_id,
+        pkg.frozen_manifest.len(),
+        digest,
+        file_sha,
+        output.display()
     );
     Ok(ExitCode::SUCCESS)
 }

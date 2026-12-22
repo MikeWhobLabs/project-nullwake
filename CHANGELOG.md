@@ -2,6 +2,21 @@
 
 All notable changes to the public distribution of Project Nullwake are documented in this file.
 
+## [0.1.1] - 2026-12-22
+
+### Added
+- `nullwake voynich build-m8e-package` CLI subcommand to deterministically reconstruct `frozen_model_package.json` from the M8B Development corpus + verified external Pliny Book 20 control, with `--expected-package-digest` verification and `--overwrite` guard (`crates/nullwake/src/main.rs`).
+- Standalone stdlib-only Python helper `scripts/reconstruct_pliny_control.py` (`--fetch` or `--xml-file`, `--out`, `--overwrite`) pinning PerseusDL commit `669d3657637ee44fb0aed2c37dd0f95c2b062193` and verifying upstream XML + output SHA-256 digests.
+- Non-Pliny CLI ergonomics tests (`crates/nullwake/tests/voynich_cli_m8e_ergonomics.rs`) runnable in default public CI, plus an end-to-end `build-m8e-package` digest test inside `crates/nullwake/tests/voynich_cli_m8e.rs` (gated behind `pliny-external-control`).
+- Updated `DATA_PROVENANCE.md` and `M8E_EVALUATOR_INSTRUCTIONS.md` with the two-command M8E-A reconstruction workflow.
+
+### Versioning Note
+- Only the `nullwake` CLI crate is bumped to `0.1.1`. Library crates (`nullwake-sim`, `nullwake-research`, `nullwake-voynich`) remain at `0.1.0` so locked `ENGINE_VERSION` / `CARGO_PKG_VERSION` research digests are preserved unchanged.
+
+### Known Distribution Exclusions in `0.1.1`
+- `pliny_nh20_latin_excerpt.txt` and `frozen_model_package.json` remain excluded pending PerseusDL `CC BY-SA 4.0` / TEI compliance review.
+- `M8E-B` independent evaluation remains unexecuted.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

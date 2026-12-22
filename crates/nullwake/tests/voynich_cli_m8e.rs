@@ -211,3 +211,83 @@ fn cli_m8e_check_run_verify_and_reject_tamper_and_exposure() {
         String::from_utf8_lossy(&bind_ok.stderr)
     );
 }
+
+#[test]
+fn cli_m8e_build_package_reproduces_frozen_digest_and_guards_overwrite() {
+    let root = workspace_root();
+    let rc_dir = root.join("cases/CASE-002-VOYNICH/research_corpus");
+    let tmp = tempfile::TempDir::new().unwrap();
+    let out_path = tmp.path().join("frozen_model_package.json");
+
+    // 1. Builds exact frozen package matching canonical digest & raw file SHA-256
+    let ok = Command::new(nullwake_bin())
+        .args(["voynich", "build-m8e-package", "--research-dir"])
+        .arg(&rc_dir)
+        .args(["--output"])
+        .arg(&out_path)
+        .args([
+            "--expected-package-digest",
+            "17f535f7af9bc8f4fa1b4965621882d00aa58355bd51ee4d124a6e76c7b412f8",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        ok.status.success(),
+        "{}",
+        String::from_utf8_lossy(&ok.stderr)
+    );
+    let stdout = String::from_utf8_lossy(&ok.stdout);
+    assert!(
+        stdout.contains(
+            "package_digest=17f535f7af9bc8f4fa1b4965621882d00aa58355bd51ee4d124a6e76c7b412f8"
+        ),
+        "unexpected stdout: {stdout}"
+    );
+    assert!(
+        stdout.contains(
+            "file_sha256=b603d2ea2bde24d6e583c48132cd8c0595ab2405b93fdd3211e3dee1f8ca35ef"
+        ),
+        "unexpected stdout: {stdout}"
+    );
+
+    // 2. Refuses overwrite without --overwrite
+    let no_ov = Command::new(nullwake_bin())
+        .args(["voynich", "build-m8e-package", "--research-dir"])
+        .arg(&rc_dir)
+        .args(["--output"])
+        .arg(&out_path)
+        .output()
+        .unwrap();
+    assert!(!no_ov.status.success());
+
+    // 3. Succeeds with --overwrite
+    let with_ov = Command::new(nullwake_bin())
+        .args(["voynich", "build-m8e-package", "--research-dir"])
+        .arg(&rc_dir)
+        .args(["--output"])
+        .arg(&out_path)
+        .arg("--overwrite")
+        .output()
+        .unwrap();
+    assert!(
+        with_ov.status.success(),
+        "{}",
+        String::from_utf8_lossy(&with_ov.stderr)
+    );
+
+    // 4. Bogus expected digest fails cleanly and does NOT create output file
+    let bad_path = tmp.path().join("should_not_exist.json");
+    let bad = Command::new(nullwake_bin())
+        .args(["voynich", "build-m8e-package", "--research-dir"])
+        .arg(&rc_dir)
+        .args(["--output"])
+        .arg(&bad_path)
+        .args([
+            "--expected-package-digest",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+        ])
+        .output()
+        .unwrap();
+    assert!(!bad.status.success());
+    assert!(!bad_path.exists());
+}

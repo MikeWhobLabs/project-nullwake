@@ -42,7 +42,19 @@ cargo run -p nullwake -- voynich check-m8e-corpus \
 
 ## 3. Full M8E Evaluation Once `frozen_model_package.json` Is Cleared or Reconstructed
 
-Evaluators can either obtain the separately cleared M8E evaluator bundle (`package_digest = 17f535f7af9bc8f4fa1b4965621882d00aa58355bd51ee4d124a6e76c7b412f8`) OR deterministically reconstruct `pliny_nh20_latin_excerpt.txt` (`8b77da9b09fca7e645ad74ec65fbd674c35dc996d2ca37b63f4310dc7ff61884`) from PerseusDL commit `669d3657637ee44fb0aed2c37dd0f95c2b062193` and build `frozen_model_package.json` via `FrozenModelPackage::build_from_dev_corpus` as documented in `DATA_PROVENANCE.md` (`package_digest == 17f535f7...`, file SHA-256 == `b603d2ea2bde24d6e583c48132cd8c0595ab2405b93fdd3211e3dee1f8ca35ef`).
+Evaluators can obtain the separately cleared M8E evaluator bundle (`package_digest = 17f535f7af9bc8f4fa1b4965621882d00aa58355bd51ee4d124a6e76c7b412f8`) OR deterministically reconstruct it locally in two commands (`v0.1.1+`):
+
+```bash
+python scripts/reconstruct_pliny_control.py --fetch \
+  --out cases/CASE-002-VOYNICH/research_corpus/controls/pliny_nh20_latin_excerpt.txt
+
+cargo run -p nullwake --locked -- voynich build-m8e-package \
+  --research-dir cases/CASE-002-VOYNICH/research_corpus \
+  --output cases/CASE-002-VOYNICH/m8e_evaluator_package/frozen_model_package.json \
+  --expected-package-digest 17f535f7af9bc8f4fa1b4965621882d00aa58355bd51ee4d124a6e76c7b412f8
+```
+
+The Python helper (stdlib-only; also accepts `--xml-file <PATH>`) pins PerseusDL commit `669d3657637ee44fb0aed2c37dd0f95c2b062193`, verifies upstream XML SHA-256 `113b3df1...`, and writes `pliny_nh20_latin_excerpt.txt` (`8b77da9b09fca7e645ad74ec65fbd674c35dc996d2ca37b63f4310dc7ff61884`). `build-m8e-package` refuses to overwrite existing files without `--overwrite`, checks the canonical `package_digest`, and prints `file_sha256=b603d2ea2bde24d6e583c48132cd8c0595ab2405b93fdd3211e3dee1f8ca35ef`. See `DATA_PROVENANCE.md` for full licensing notes.
 
 Once `frozen_model_package.json` is in place, run and independently verify the synthetic fixture evaluation:
 
