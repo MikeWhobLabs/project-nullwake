@@ -5,8 +5,8 @@
   "target_public_release": "v0.2.0",
   "target_org_repo": "MikeWhobLabs/project-nullwake",
   "counts": {
-    "byte_identical": 283,
-    "public_modified": 170,
+    "byte_identical": 282,
+    "public_modified": 171,
     "newly_authored": 15,
     "total_manifested_public_files": 468,
     "deliberately_excluded_total": 346
@@ -38,11 +38,6 @@
     }
   ],
   "byte_identical": [
-    {
-      "path": ".gitattributes",
-      "sha256": "0edd38b2a7a4a97ad918c81bdabafd423911ea41248c841ca14964527de9fe9c",
-      "size_bytes": 257
-    },
     {
       "path": ".gitignore",
       "sha256": "f082162489e28a20a6e63dc607f6057e74f67221fb5d4ae766a19db3ec319b64",
@@ -1456,6 +1451,13 @@
   ],
   "public_modified": [
     {
+      "path": ".gitattributes",
+      "private_sha256": "0edd38b2a7a4a97ad918c81bdabafd423911ea41248c841ca14964527de9fe9c",
+      "public_sha256": "d1ebf08c62e9ae5d6a8c635f91e355c208cf785058528453a4ad9907ab457d69",
+      "size_bytes": 304,
+      "reason": "Added binary attribute for cases/**/research_corpus/controls/*.csv so verbatim upstream CRLF naibbe_tables_greshko_2025.csv retains its pinned SHA-256 across Linux, macOS, and Windows checkouts."
+    },
+    {
       "path": "Cargo.toml",
       "private_sha256": "c693d8fe35bc41d0385bf8e299768a6c0455aaef337f0d34d79d3804cf74d385",
       "public_sha256": "6d3dc1ac8641d024a6525c5b1c01551c895da12c4334a571de0bc19a4e24ef51",
@@ -1463,95 +1465,18 @@
       "reason": "Updated license to Apache-2.0, author to MikeWhob Labs LLC, repository URL to MikeWhobLabs/project-nullwake, and narrowed workspace.lints.clippy to 18 stylistic Rust 1.96 allowances."
     },
     {
-      "path": "crates/nullwake/Cargo.toml",
-      "private_sha256": "22184a2253d463eba493f0d2f3629bb086e52c73d33409a2bd196dac2c954256",
-      "public_sha256": "d4ab5d42cd93405150b97d08bf083d2f31ef0a9eb7edfcc0736af29b4b3c38e7",
-      "size_bytes": 1572,
-      "reason": "Updated metadata/description, gated Pliny CLI integration tests behind pliny-external-control, added [lints] workspace = true."
+      "path": "M8E_EVALUATOR_INSTRUCTIONS.md",
+      "private_sha256": "cc03d08e2e04ce6b9df6202bcfbd6ddaba319cf854c8fd291b68f6cc2fb67d84",
+      "public_sha256": "ef3b520a8e1520061975c2c29c1c5de907309b76fccba7a22fabab9fb7262779",
+      "size_bytes": 5684,
+      "reason": "Updated for public repository layout with Pliny/frozen_model_package.json clearance and reconstruction instructions."
     },
     {
-      "path": "crates/nullwake/src/main.rs",
-      "private_sha256": "93ffc19ea73945c1c8bda1585d3af604bc3da825f1daa0deb64866df67b6d78c",
-      "public_sha256": "6762757962d49caff3f7c4973aa2bd2b7a38565dc78eaec69c47ff39cafeb6c2",
-      "size_bytes": 166145,
-      "reason": "Removed CASE-001-specific ingest/hypothesis/fallback subcommands under Option C architecture."
-    },
-    {
-      "path": "crates/nullwake/tests/case_cli_m7a.rs",
-      "private_sha256": "038de47030606aca20aa1a2568da16fa5e0b4d2fb244bcff1c4d2d0d90c94615",
-      "public_sha256": "b9a044c4e4824fab2c4cb15e36e9077822d7feb04bebce9fd2abe72ed8418875",
-      "size_bytes": 3298,
-      "reason": "Scoped case list/inspect integration test to public CASE-002-VOYNICH."
-    },
-    {
-      "path": "crates/nullwake/tests/ingest_review_cli_batch.rs",
-      "private_sha256": "4dd922a898bfe22aa7a92e5fc46ae426c2e6343f7d4acadced766063c1e716ef",
-      "public_sha256": "2364b47154cf8115086187ba13dd8e95a0d86d0e1e27759348987cbac4b21e9c",
-      "size_bytes": 27833,
-      "reason": "Removed private CASE-001 snapshot batch tests while retaining all synthetic CLI review batch tests."
-    },
-    {
-      "path": "crates/nullwake/tests/voynich_cli_m7c.rs",
-      "private_sha256": "7ec4c191f8d1356d90b94a02c91b4f422092f610676bb715a9073f5ec9bef96b",
-      "public_sha256": "6b2609b25c5af938607b13c52336cc2859a5c6565ab2c38a7dcef8cc21c5fac4",
-      "size_bytes": 5447,
-      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
-    },
-    {
-      "path": "crates/nullwake/tests/voynich_cli_m8b.rs",
-      "private_sha256": "b209abde2bc6c09e73d0489b59a1b40f533d376001c90bb5a169579b17340f67",
-      "public_sha256": "131cfc1b8381571d08da72fbfe059364da1f98536260443e40d81fc1a095c0c3",
-      "size_bytes": 4595,
-      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
-    },
-    {
-      "path": "crates/nullwake/tests/voynich_cli_m8c.rs",
-      "private_sha256": "cbf06b0cf5f2b891818048a3931c51ebdf45b637505a04d3a15e7cb05b493285",
-      "public_sha256": "d3ec3317b69132cb474776a76456ccdaa04427f21a8d54e16ce64d4b9e3eed33",
-      "size_bytes": 4475,
-      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
-    },
-    {
-      "path": "crates/nullwake/tests/voynich_cli_m8d.rs",
-      "private_sha256": "9716042ba8ffa0de4d2e5002671959a3efda3d264d6edd2a7348b1bcd09b5093",
-      "public_sha256": "834d301a5131e3d97a1de358241f95fbc914bb3f13ed1a35b9b292cb6a96e675",
-      "size_bytes": 3695,
-      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
-    },
-    {
-      "path": "crates/nullwake/tests/voynich_cli_m8d1.rs",
-      "private_sha256": "898c2b95bc01e0af0166614c1796f7514ab4ac73d051f6ca4f27bba4b9b1cee3",
-      "public_sha256": "bc66d10f4f60fe6e59739375fea718ef06e01d9224f3a896baa2ffba613bb081",
-      "size_bytes": 3650,
-      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
-    },
-    {
-      "path": "crates/nullwake/tests/voynich_cli_m8e.rs",
-      "private_sha256": "c1b5396bf1e8ac9f1d8207201d82217544de2bbcc59a6212d51c5dc98a8c6706",
-      "public_sha256": "c444bd7381e08ab5b163e2a310116632aa7053f8b1788e83f7e013f2b9d31c37",
-      "size_bytes": 9635,
-      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
-    },
-    {
-      "path": "crates/nullwake/tests/voynich_cli_m8e_ergonomics.rs",
-      "private_sha256": "b95b91fc257c4cc3ca0c5bee3e293786663c75f03d7eb05fd399c9ab8e3aa608",
-      "public_sha256": "eab0bf47c41dfdc9f40a0a70c37492f2d580133ef6b1669eb1287bcc6c1c0f3f",
-      "size_bytes": 2064,
-      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
-    },
-    {
-      "path": "crates/nullwake/tests/voynich_cli_m9a.rs",
-      "private_sha256": "89fed20c01ade2ea8b7f32264a2e6167736d9dcca793561468659d4a4f074864",
-      "public_sha256": "e10071cecfb24e3d81ae9e38101d6359db38179ff773053637978489b7bd160a",
-      "size_bytes": 3587,
-      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
-    },
-    {
-      "path": "crates/nullwake/tests/voynich_cli_m9b.rs",
-      "private_sha256": "73cf995a5cbfe65b1babef4789b95d1c33f095fff9b68add6c011d97974d94e8",
-      "public_sha256": "dfe57ef4240b1a5b87a4e02b025c819e049bc462b13b66276ae46880ef230d08",
-      "size_bytes": 3600,
-      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+      "path": "README.md",
+      "private_sha256": "037ce2237c06fccf98b08984f934da27f4d43884e06bf348a92ad4feda03f6b5",
+      "public_sha256": "5f3fdba5912a01546e5e218e0c4cefbbb998521efdff603344851eddb3aea586",
+      "size_bytes": 9847,
+      "reason": "Authored for Apache-2.0 public release with approved description, capabilities, and scientific guardrails."
     },
     {
       "path": "crates/nullwake-research/Cargo.toml",
@@ -2436,17 +2361,17 @@
       "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
     },
     {
-      "path": "crates/nullwake-voynich/tests/m8d_mechanical_ablation.rs",
-      "private_sha256": "74a116054775d26dd25caa35893961c41e929f2d14930b88e918207184fe92fb",
-      "public_sha256": "1c0bf993907bb30233bd35b1eb4f88ec559d39d5f3dfde758939c773775d0203",
-      "size_bytes": 12659,
-      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
-    },
-    {
       "path": "crates/nullwake-voynich/tests/m8d1_dose_response.rs",
       "private_sha256": "db69d0281a7895a2694429ad7368642b106a4be5bd0b6c79fd91a0be1bf59c6b",
       "public_sha256": "dc396d0a7a75bc3ea9dc8982bebe2ef2edb876cf7aa43d05effcbc7352424f93",
       "size_bytes": 8045,
+      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+    },
+    {
+      "path": "crates/nullwake-voynich/tests/m8d_mechanical_ablation.rs",
+      "private_sha256": "74a116054775d26dd25caa35893961c41e929f2d14930b88e918207184fe92fb",
+      "public_sha256": "1c0bf993907bb30233bd35b1eb4f88ec559d39d5f3dfde758939c773775d0203",
+      "size_bytes": 12659,
       "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
     },
     {
@@ -2475,6 +2400,97 @@
       "private_sha256": "fb49c35a2e2abb2be4bc517e71fefc328027db7a7c53b28af33e696c6599490c",
       "public_sha256": "2969a7129a2c2ad136da60fa4ff23c38b8adef99b8b02376bf9e9b40390194e2",
       "size_bytes": 7637,
+      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+    },
+    {
+      "path": "crates/nullwake/Cargo.toml",
+      "private_sha256": "22184a2253d463eba493f0d2f3629bb086e52c73d33409a2bd196dac2c954256",
+      "public_sha256": "d4ab5d42cd93405150b97d08bf083d2f31ef0a9eb7edfcc0736af29b4b3c38e7",
+      "size_bytes": 1572,
+      "reason": "Updated metadata/description, gated Pliny CLI integration tests behind pliny-external-control, added [lints] workspace = true."
+    },
+    {
+      "path": "crates/nullwake/src/main.rs",
+      "private_sha256": "93ffc19ea73945c1c8bda1585d3af604bc3da825f1daa0deb64866df67b6d78c",
+      "public_sha256": "6762757962d49caff3f7c4973aa2bd2b7a38565dc78eaec69c47ff39cafeb6c2",
+      "size_bytes": 166145,
+      "reason": "Removed CASE-001-specific ingest/hypothesis/fallback subcommands under Option C architecture."
+    },
+    {
+      "path": "crates/nullwake/tests/case_cli_m7a.rs",
+      "private_sha256": "038de47030606aca20aa1a2568da16fa5e0b4d2fb244bcff1c4d2d0d90c94615",
+      "public_sha256": "b9a044c4e4824fab2c4cb15e36e9077822d7feb04bebce9fd2abe72ed8418875",
+      "size_bytes": 3298,
+      "reason": "Scoped case list/inspect integration test to public CASE-002-VOYNICH."
+    },
+    {
+      "path": "crates/nullwake/tests/ingest_review_cli_batch.rs",
+      "private_sha256": "4dd922a898bfe22aa7a92e5fc46ae426c2e6343f7d4acadced766063c1e716ef",
+      "public_sha256": "2364b47154cf8115086187ba13dd8e95a0d86d0e1e27759348987cbac4b21e9c",
+      "size_bytes": 27833,
+      "reason": "Removed private CASE-001 snapshot batch tests while retaining all synthetic CLI review batch tests."
+    },
+    {
+      "path": "crates/nullwake/tests/voynich_cli_m7c.rs",
+      "private_sha256": "7ec4c191f8d1356d90b94a02c91b4f422092f610676bb715a9073f5ec9bef96b",
+      "public_sha256": "6b2609b25c5af938607b13c52336cc2859a5c6565ab2c38a7dcef8cc21c5fac4",
+      "size_bytes": 5447,
+      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+    },
+    {
+      "path": "crates/nullwake/tests/voynich_cli_m8b.rs",
+      "private_sha256": "b209abde2bc6c09e73d0489b59a1b40f533d376001c90bb5a169579b17340f67",
+      "public_sha256": "131cfc1b8381571d08da72fbfe059364da1f98536260443e40d81fc1a095c0c3",
+      "size_bytes": 4595,
+      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+    },
+    {
+      "path": "crates/nullwake/tests/voynich_cli_m8c.rs",
+      "private_sha256": "cbf06b0cf5f2b891818048a3931c51ebdf45b637505a04d3a15e7cb05b493285",
+      "public_sha256": "d3ec3317b69132cb474776a76456ccdaa04427f21a8d54e16ce64d4b9e3eed33",
+      "size_bytes": 4475,
+      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+    },
+    {
+      "path": "crates/nullwake/tests/voynich_cli_m8d.rs",
+      "private_sha256": "9716042ba8ffa0de4d2e5002671959a3efda3d264d6edd2a7348b1bcd09b5093",
+      "public_sha256": "834d301a5131e3d97a1de358241f95fbc914bb3f13ed1a35b9b292cb6a96e675",
+      "size_bytes": 3695,
+      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+    },
+    {
+      "path": "crates/nullwake/tests/voynich_cli_m8d1.rs",
+      "private_sha256": "898c2b95bc01e0af0166614c1796f7514ab4ac73d051f6ca4f27bba4b9b1cee3",
+      "public_sha256": "bc66d10f4f60fe6e59739375fea718ef06e01d9224f3a896baa2ffba613bb081",
+      "size_bytes": 3650,
+      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+    },
+    {
+      "path": "crates/nullwake/tests/voynich_cli_m8e.rs",
+      "private_sha256": "c1b5396bf1e8ac9f1d8207201d82217544de2bbcc59a6212d51c5dc98a8c6706",
+      "public_sha256": "c444bd7381e08ab5b163e2a310116632aa7053f8b1788e83f7e013f2b9d31c37",
+      "size_bytes": 9635,
+      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+    },
+    {
+      "path": "crates/nullwake/tests/voynich_cli_m8e_ergonomics.rs",
+      "private_sha256": "b95b91fc257c4cc3ca0c5bee3e293786663c75f03d7eb05fd399c9ab8e3aa608",
+      "public_sha256": "eab0bf47c41dfdc9f40a0a70c37492f2d580133ef6b1669eb1287bcc6c1c0f3f",
+      "size_bytes": 2064,
+      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+    },
+    {
+      "path": "crates/nullwake/tests/voynich_cli_m9a.rs",
+      "private_sha256": "89fed20c01ade2ea8b7f32264a2e6167736d9dcca793561468659d4a4f074864",
+      "public_sha256": "e10071cecfb24e3d81ae9e38101d6359db38179ff773053637978489b7bd160a",
+      "size_bytes": 3587,
+      "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
+    },
+    {
+      "path": "crates/nullwake/tests/voynich_cli_m9b.rs",
+      "private_sha256": "73cf995a5cbfe65b1babef4789b95d1c33f095fff9b68add6c011d97974d94e8",
+      "public_sha256": "dfe57ef4240b1a5b87a4e02b025c819e049bc462b13b66276ae46880ef230d08",
+      "size_bytes": 3600,
       "reason": "Formatted cleanly via cargo fmt --all for OSS CI parity; zero semantic or algorithmic changes."
     },
     {
@@ -2562,17 +2578,17 @@
       "reason": "Sanitized for clean Apache-2.0 public distribution (portable links and CASE-001 privacy boundary)."
     },
     {
-      "path": "docs/milestones/M8D_MECHANICAL_MECHANISM_ABLATION.md",
-      "private_sha256": "4ba8e178049cf97b6baf95ff0566046c5a09f14572819725c1111b60b3287a44",
-      "public_sha256": "a71a9c118e0af70218288bafc107a64ce9245ba8afb2763dbd8f9987ea7586e9",
-      "size_bytes": 30501,
-      "reason": "Sanitized for clean Apache-2.0 public distribution (portable links and CASE-001 privacy boundary)."
-    },
-    {
       "path": "docs/milestones/M8D1_MECHANICAL_DOSE_RESPONSE.md",
       "private_sha256": "d7ffe77f92dab79056fd00c2b5d3639f8fb1b03f21ee3dbd5c4d840149eec71a",
       "public_sha256": "5e10800999af38d7d5fc1f1e314460e496e963c6dd5d5bacff6e4f17d5f6643f",
       "size_bytes": 23029,
+      "reason": "Sanitized for clean Apache-2.0 public distribution (portable links and CASE-001 privacy boundary)."
+    },
+    {
+      "path": "docs/milestones/M8D_MECHANICAL_MECHANISM_ABLATION.md",
+      "private_sha256": "4ba8e178049cf97b6baf95ff0566046c5a09f14572819725c1111b60b3287a44",
+      "public_sha256": "a71a9c118e0af70218288bafc107a64ce9245ba8afb2763dbd8f9987ea7586e9",
+      "size_bytes": 30501,
       "reason": "Sanitized for clean Apache-2.0 public distribution (portable links and CASE-001 privacy boundary)."
     },
     {
@@ -2630,20 +2646,6 @@
       "public_sha256": "c2663d656ef9556efe48684e16b09879ae40e8a7f3728f06b31c46e1426dfeb5",
       "size_bytes": 966,
       "reason": "Sanitized for clean Apache-2.0 public distribution (portable links and CASE-001 privacy boundary)."
-    },
-    {
-      "path": "M8E_EVALUATOR_INSTRUCTIONS.md",
-      "private_sha256": "cc03d08e2e04ce6b9df6202bcfbd6ddaba319cf854c8fd291b68f6cc2fb67d84",
-      "public_sha256": "ef3b520a8e1520061975c2c29c1c5de907309b76fccba7a22fabab9fb7262779",
-      "size_bytes": 5684,
-      "reason": "Updated for public repository layout with Pliny/frozen_model_package.json clearance and reconstruction instructions."
-    },
-    {
-      "path": "README.md",
-      "private_sha256": "037ce2237c06fccf98b08984f934da27f4d43884e06bf348a92ad4feda03f6b5",
-      "public_sha256": "5f3fdba5912a01546e5e218e0c4cefbbb998521efdff603344851eddb3aea586",
-      "size_bytes": 9847,
-      "reason": "Authored for Apache-2.0 public release with approved description, capabilities, and scientific guardrails."
     }
   ],
   "newly_authored": [

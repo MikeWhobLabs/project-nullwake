@@ -3,3 +3,4 @@ cases/**/store/objects/** binary
 cases/**/sources/raw/** text eol=lf
 cases/**/raw/** text eol=lf
 cases/**/*.txt text eol=lf
+cases/**/research_corpus/controls/*.csv binary
