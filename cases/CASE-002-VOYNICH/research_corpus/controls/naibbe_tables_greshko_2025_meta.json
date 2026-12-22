@@ -1,0 +1,31 @@
+{
+    "schema_version":  "1.0.0",
+    "source_id":  "CTRL-GRESHKO-NAIBBE-2025-TABLES",
+    "title":  "Greshko (2025) Naibbe Cipher Glyph Tables (naibbe_tables.csv)",
+    "source_url":  "https://raw.githubusercontent.com/greshko/naibbe-cipher/5145f526b52741a6dca14201147f687e62c7162e/references/naibbe_tables.csv",
+    "upstream_repository":  "https://github.com/greshko/naibbe-cipher",
+    "upstream_commit_sha":  "5145f526b52741a6dca14201147f687e62c7162e",
+    "citation":  "Greshko, Michael A. (2025). The Naibbe cipher: a substitution cipher that encrypts Latin and Italian as Voynich Manuscript-like ciphertext. Cryptologia. https://doi.org/10.1080/01611194.2025.2566408",
+    "license_and_attribution":  "Modified MIT — Copyright (c) 2025 Michael A. Greshko; requires copyright/permission notice and citation of Greshko (2025), Cryptologia, https://doi.org/10.1080/01611194.2025.2566408",
+    "retrieval_date_utc":  "2026-12-22T20:29:23Z",
+    "local_relative_path":  "controls/naibbe_tables_greshko_2025.csv",
+    "content_sha256":  "4e7cfd54b7ec66515d39a51e11ec97e8e19b643b0b189124eebc3982e707dcec",
+    "size_bytes":  8913,
+    "entry_count":  414,
+    "tables":  [
+                   "alpha",
+                   "beta1",
+                   "beta2",
+                   "beta3",
+                   "gamma1",
+                   "gamma2"
+               ],
+    "states":  [
+                   "unigram",
+                   "prefix",
+                   "suffix"
+               ],
+    "alphabet_letters":  23,
+    "external_voynich_b_prior_exposure":  true,
+    "prior_exposure_note":  "Published glyph tables in references/naibbe_tables.csv were hand-designed by Michael A. Greshko against Voynich Manuscript Currier B word/glyph statistics; models using these tables are flagged external_voynich_b_prior_exposure=true and contrasted explicitly against strictly Dev-fitted tables."
+}

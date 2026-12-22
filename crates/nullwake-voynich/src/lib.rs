@@ -6,6 +6,7 @@
 
 pub mod ablation;
 pub mod baseline;
+pub mod chord_wheel;
 pub mod comparative;
 pub mod compare;
 pub mod corpus;
@@ -19,6 +20,7 @@ pub mod held_out;
 pub mod ivtff;
 pub mod m8e_eval;
 pub mod metrics;
+pub mod naibbe_hybrid;
 pub mod normalize;
 pub mod source;
 pub mod uncertainty;
@@ -40,6 +42,16 @@ pub use baseline::{
     CorpusScopeLimitations, GlyphFrequencyResult, GlyphPositionResult, PositionCounts,
     TokenFrequencyResult, TokenLengthResult, VoynichBaselineReport, WitnessBaselineMeasurement,
     BASELINE_REPORT_SCHEMA_VERSION,
+};
+pub use chord_wheel::{
+    analyze_chord_wheel_state_space, default_m9a_hypothesis_registry,
+    default_m9a_locked_experiment, enumerate_m9a_chord_wheel_suite, fit_coupled_chord_disks_on_dev,
+    fit_tier3_circle_rings_on_dev, run_m9a_chord_wheel_experiment, verify_m9a_chord_wheel_bundle,
+    ApertureCutout, ApertureWindowKind, ChordWheelGenerator, ChordWheelSpec,
+    ChordWheelStateSpaceRecord, ChordWheelTier, CoupledDisks, M9aCandidateResult,
+    M9aChordWheelReport, M9aQ13ReferenceRow, M9aSensitivityRow, MaskAdvanceRule,
+    CHORD_WHEEL_REPORT_SCHEMA_VERSION, M9A_TIER2_SUFFIX_DISK_LEN, MAX_M9A_CANDIDATE_BUDGET,
+    MIN_M9A_CYCLE_LEN_GATE, MIN_M9A_THEO_VOCAB_GATE, MIN_M9A_VAL_MATCHED_TTR_GATE_PPM,
 };
 pub use comparative::{
     compare_model_against_target, run_m8c_comparative_experiment, verify_m8c_comparative_bundle,
@@ -104,6 +116,16 @@ pub use metrics::{
     PairwiseMetricSensitivity, RepetitionDistanceMetrics, SectionVariationMetrics,
     SymbolPositionShares, TokenPositionMetrics, WitnessResearchMetrics,
     RESEARCH_METRICS_SCHEMA_VERSION,
+};
+pub use naibbe_hybrid::{
+    default_m9b_hypothesis_registry, default_m9b_locked_experiment, encrypt_naibbe_stochastic,
+    encrypt_naibbe_wheel_scheduled, normalize_naibbe_latin, normalize_naibbe_latin_words,
+    run_m9b_naibbe_hybrid_experiment, verify_m9b_naibbe_hybrid_bundle, CompactVolvelleCipherModel,
+    M9bComplexityRecord, M9bContrastRow, M9bModelResult, M9bNaibbeHybridReport, M9bSensitivityRow,
+    NaibbeBigramCatalog, NaibbeCipherConfig, NaibbeEncryptionStats, NaibbeTableMetadata,
+    NaibbeTableOrigin, NaibbeTableSet, WheelNaibbeConfig, DEFAULT_NAIBBE_MAX_RETRIES,
+    EXPECTED_GRESHKO_CSV_SHA256, NAIBBE_ALPHABET, NAIBBE_HYBRID_REPORT_SCHEMA_VERSION,
+    NAIBBE_RESPACE_WHEEL_19, NAIBBE_STATES, NAIBBE_TABLES, NAIBBE_WHEEL_13,
 };
 pub use normalize::{
     currier_conservative_v1, eva_conservative_v1, eva_split_uncertain_space_v1,

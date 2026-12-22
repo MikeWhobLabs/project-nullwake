@@ -25,6 +25,8 @@
 | M5 | Physical environment | M5A–M5E complete |
 | M6 | Forensic evidence / reconstruction umbrella | M6A–M6E infra locked; CASE-001 historical acceptance pending |
 | M7 | Hypothesis experiments | Not started |
+| M9A | Chord-Wheel grammar & 36-device enumeration | **Complete (exploratory)** — [M9A_CHORD_WHEEL_ENUMERATION.md](M9A_CHORD_WHEEL_ENUMERATION.md) |
+| M9B | Faithful Naibbe cipher & deterministic-wheel H3 hybrids | **Complete (exploratory)** — [M9B_NAIBBE_AND_HYBRID_EVALUATION.md](M9B_NAIBBE_AND_HYBRID_EVALUATION.md) |
 
 ## M0 residuals
 

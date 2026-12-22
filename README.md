@@ -27,7 +27,9 @@ Project Nullwake is a **general-purpose computational research framework** desig
 
 `cases/CASE-002-VOYNICH/` applies Nullwake's statistical and comparative pipeline to the Voynich Manuscript (Yale Beinecke MS 408) using `CC0 1.0` EVA transcriptions (`ZL3b`, `IT2a`, `VT0e` derivative control, `CD2a`). Among its competing hypothesis families, `M8A–M8E` evaluates a compact astronomical/mechanical rotating-wheel text-generation hypothesis proposed by **Andy Funke** (see `NOTICE`) alongside statistical null models and a reversible Latin cipher baseline.
 
-- Exploratory findings through M8D.1 (`M8D1-C1-A125-BPER4`) show intra-family improvements on targeted adjacent edit-distance-1 and line-initial variation metrics, while statistical (`N1`, `N2`) and encoded-language (`H2`) controls still outperform mechanical candidates overall.
+- Exploratory findings through M8D.1 (`M8D1-C1-A125-BPER4`), **M9B** (faithful Greshko 2025 Naibbe cipher + zero-PRNG wheel-scheduled `H3` hybrids), and **M9A** (36-device 3-tier Chord-Wheel enumeration) are documented in `docs/milestones/`. All evaluations on `M8B Q13` remain **exploratory** (`Inconclusive`):
+  - **M9B:** Verified against Greshko's published `endofpaper.txt` and `gallic_naibbe.txt` vectors (`m9_public_verification.rs`). Replacing Voynich-B-tuned Naibbe tables with strictly Dev-fitted tables incurs a `+43,984 ppm` `Q13` discrepancy penalty (no additive causal decomposition claimed); within the tested Pliny NH 20 configs and 10 M8C metrics, zero-PRNG wheel scheduling matches stochastic Naibbe closely while remaining 100% lossless. A `197 B` zero-PRNG keyed volvelle cipher (`H3-C`) recovers `3,500/3,500` words and scores `272,815` on `Q13` (vs `M8D1-C1` `290,570`).
+  - **M9A:** Scoped to the stateless `ChordWheelSpec` grammar (no swappable cards, history-dependent outputs, or multi-cutout word concatenation), 1-DOF (`<= 64` types) and 2-DOF (`<= 176` types) chord wheels cannot reach Voynichese `TTR@1991`; 3-DOF windowed chord-volvelles clear the ceiling (`699–955` types) but overshoot `adj_edit1` (`22%–44%`).
 - **Scientific scope:** Existing exploratory results establish **neither** a manuscript decipherment **nor** proof of hoax/fabricated authorship. Independent held-out evaluation (`M8E-B`) has not yet been executed.
 
 ### CASE-001: Dyatlov Pass Physical Simulation Methodology *(Archival Overview)*
@@ -111,10 +113,11 @@ cargo run -p nullwake -- voynich check-m8e-corpus \
 1. **Pre-commitment before observation:** Hypotheses (`H1`, `H2`, `H3`) and locked experiment protocols record canonical SHA-256 digests prior to held-out execution.
 2. **Witness lineage discipline:** Independent primary transcriptions (`W-ZL3B`, `W-IT2A`) are never pooled with derivative sensitivity controls (`W-VT0E`) to inflate sample counts.
 3. **Correlated manuscript data:** Tokens inside a folio or quire are non-independent; cluster bootstrap intervals warn explicitly when quire cluster counts are small (`k < 6`).
-4. **Known `v0.1.0` limitations:**
-   - Pliny Book 20 Latin plaintext and `frozen_model_package.json` (`17f535f7af9bc8f4fa1b4965621882d00aa58355bd51ee4d124a6e76c7b412f8`) are excluded pending legal clearance of PerseusDL `CC BY-SA 4.0` upstream terms.
-   - `H3` mixed/hybrid models remain registered as a deferred specification (`H3-HYBRID-DEFERRED-V1`).
-   - Representation byte audits (`170 B` / `181 B`) are canonical description sizes, not formal Minimum Description Length scores.
+4. **Known `v0.2.0` limitations:**
+   - Pliny Book 20 Latin plaintext and `frozen_model_package.json` (`17f535f7af9bc8f4fa1b4965621882d00aa58355bd51ee4d124a6e76c7b412f8`) are excluded pending legal clearance of PerseusDL `CC BY-SA 4.0` upstream terms (`DATA_PROVENANCE.md` documents the two-command local reconstruction workflow).
+   - Published Greshko (2025) Naibbe tables (`naibbe_tables_greshko_2025.csv`, Modified MIT) carry Voynich-B prior exposure (`external_voynich_b_prior_exposure = true`).
+   - Representation byte audits (`163 B`–`197 B` / `2,087 B`) are canonical description sizes, not formal Minimum Description Length scores.
+   - Zero-PRNG execution does **not** mean zero external information (Dev-fitted tables/rings and Pliny plaintext inputs remain explicit external dependencies).
 
 ---
 

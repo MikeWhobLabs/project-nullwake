@@ -42,5 +42,15 @@ name = "m8e_package_and_synthetic"
 path = "tests/m8e_package_and_synthetic.rs"
 required-features = ["pliny-external-control"]
 
+[[test]]
+name = "m9b_naibbe_hybrid"
+path = "tests/m9b_naibbe_hybrid.rs"
+required-features = ["pliny-external-control"]
+
+[[test]]
+name = "m9a_chord_wheel"
+path = "tests/m9a_chord_wheel.rs"
+required-features = ["pliny-external-control"]
+
 [lints]
 workspace = true

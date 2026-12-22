@@ -1,6 +1,6 @@
 [package]
 name = "nullwake"
-version = "0.1.1"
+version = "0.2.0"
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
@@ -47,6 +47,16 @@ required-features = ["pliny-external-control"]
 [[test]]
 name = "voynich_cli_m8e"
 path = "tests/voynich_cli_m8e.rs"
+required-features = ["pliny-external-control"]
+
+[[test]]
+name = "voynich_cli_m9b"
+path = "tests/voynich_cli_m9b.rs"
+required-features = ["pliny-external-control"]
+
+[[test]]
+name = "voynich_cli_m9a"
+path = "tests/voynich_cli_m9a.rs"
 required-features = ["pliny-external-control"]
 
 [lints]

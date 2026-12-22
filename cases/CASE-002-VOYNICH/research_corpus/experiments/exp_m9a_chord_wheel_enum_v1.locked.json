@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "experiment_id": "exp-m9a-chord-wheel-enum-v1",
+  "title": "CASE-002 M9A Chord-Wheel Grammar & Formal Mechanical Enumeration",
+  "research_question": "Can a 1-DOF Hal Leonard-style single-mask Chord Wheel or a 2-DOF windowed chord-volvelle with Circle-of-Fifths coupled sectors outperform uncoupled M8D.1 volvelles, H3-C, or Naibbe controls without vocabulary collapse?",
+  "hypothesis_ids": [
+    "H1-M9A-A-DOF-VOCAB-CEILING",
+    "H1-M9A-B-COUPLED-TRACK-PHONOTACTICS",
+    "H1-M9A-C-TRIPLE-DISK-WINDOWED-PARETO",
+    "H1-MECHANICAL-GENERATION",
+    "H2-ENCODED-NATURAL-LANGUAGE",
+    "H3-HYBRID-MIXED-SYSTEM"
+  ],
+  "hypothesis_registry_digest": "89714878fa161661f99c7458eac0c0025bac546cf46cbfe7d5b16327707e3d30",
+  "corpus_catalog_digest": "e102ecf46601981e46e4e92fe45fe61b795cdc59f828ac6a1ad5f7dedbaf0ed1",
+  "source_ids": [
+    "SRC-BEINECKE-MS408",
+    "SRC-VOYNICHNU-CD2A-M8B",
+    "SRC-VOYNICHNU-IT2A-M8B",
+    "SRC-VOYNICHNU-VT0E-M8B",
+    "SRC-VOYNICHNU-ZL3B-M8B"
+  ],
+  "witness_ids": [
+    "W-CD2A",
+    "W-IT2A",
+    "W-VT0E",
+    "W-ZL3B"
+  ],
+  "normalization_profile_ids": [
+    "norm-currier-conservative-v1",
+    "norm-eva-conservative-v1",
+    "norm-eva-split-uncertain-space-v1"
+  ],
+  "normalization_profile_digests": {
+    "norm-currier-conservative-v1": "7a43cf20e6f04cb8036e26c88ca3f4952b576871ae4688a02fb93d86418ea475",
+    "norm-eva-conservative-v1": "10b379638fbf555adba14a1555a5dbbb368a31b6061441a5c47a7776db909d51",
+    "norm-eva-split-uncertain-space-v1": "5b64e1714dd679c15934c29d95ca0e9dbbd14ac2b5c99984f5b874bb0e3ed550"
+  },
+  "measurement_definitions": [
+    {
+      "measurement_id": "M9A-CHORD-WHEEL-ENUM-ENDPOINTS",
+      "measurement_kind": "10_metric_m8c_aggregate_plus_vocab_ceiling_and_cycle_audit",
+      "description": "Unchanged M8C 10-dimension equal-weight aggregate, matched-size TTR (N=1991), theoretical vocabulary ceiling, exact cycle length, and compact generator bytes.",
+      "parameters": {}
+    }
+  ],
+  "parameters": {
+    "candidate_budget_max": {
+      "type": "unsigned",
+      "value": 36
+    },
+    "generated_folios_primary": {
+      "type": "unsigned",
+      "value": 20
+    },
+    "generated_lines_primary": {
+      "type": "unsigned",
+      "value": 400
+    },
+    "matched_vocab_window_n": {
+      "type": "unsigned",
+      "value": 1991
+    },
+    "min_cycle_len_gate": {
+      "type": "unsigned",
+      "value": 100
+    },
+    "min_theo_vocab_gate": {
+      "type": "unsigned",
+      "value": 500
+    },
+    "min_val_matched_ttr_gate_ppm": {
+      "type": "unsigned",
+      "value": 250000
+    },
+    "sensitivity_seeds": {
+      "type": "list",
+      "value": [
+        {
+          "type": "unsigned",
+          "value": 0
+        },
+        {
+          "type": "unsigned",
+          "value": 1
+        },
+        {
+          "type": "unsigned",
+          "value": 2
+        }
+      ]
+    }
+  },
+  "inclusion_criteria": [
+    "Dev(42f) used strictly for Circle-of-Fifths coupled disk fitting; Dev/Val used strictly for selection among 24 enumerated devices; Q13 strictly exploratory post-selection."
+  ],
+  "exclusion_criteria": [
+    "No Q13 leakage during fitting/selection; zero PRNG token selection; no access to any M8E independent evaluation corpus."
+  ],
+  "planned_comparisons": [
+    {
+      "comparison_id": "CMP-M9A-T1-VS-T2",
+      "left_witness_id": "W-ZL3B",
+      "right_witness_id": "W-ZL3B",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "1-DOF single-mask Chord Wheels vs 2-DOF dual-disk windowed chord-volvelles."
+    },
+    {
+      "comparison_id": "CMP-M9A-T2-VS-M8D1-M9B",
+      "left_witness_id": "W-ZL3B",
+      "right_witness_id": "W-ZL3B",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Selected Tier-2 finalist vs M8D1-C1, H3-C, H3-A, Naibbe, H2-VERBOSE, N0/N1/N2."
+    }
+  ],
+  "evaluation_criteria": [
+    "Report all 24 enumerated devices unconditionally; enforce state-space, vocabulary ceiling, and Val TTR@1991 >= 250,000 gate; classify exploratory M8B outcomes as Inconclusive."
+  ],
+  "implementation_version": "0.1.0",
+  "lifecycle_state": "predictions_locked",
+  "lifecycle_history": [
+    {
+      "from": "draft",
+      "to": "registered",
+      "reason": "Register M9A bounded 36-device 3-tier Chord-Wheel enumeration before execution",
+      "actor": "nullwake-m9a",
+      "recorded_at_utc": "2026-12-22T20:50:00Z"
+    },
+    {
+      "from": "registered",
+      "to": "predictions_locked",
+      "reason": "Lock M9A 36-device 3-tier enumeration grammar, gates, and exploratory mode",
+      "actor": "nullwake-m9a",
+      "recorded_at_utc": "2026-12-22T20:50:00Z"
+    }
+  ],
+  "revises": "exp-m9b-naibbe-hybrid-v1",
+  "revision_reason": "Formalize and enumerate Chord-Wheel grammar suggested in Skool thread",
+  "partition_id": "part-m8b-80f-quire-section-v1",
+  "partition_manifest_digest": "0c207222639893f8860a883027d839dd44e4bfb5162b1189094ad1ca872555c9",
+  "evaluation_mode": "exploratory",
+  "random_seed": 0,
+  "digest_strategy": "canonical_btreemap_json_no_floats_sha256",
+  "trust_limitation": "Local SHA-256 lock digest prevents post-registration tampering; Q13 remains previously observed exploratory data.",
+  "lock_digest": "55c9ced4a3e27354d172959048e245d2963879627f074a42191f4b7e7b53f03c"
+}

@@ -623,6 +623,108 @@ enum VoynichCommands {
         #[arg(long, default_value_t = false)]
         overwrite: bool,
     },
+    /// Execute locked M9B faithful Naibbe cipher & deterministic-wheel H3 hybrid experiment.
+    RunM9bNaibbeHybrid {
+        /// Corpus catalog JSON path (defaults to <case-dir>/research_corpus/corpus_catalog_m8b_v1.json).
+        #[arg(long, value_name = "PATH")]
+        catalog: Option<PathBuf>,
+        /// Locked PartitionManifest JSON path.
+        #[arg(long, value_name = "PATH")]
+        partition: PathBuf,
+        /// Locked M9B experiment definition JSON path.
+        #[arg(long, value_name = "PATH")]
+        spec: PathBuf,
+        /// M9B HypothesisRegistry JSON path (defaults to <case-dir>/hypotheses/hypothesis_registry_m9b_v4.json).
+        #[arg(long, value_name = "PATH")]
+        hypotheses: Option<PathBuf>,
+        /// CASE-002 root directory (default: ./cases/CASE-002-VOYNICH).
+        #[arg(long, value_name = "DIR")]
+        case_dir: Option<PathBuf>,
+        /// Output M9bNaibbeHybridReport JSON path.
+        #[arg(long, value_name = "PATH")]
+        output: Option<PathBuf>,
+        /// Output ExperimentReproducibilityManifest JSON path.
+        #[arg(long, value_name = "PATH")]
+        manifest_output: Option<PathBuf>,
+        /// Optional override for volatile executed_at_utc metadata.
+        #[arg(long)]
+        timestamp_utc: Option<String>,
+    },
+    /// Independently re-execute and verify a stored M9B Naibbe & H3 hybrid report & manifest.
+    VerifyM9bNaibbeHybrid {
+        /// Corpus catalog JSON path (defaults to <case-dir>/research_corpus/corpus_catalog_m8b_v1.json).
+        #[arg(long, value_name = "PATH")]
+        catalog: Option<PathBuf>,
+        /// Locked PartitionManifest JSON path.
+        #[arg(long, value_name = "PATH")]
+        partition: PathBuf,
+        /// Locked M9B experiment definition JSON path.
+        #[arg(long, value_name = "PATH")]
+        spec: PathBuf,
+        /// M9B HypothesisRegistry JSON path (defaults to <case-dir>/hypotheses/hypothesis_registry_m9b_v4.json).
+        #[arg(long, value_name = "PATH")]
+        hypotheses: Option<PathBuf>,
+        /// Stored M9bNaibbeHybridReport JSON path.
+        #[arg(long, value_name = "PATH")]
+        report: PathBuf,
+        /// Stored ExperimentReproducibilityManifest JSON path.
+        #[arg(long, value_name = "PATH")]
+        manifest: PathBuf,
+        /// CASE-002 root directory (default: ./cases/CASE-002-VOYNICH).
+        #[arg(long, value_name = "DIR")]
+        case_dir: Option<PathBuf>,
+    },
+    /// Execute locked M9A bounded 36-device 3-tier Chord-Wheel grammar & enumeration experiment.
+    RunM9aChordWheel {
+        /// Corpus catalog JSON path (defaults to <case-dir>/research_corpus/corpus_catalog_m8b_v1.json).
+        #[arg(long, value_name = "PATH")]
+        catalog: Option<PathBuf>,
+        /// Locked PartitionManifest JSON path.
+        #[arg(long, value_name = "PATH")]
+        partition: PathBuf,
+        /// Locked M9A experiment definition JSON path.
+        #[arg(long, value_name = "PATH")]
+        spec: PathBuf,
+        /// M9A HypothesisRegistry JSON path (defaults to <case-dir>/hypotheses/hypothesis_registry_m9a_v5.json).
+        #[arg(long, value_name = "PATH")]
+        hypotheses: Option<PathBuf>,
+        /// CASE-002 root directory (default: ./cases/CASE-002-VOYNICH).
+        #[arg(long, value_name = "DIR")]
+        case_dir: Option<PathBuf>,
+        /// Output M9aChordWheelReport JSON path.
+        #[arg(long, value_name = "PATH")]
+        output: Option<PathBuf>,
+        /// Output ExperimentReproducibilityManifest JSON path.
+        #[arg(long, value_name = "PATH")]
+        manifest_output: Option<PathBuf>,
+        /// Optional override for volatile executed_at_utc metadata.
+        #[arg(long)]
+        timestamp_utc: Option<String>,
+    },
+    /// Independently re-execute and verify a stored M9A Chord-Wheel report & manifest.
+    VerifyM9aChordWheel {
+        /// Corpus catalog JSON path (defaults to <case-dir>/research_corpus/corpus_catalog_m8b_v1.json).
+        #[arg(long, value_name = "PATH")]
+        catalog: Option<PathBuf>,
+        /// Locked PartitionManifest JSON path.
+        #[arg(long, value_name = "PATH")]
+        partition: PathBuf,
+        /// Locked M9A experiment definition JSON path.
+        #[arg(long, value_name = "PATH")]
+        spec: PathBuf,
+        /// M9A HypothesisRegistry JSON path (defaults to <case-dir>/hypotheses/hypothesis_registry_m9a_v5.json).
+        #[arg(long, value_name = "PATH")]
+        hypotheses: Option<PathBuf>,
+        /// Stored M9aChordWheelReport JSON path.
+        #[arg(long, value_name = "PATH")]
+        report: PathBuf,
+        /// Stored ExperimentReproducibilityManifest JSON path.
+        #[arg(long, value_name = "PATH")]
+        manifest: PathBuf,
+        /// CASE-002 root directory (default: ./cases/CASE-002-VOYNICH).
+        #[arg(long, value_name = "DIR")]
+        case_dir: Option<PathBuf>,
+    },
 }
 
 #[derive(Debug, Subcommand)]
@@ -2062,6 +2164,66 @@ fn run_voynich(command: VoynichCommands) -> std::result::Result<ExitCode, Nullwa
             expected_package_digest,
             overwrite,
         } => build_m8e_package_cmd(research_dir, output, expected_package_digest, overwrite),
+        VoynichCommands::RunM9bNaibbeHybrid {
+            catalog,
+            partition,
+            spec,
+            hypotheses,
+            case_dir,
+            output,
+            manifest_output,
+            timestamp_utc,
+        } => run_m9b_naibbe_hybrid_cmd(
+            catalog,
+            partition,
+            spec,
+            hypotheses,
+            case_dir,
+            output,
+            manifest_output,
+            timestamp_utc,
+        ),
+        VoynichCommands::VerifyM9bNaibbeHybrid {
+            catalog,
+            partition,
+            spec,
+            hypotheses,
+            report,
+            manifest,
+            case_dir,
+        } => verify_m9b_naibbe_hybrid_cmd(
+            catalog, partition, spec, hypotheses, report, manifest, case_dir,
+        ),
+        VoynichCommands::RunM9aChordWheel {
+            catalog,
+            partition,
+            spec,
+            hypotheses,
+            case_dir,
+            output,
+            manifest_output,
+            timestamp_utc,
+        } => run_m9a_chord_wheel_cmd(
+            catalog,
+            partition,
+            spec,
+            hypotheses,
+            case_dir,
+            output,
+            manifest_output,
+            timestamp_utc,
+        ),
+        VoynichCommands::VerifyM9aChordWheel {
+            catalog,
+            partition,
+            spec,
+            hypotheses,
+            report,
+            manifest,
+            case_dir,
+        } => verify_m9a_chord_wheel_cmd(
+            catalog, partition, spec, hypotheses, report, manifest, case_dir,
+        ),
     }
 }
 
@@ -2718,6 +2880,320 @@ fn build_m8e_package_cmd(
         digest,
         file_sha,
         output.display()
+    );
+    Ok(ExitCode::SUCCESS)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn run_m9b_naibbe_hybrid_cmd(
+    catalog_path: Option<PathBuf>,
+    partition: PathBuf,
+    spec: PathBuf,
+    hyp_path: Option<PathBuf>,
+    case_dir: Option<PathBuf>,
+    output: Option<PathBuf>,
+    manifest_output: Option<PathBuf>,
+    timestamp_utc: Option<String>,
+) -> std::result::Result<ExitCode, NullwakeError> {
+    use nullwake_research::{
+        HypothesisRegistry, LockedExperimentDefinition, PartitionManifest, VolatileExecutionInfo,
+    };
+    use nullwake_voynich::{run_m9b_naibbe_hybrid_experiment, VoynichCorpusCatalog};
+
+    let root = case_dir.unwrap_or_else(|| PathBuf::from("cases").join("CASE-002-VOYNICH"));
+    let cat_path = catalog_path.unwrap_or_else(|| {
+        root.join("research_corpus")
+            .join("corpus_catalog_m8b_v1.json")
+    });
+    let catalog = VoynichCorpusCatalog::load_json(&cat_path)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let data_root = cat_path
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| root.to_path_buf());
+    let part = PartitionManifest::load_json(&partition)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let exp = LockedExperimentDefinition::load_json(&spec)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let hypotheses = HypothesisRegistry::load_json(&hyp_path.unwrap_or_else(|| {
+        root.join("hypotheses")
+            .join("hypothesis_registry_m9b_v4.json")
+    }))
+    .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+
+    let now_secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let volatile = VolatileExecutionInfo {
+        executed_at_utc: timestamp_utc.unwrap_or_else(|| format!("unix:{now_secs}")),
+        os: std::env::consts::OS.to_string(),
+        arch: std::env::consts::ARCH.to_string(),
+        host_label: std::env::var("COMPUTERNAME")
+            .or_else(|_| std::env::var("HOSTNAME"))
+            .ok(),
+        git_commit: None,
+        tool_command: Some("nullwake voynich run-m9b-naibbe-hybrid".into()),
+    };
+
+    let (report, manifest) =
+        run_m9b_naibbe_hybrid_experiment(&exp, &catalog, &hypotheses, &part, &data_root, volatile)
+            .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+
+    let default_dir = PathBuf::from("runs")
+        .join("CASE-002-VOYNICH")
+        .join("naibbe_hybrid");
+    let report_path =
+        output.unwrap_or_else(|| default_dir.join(format!("{}_report.json", exp.experiment_id)));
+    let manifest_path = manifest_output.unwrap_or_else(|| {
+        report_path
+            .parent()
+            .unwrap_or_else(|| Path::new("."))
+            .join(format!(
+                "{}_reproducibility_manifest.json",
+                exp.experiment_id
+            ))
+    });
+
+    report
+        .write_json(&report_path)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    manifest
+        .write_json(&manifest_path)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+
+    println!(
+        "OK  experiment_id={} outcome={:?} models={} report_digest={} manifest_deterministic_digest={} report={} manifest={}",
+        report.experiment_id,
+        report.outcome_classification,
+        report.model_results.len(),
+        report.report_digest.as_deref().unwrap_or("-"),
+        manifest.deterministic_digest.as_deref().unwrap_or("-"),
+        report_path.display(),
+        manifest_path.display()
+    );
+    Ok(ExitCode::SUCCESS)
+}
+
+fn verify_m9b_naibbe_hybrid_cmd(
+    catalog_path: Option<PathBuf>,
+    partition: PathBuf,
+    spec: PathBuf,
+    hyp_path: Option<PathBuf>,
+    report: PathBuf,
+    manifest: PathBuf,
+    case_dir: Option<PathBuf>,
+) -> std::result::Result<ExitCode, NullwakeError> {
+    use nullwake_research::{
+        ExperimentReproducibilityManifest, HypothesisRegistry, LockedExperimentDefinition,
+        PartitionManifest,
+    };
+    use nullwake_voynich::{
+        verify_m9b_naibbe_hybrid_bundle, M9bNaibbeHybridReport, VoynichCorpusCatalog,
+    };
+
+    let root = case_dir.unwrap_or_else(|| PathBuf::from("cases").join("CASE-002-VOYNICH"));
+    let cat_path = catalog_path.unwrap_or_else(|| {
+        root.join("research_corpus")
+            .join("corpus_catalog_m8b_v1.json")
+    });
+    let catalog = VoynichCorpusCatalog::load_json(&cat_path)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let data_root = cat_path
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| root.to_path_buf());
+    let part = PartitionManifest::load_json(&partition)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let exp = LockedExperimentDefinition::load_json(&spec)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let hypotheses = HypothesisRegistry::load_json(&hyp_path.unwrap_or_else(|| {
+        root.join("hypotheses")
+            .join("hypothesis_registry_m9b_v4.json")
+    }))
+    .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let stored_report = M9bNaibbeHybridReport::load_json(&report)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let stored_manifest = ExperimentReproducibilityManifest::load_json(&manifest)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+
+    verify_m9b_naibbe_hybrid_bundle(
+        &exp,
+        &catalog,
+        &hypotheses,
+        &part,
+        &data_root,
+        &stored_report,
+        &stored_manifest,
+    )
+    .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+
+    println!(
+        "OK  verified=true experiment_id={} models={} report_digest={} manifest_deterministic_digest={}",
+        stored_report.experiment_id,
+        stored_report.model_results.len(),
+        stored_report.report_digest.as_deref().unwrap_or("-"),
+        stored_manifest.deterministic_digest.as_deref().unwrap_or("-")
+    );
+    Ok(ExitCode::SUCCESS)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn run_m9a_chord_wheel_cmd(
+    catalog_path: Option<PathBuf>,
+    partition: PathBuf,
+    spec: PathBuf,
+    hyp_path: Option<PathBuf>,
+    case_dir: Option<PathBuf>,
+    output: Option<PathBuf>,
+    manifest_output: Option<PathBuf>,
+    timestamp_utc: Option<String>,
+) -> std::result::Result<ExitCode, NullwakeError> {
+    use nullwake_research::{
+        HypothesisRegistry, LockedExperimentDefinition, PartitionManifest, VolatileExecutionInfo,
+    };
+    use nullwake_voynich::{run_m9a_chord_wheel_experiment, VoynichCorpusCatalog};
+
+    let root = case_dir.unwrap_or_else(|| PathBuf::from("cases").join("CASE-002-VOYNICH"));
+    let cat_path = catalog_path.unwrap_or_else(|| {
+        root.join("research_corpus")
+            .join("corpus_catalog_m8b_v1.json")
+    });
+    let catalog = VoynichCorpusCatalog::load_json(&cat_path)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let data_root = cat_path
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| root.to_path_buf());
+    let part = PartitionManifest::load_json(&partition)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let exp = LockedExperimentDefinition::load_json(&spec)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let hypotheses = HypothesisRegistry::load_json(&hyp_path.unwrap_or_else(|| {
+        root.join("hypotheses")
+            .join("hypothesis_registry_m9a_v5.json")
+    }))
+    .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+
+    let now_secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let volatile = VolatileExecutionInfo {
+        executed_at_utc: timestamp_utc.unwrap_or_else(|| format!("unix:{now_secs}")),
+        os: std::env::consts::OS.to_string(),
+        arch: std::env::consts::ARCH.to_string(),
+        host_label: std::env::var("COMPUTERNAME")
+            .or_else(|_| std::env::var("HOSTNAME"))
+            .ok(),
+        git_commit: None,
+        tool_command: Some("nullwake voynich run-m9a-chord-wheel".into()),
+    };
+
+    let (report, manifest) =
+        run_m9a_chord_wheel_experiment(&exp, &catalog, &hypotheses, &part, &data_root, volatile)
+            .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+
+    let default_dir = PathBuf::from("runs")
+        .join("CASE-002-VOYNICH")
+        .join("chord_wheel");
+    let report_path =
+        output.unwrap_or_else(|| default_dir.join(format!("{}_report.json", exp.experiment_id)));
+    let manifest_path = manifest_output.unwrap_or_else(|| {
+        report_path
+            .parent()
+            .unwrap_or_else(|| Path::new("."))
+            .join(format!(
+                "{}_reproducibility_manifest.json",
+                exp.experiment_id
+            ))
+    });
+
+    report
+        .write_json(&report_path)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    manifest
+        .write_json(&manifest_path)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+
+    println!(
+        "OK  experiment_id={} outcome={:?} enumerated={} finalist={} best_t2={} best_t1={} report_digest={} manifest_deterministic_digest={} report={} manifest={}",
+        report.experiment_id,
+        report.outcome_classification,
+        report.enumerated_count,
+        report.selected_tier3_finalist_id,
+        report.best_tier2_id,
+        report.best_tier1_id,
+        report.report_digest.as_deref().unwrap_or("-"),
+        manifest.deterministic_digest.as_deref().unwrap_or("-"),
+        report_path.display(),
+        manifest_path.display()
+    );
+    Ok(ExitCode::SUCCESS)
+}
+
+fn verify_m9a_chord_wheel_cmd(
+    catalog_path: Option<PathBuf>,
+    partition: PathBuf,
+    spec: PathBuf,
+    hyp_path: Option<PathBuf>,
+    report: PathBuf,
+    manifest: PathBuf,
+    case_dir: Option<PathBuf>,
+) -> std::result::Result<ExitCode, NullwakeError> {
+    use nullwake_research::{
+        ExperimentReproducibilityManifest, HypothesisRegistry, LockedExperimentDefinition,
+        PartitionManifest,
+    };
+    use nullwake_voynich::{
+        verify_m9a_chord_wheel_bundle, M9aChordWheelReport, VoynichCorpusCatalog,
+    };
+
+    let root = case_dir.unwrap_or_else(|| PathBuf::from("cases").join("CASE-002-VOYNICH"));
+    let cat_path = catalog_path.unwrap_or_else(|| {
+        root.join("research_corpus")
+            .join("corpus_catalog_m8b_v1.json")
+    });
+    let catalog = VoynichCorpusCatalog::load_json(&cat_path)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let data_root = cat_path
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| root.to_path_buf());
+    let part = PartitionManifest::load_json(&partition)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let exp = LockedExperimentDefinition::load_json(&spec)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let hypotheses = HypothesisRegistry::load_json(&hyp_path.unwrap_or_else(|| {
+        root.join("hypotheses")
+            .join("hypothesis_registry_m9a_v5.json")
+    }))
+    .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let stored_report = M9aChordWheelReport::load_json(&report)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+    let stored_manifest = ExperimentReproducibilityManifest::load_json(&manifest)
+        .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+
+    verify_m9a_chord_wheel_bundle(
+        &exp,
+        &catalog,
+        &hypotheses,
+        &part,
+        &data_root,
+        &stored_report,
+        &stored_manifest,
+    )
+    .map_err(|e| NullwakeError::Validation(e.to_string()))?;
+
+    println!(
+        "OK  verified=true experiment_id={} enumerated={} finalist={} best_t2={} best_t1={} report_digest={} manifest_deterministic_digest={}",
+        stored_report.experiment_id,
+        stored_report.enumerated_count,
+        stored_report.selected_tier3_finalist_id,
+        stored_report.best_tier2_id,
+        stored_report.best_tier1_id,
+        stored_report.report_digest.as_deref().unwrap_or("-"),
+        stored_manifest.deterministic_digest.as_deref().unwrap_or("-")
     );
     Ok(ExitCode::SUCCESS)
 }

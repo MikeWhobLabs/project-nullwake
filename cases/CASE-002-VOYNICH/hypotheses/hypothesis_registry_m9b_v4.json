@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "registry_id": "CASE-002-HYP-M9B-V4",
+  "title": "CASE-002 M9B Naibbe & Deterministic-Wheel H3 Hybrid Hypotheses",
+  "hypotheses": {
+    "H1-MECHANICAL-GENERATION": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-MECHANICAL-GENERATION",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1: Mechanical or algorithmic generation",
+      "description": "Compact rotating-element generator without semantic source plaintext (frozen M8D1-C1-A125-BPER4 reference).",
+      "mechanism_family": "mechanical_or_algorithmic_generation",
+      "assumptions": [
+        "No external semantic plaintext required."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "Frozen M8D.1 finalist retained unmodified as reference comparator."
+        }
+      ],
+      "potential_falsifiers": [
+        "Outperformed on both fit and complexity by H2 or H3 on unexposed evaluation corpora."
+      ],
+      "required_evidence": [
+        "M8D1-C1-A125-BPER4 evaluation metrics"
+      ],
+      "known_limitations": [
+        "Resemblance never implies historical authorship."
+      ],
+      "registration_version": "4.0.0",
+      "registered_at_utc": "2026-12-22T20:30:00Z",
+      "revises": "CASE-002-HYP-M8D1-V3",
+      "revision_reason": "Retained unmodified for M9B comparison",
+      "content_digest": "c0057d3f4e5494e097bfa56cd710395694bad842f69ded96173d89fe9e0aff9e"
+    },
+    "H2-ENCODED-NATURAL-LANGUAGE": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H2-ENCODED-NATURAL-LANGUAGE",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H2: Encoded natural language",
+      "description": "Reversible cipher encoding of Latin plaintext (H2-VERBOSE-CIPHER-V1 and faithful Greshko 2025 Naibbe variants).",
+      "mechanism_family": "encoded_natural_language",
+      "assumptions": [
+        "Ciphertext remains reversibly decodable to source Latin."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "Evaluated exploratorily against M8B Dev/Val/Q13."
+        }
+      ],
+      "potential_falsifiers": [
+        "Requires Voynich-B-tuned lookup tables to beat simpler controls."
+      ],
+      "required_evidence": [
+        "Lossless round-trip check + 10-metric comparisons"
+      ],
+      "known_limitations": [
+        "Only Pliny NH 20 Latin tested here; published Naibbe tables carry Voynich-B prior exposure."
+      ],
+      "registration_version": "4.0.0",
+      "registered_at_utc": "2026-12-22T20:30:00Z",
+      "revises": "CASE-002-HYP-M8D1-V3",
+      "revision_reason": "Expanded with faithful Naibbe v2 cipher",
+      "content_digest": "2734c95c178daa9ed154b790394b746c8238f2d7ca345be05050e3404b0c8d3c"
+    },
+    "H2-M9B-A-NAIBBE-PRIOR-VS-ARCHITECTURE": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H2-M9B-A-NAIBBE-PRIOR-VS-ARCHITECTURE",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H2-M9B-A: Naibbe Prior-Tuning vs Architecture",
+      "description": "Tests how much of Greshko (2025) Naibbe's statistical match derives from its hand-tuned Voynich-B glyph tables versus its 6-table unigram/bigram cipher architecture alone.",
+      "mechanism_family": "naibbe_prior_exposure_ablation",
+      "assumptions": [
+        "Dev-fitted 414-cell tables preserve Naibbe's exact architecture without Voynich-B design exposure."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M9B-A",
+          "target_measurement": "delta(aggregate_distance_ppm) between H2-NAIBBE-DEV-FIT and H2-NAIBBE-V2-78",
+          "expectation": "Measures whether Dev-fit preserves Q13 fit or incurs a substantial discrepancy penalty compared to published Voynich-B-tuned tables.",
+          "conditions": [
+            "Identical 78-card deck, 17/36 respacing, unambiguous checks, seed=0"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Dev-fit matches or beats published Greshko tables on Q13 without prior Voynich-B tuning."
+      ],
+      "required_evidence": [
+        "Dev, Val, and Q13 paired metric breakdowns"
+      ],
+      "known_limitations": [
+        "42-folio Dev corpus has smaller vocabulary than full Voynich B."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-22T20:30:00Z",
+      "content_digest": "d83c44f8082057e6612cc7cfca7198fe90c72e3f9614f8b871d12fdeec374e2a"
+    },
+    "H3-HYBRID-MIXED-SYSTEM": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H3-HYBRID-MIXED-SYSTEM",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H3: Hybrid or mixed mechanical-linguistic system",
+      "description": "Combines meaningful reversible Latin plaintext encoding with deterministic mechanical wheel scheduling or rotating affix rings (no dice/cards).",
+      "mechanism_family": "hybrid_or_mixed_system",
+      "assumptions": [
+        "Deterministic wheels can schedule table selection or rotating affixes without external dice/cards."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-H3-M9B-LOSSLESS",
+          "target_measurement": "lossless_roundtrip_verified and aggregate_distance_ppm",
+          "expectation": "H3-A, H3-B, and H3-C remain 100% lossless while eliminating external dice/cards randomness.",
+          "conditions": [
+            "Evaluated on Pliny NH 20 Latin with M8B Dev/Val/Q13"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Deterministic scheduling induces short cycles, destroys ambiguity-free decoding, or severely degrades fit vs stochastic Naibbe."
+      ],
+      "required_evidence": [
+        "Round-trip tests + stochastic vs wheel contrast table"
+      ],
+      "known_limitations": [
+        "Evaluated on previously observed M8B Q13 corpus (exploratory only)."
+      ],
+      "registration_version": "4.0.0",
+      "registered_at_utc": "2026-12-22T20:30:00Z",
+      "revises": "CASE-002-HYP-M8D1-V3",
+      "revision_reason": "First concrete H3 implementations executed in M9B",
+      "content_digest": "98eb5ae9523225aa9a961e75c05ed97ccd12beec3ae2fed9fa13254342ea5552"
+    },
+    "H3-M9B-B-WHEEL-SCHEDULED-NAIBBE": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H3-M9B-B-WHEEL-SCHEDULED-NAIBBE",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H3-M9B-B: Deterministic Wheel-Scheduled Naibbe",
+      "description": "Replaces dice respacing and shuffled playing cards with a 19-notch respacing wheel and 13-tooth 5:2:2:2:1:1 table wheel stepped with M8D1-C1 rhythm.",
+      "mechanism_family": "wheel_scheduled_substitution_cipher",
+      "assumptions": [
+        "Deterministic pointer stepping reproduces weighted table ratios without dice/cards."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M9B-B",
+          "target_measurement": "aggregate_distance_ppm, adjacent_edit_1_ppm, line_initial_tvd_ppm",
+          "expectation": "Wheel-scheduled Naibbe preserves or improves line-initial structure while remaining lossless and PRNG-free.",
+          "conditions": [
+            "Tested on both Greshko published tables (H3-A) and Dev-fitted tables (H3-B)"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Wheel scheduling causes major degradation vs stochastic Naibbe or fails lossless round-trip."
+      ],
+      "required_evidence": [
+        "H3-A vs H2-NAIBBE-V2-78 and H3-B vs H2-NAIBBE-DEV-FIT contrasts"
+      ],
+      "known_limitations": [
+        "Periodic wheel collision resolution adds deterministic pointer drift."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-22T20:30:00Z",
+      "content_digest": "d4f391494f12836a4309874f55dc85a0805f2db8cfdfb171e8c3b701c01b422b"
+    },
+    "H3-M9B-C-COMPACT-VOLVELLE-CIPHER": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H3-M9B-C-COMPACT-VOLVELLE-CIPHER",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H3-M9B-C: Compact Keyed Volvelle Cipher",
+      "description": "Minimal Dev-fitted rotating-ring cipher (8 prefixes + 23 bijective core stems + disjoint 5 mid / 5 end suffixes) stepped with M8D1-C1 rhythm.",
+      "mechanism_family": "compact_volvelle_substitution_cipher",
+      "assumptions": [
+        "Keyed wheel state lets mid/end suffix rings remain compact and uniquely decodable."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M9B-C",
+          "target_measurement": "generator_description_bytes, lossless_roundtrip_verified, aggregate_distance_ppm",
+          "expectation": "Achieves exact 3,500/3,500 word recovery at << 1,000 generator description bytes while bridging M8D1-C1 and H2-VERBOSE.",
+          "conditions": [
+            "Strictly Dev-fitted, zero PRNG, zero Voynich-B prior exposure"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Fails exact decoding or performs worse than both M8D1-C1 and H2-VERBOSE-CIPHER-V1."
+      ],
+      "required_evidence": [
+        "Complexity record, round-trip verification, and Dev/Val/Q13 comparisons"
+      ],
+      "known_limitations": [
+        "Requires key synchronization (initial ring state + line lengths) to decode."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-22T20:30:00Z",
+      "content_digest": "a2d5b0ef9b5941116bdeb7a0caeeeb67e22659d1bb09854139b251ef0ca8f16e"
+    }
+  },
+  "epistemic_note": "Evaluates H2 (Naibbe) and concrete H3 (hybrid) models alongside frozen M8D.1 finalist and N0/N1/N2 controls.",
+  "trust_limitation": "Revises CASE-002-HYP-M8D1-V3. Local SHA-256 digest only; published Greshko (2025) tables carry Voynich-B prior exposure.",
+  "registry_digest": "16cc18d06843e35f4078b1fdf68f42248c2c9500e4d23529d6b6e26f325f6c1d"
+}

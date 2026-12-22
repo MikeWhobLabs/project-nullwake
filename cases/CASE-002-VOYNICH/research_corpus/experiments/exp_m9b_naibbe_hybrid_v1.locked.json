@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "experiment_id": "exp-m9b-naibbe-hybrid-v1",
+  "title": "CASE-002 M9B Faithful Naibbe Cipher & Deterministic-Wheel H3 Hybrid Evaluation",
+  "research_question": "How does a faithful Greshko (2025) Naibbe cipher compare against Dev-fitted Naibbe, zero-PRNG wheel-scheduled Naibbe (H3-A/H3-B), a compact keyed volvelle cipher (H3-C), and existing M8D.1/N0/N1/N2/H2 baselines under identical M8B Dev/Val/Q13 metrics?",
+  "hypothesis_ids": [
+    "H1-MECHANICAL-GENERATION",
+    "H2-ENCODED-NATURAL-LANGUAGE",
+    "H2-M9B-A-NAIBBE-PRIOR-VS-ARCHITECTURE",
+    "H3-HYBRID-MIXED-SYSTEM",
+    "H3-M9B-B-WHEEL-SCHEDULED-NAIBBE",
+    "H3-M9B-C-COMPACT-VOLVELLE-CIPHER"
+  ],
+  "hypothesis_registry_digest": "16cc18d06843e35f4078b1fdf68f42248c2c9500e4d23529d6b6e26f325f6c1d",
+  "corpus_catalog_digest": "e102ecf46601981e46e4e92fe45fe61b795cdc59f828ac6a1ad5f7dedbaf0ed1",
+  "source_ids": [
+    "SRC-BEINECKE-MS408",
+    "SRC-VOYNICHNU-CD2A-M8B",
+    "SRC-VOYNICHNU-IT2A-M8B",
+    "SRC-VOYNICHNU-VT0E-M8B",
+    "SRC-VOYNICHNU-ZL3B-M8B"
+  ],
+  "witness_ids": [
+    "W-CD2A",
+    "W-IT2A",
+    "W-VT0E",
+    "W-ZL3B"
+  ],
+  "normalization_profile_ids": [
+    "norm-currier-conservative-v1",
+    "norm-eva-conservative-v1",
+    "norm-eva-split-uncertain-space-v1"
+  ],
+  "normalization_profile_digests": {
+    "norm-currier-conservative-v1": "7a43cf20e6f04cb8036e26c88ca3f4952b576871ae4688a02fb93d86418ea475",
+    "norm-eva-conservative-v1": "10b379638fbf555adba14a1555a5dbbb368a31b6061441a5c47a7776db909d51",
+    "norm-eva-split-uncertain-space-v1": "5b64e1714dd679c15934c29d95ca0e9dbbd14ac2b5c99984f5b874bb0e3ed550"
+  },
+  "measurement_definitions": [
+    {
+      "measurement_id": "M9B-NAIBBE-HYBRID-ENDPOINTS",
+      "measurement_kind": "10_metric_m8c_aggregate_plus_lossless_roundtrip_and_complexity",
+      "description": "Unchanged M8C 10-dimension equal-weight aggregate, matched-size TTR (N=1991), lossless round-trip verification, and separated generator/external-data byte accounting.",
+      "parameters": {}
+    }
+  ],
+  "parameters": {
+    "generated_folios_primary": {
+      "type": "unsigned",
+      "value": 20
+    },
+    "generated_lines_primary": {
+      "type": "unsigned",
+      "value": 400
+    },
+    "matched_vocab_window_n": {
+      "type": "unsigned",
+      "value": 1991
+    },
+    "naibbe_respace_den": {
+      "type": "unsigned",
+      "value": 36
+    },
+    "naibbe_respace_num": {
+      "type": "unsigned",
+      "value": 17
+    },
+    "respace_wheel_19_len": {
+      "type": "unsigned",
+      "value": 19
+    },
+    "sensitivity_seeds": {
+      "type": "list",
+      "value": [
+        {
+          "type": "unsigned",
+          "value": 0
+        },
+        {
+          "type": "unsigned",
+          "value": 1
+        },
+        {
+          "type": "unsigned",
+          "value": 2
+        }
+      ]
+    },
+    "wheel_13_len": {
+      "type": "unsigned",
+      "value": 13
+    }
+  },
+  "inclusion_criteria": [
+    "Dev(42f) used strictly for Dev-fitted models (H2-NAIBBE-DEV-FIT, H3-B, H3-C, N0/N1/N2, H2-VERBOSE, M8D1-C1); Val(18f) and Q13(20f) evaluated strictly exploratorily."
+  ],
+  "exclusion_criteria": [
+    "No tuning on Val or Q13; Greshko (2025) tables explicitly flagged external_voynich_b_prior_exposure=true; no access to any M8E independent evaluation corpus."
+  ],
+  "planned_comparisons": [
+    {
+      "comparison_id": "CMP-M9B-PRIOR-VS-ARCH",
+      "left_witness_id": "W-ZL3B",
+      "right_witness_id": "W-ZL3B",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "H2-NAIBBE-V2-78 (Voynich-B tables) vs H2-NAIBBE-DEV-FIT (Dev-only tables)."
+    },
+    {
+      "comparison_id": "CMP-M9B-STOCH-VS-WHEEL",
+      "left_witness_id": "W-ZL3B",
+      "right_witness_id": "W-ZL3B",
+      "normalization_profile_id": "norm-eva-conservative-v1",
+      "rationale": "Dice+cards Naibbe vs zero-PRNG 19-notch/13-tooth wheel-scheduled Naibbe."
+    }
+  ],
+  "evaluation_criteria": [
+    "Report all 12 models and sensitivity rows unconditionally; classify exploratory M8B results as Inconclusive and separate Voynich-B-exposed tables from Dev-only models."
+  ],
+  "implementation_version": "0.1.0",
+  "lifecycle_state": "predictions_locked",
+  "lifecycle_history": [
+    {
+      "from": "draft",
+      "to": "registered",
+      "reason": "Register M9B Naibbe & deterministic-wheel H3 hybrid protocol before execution",
+      "actor": "nullwake-m9b",
+      "recorded_at_utc": "2026-12-22T20:30:00Z"
+    },
+    {
+      "from": "registered",
+      "to": "predictions_locked",
+      "reason": "Lock M9B Naibbe & H3 hybrid protocol, fixed wheel parameters, and exploratory mode",
+      "actor": "nullwake-m9b",
+      "recorded_at_utc": "2026-12-22T20:30:00Z"
+    }
+  ],
+  "revises": "exp-m8d1-dose-response-v1",
+  "revision_reason": "Evaluate H2 (Naibbe) and concrete H3 (hybrid) models alongside frozen M8D.1 finalist",
+  "partition_id": "part-m8b-80f-quire-section-v1",
+  "partition_manifest_digest": "0c207222639893f8860a883027d839dd44e4bfb5162b1189094ad1ca872555c9",
+  "evaluation_mode": "exploratory",
+  "random_seed": 0,
+  "digest_strategy": "canonical_btreemap_json_no_floats_sha256",
+  "trust_limitation": "Local SHA-256 lock digest prevents post-registration tampering; Q13 remains observed exploratory data and Greshko tables carry Voynich-B prior exposure.",
+  "lock_digest": "e932621f8e6dff346b9b816e57508d46d70854a8ea995cf76910a5ac1b364886"
+}

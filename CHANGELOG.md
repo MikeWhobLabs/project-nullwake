@@ -2,6 +2,25 @@
 
 All notable changes to the public distribution of Project Nullwake are documented in this file.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- **M9B — Faithful Naibbe Cipher & Zero-PRNG `H3` Hybrids (`crates/nullwake-voynich/src/naibbe_hybrid.rs`):**
+  - Pinned Greshko (2025) `references/naibbe_tables.csv` (`414` entries, Modified MIT, commit `5145f526b52741a6dca14201147f687e62c7162e`, SHA-256 `4e7cfd54b7ec66515d39a51e11ec97e8e19b643b0b189124eebc3982e707dcec`) flagged `external_voynich_b_prior_exposure = true`.
+  - Faithful Naibbe variants (`H2-NAIBBE-V2-78`, `52`, `78-DROP3`), strictly Dev-fitted `H2-NAIBBE-DEV-FIT`, zero-PRNG wheel-scheduled `H3-A`/`H3-B`, and `197 B` lossless keyed volvelle cipher `H3-C`.
+  - Locked artifacts (`hypothesis_registry_m9b_v4.json`, `exp_m9b_naibbe_hybrid_v1.locked.json`), CLI subcommands (`run-m9b-naibbe-hybrid`, `verify-m9b-naibbe-hybrid`), and [M9B report](docs/milestones/M9B_NAIBBE_AND_HYBRID_EVALUATION.md).
+- **M9A — 3-Tier, 36-Device Chord-Wheel Grammar (`crates/nullwake-voynich/src/chord_wheel.rs`):**
+  - Formalized `Tier1SingleMask` (`12` 1-DOF devices), `Tier2DualDisk` (`12` 2-DOF devices), and `Tier3TripleDiskWindowed` (`12` 3-DOF devices) with Circle-of-Fifths ordering, `W1/W2/W3` aperture masks, continuous/`LineAnchorMod4` twist rules, and scoped vocabulary-ceiling derivation.
+  - Locked artifacts (`hypothesis_registry_m9a_v5.json`, `exp_m9a_chord_wheel_enum_v1.locked.json`), CLI subcommands (`run-m9a-chord-wheel`, `verify-m9a-chord-wheel`), and [M9A report](docs/milestones/M9A_CHORD_WHEEL_ENUMERATION.md).
+- **Default-CI Upstream Fidelity & Grammar Tests (`crates/nullwake-voynich/tests/m9_public_verification.rs`):** Runs with zero Pliny file required; verifies exact parity with Greshko's `endofpaper.txt` and `gallic_naibbe.txt` (incl. all 3 ambiguous tokens `odo`, `odaiin`, `dady`), synthetic round-trips, and all 36 `M9A` devices + locked protocol digests.
+
+### Versioning Note
+- Only the `nullwake` CLI crate is bumped to `0.2.0`. Library crates (`nullwake-sim`, `nullwake-research`, `nullwake-voynich`) remain at `0.1.0` so locked `ENGINE_VERSION` / `CARGO_PKG_VERSION` research digests are preserved unchanged.
+
+### Known Distribution Exclusions & Scientific Qualifications in `0.2.0`
+- `pliny_nh20_latin_excerpt.txt` and `frozen_model_package.json` remain excluded pending PerseusDL `CC BY-SA 4.0` / TEI review (reconstructible locally via the `v0.1.1` two-command workflow).
+- All `M9B`/`M9A` results on `M8B Q13` remain exploratory (`Inconclusive`); `M8E-B` independent evaluation remains unexecuted.
+
 ## [0.1.1] - 2026-12-22
 
 ### Added

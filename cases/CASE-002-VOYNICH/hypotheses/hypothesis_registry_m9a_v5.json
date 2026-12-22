@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-002-VOYNICH",
+  "registry_id": "CASE-002-HYP-M9A-V5",
+  "title": "CASE-002 M9A Chord-Wheel Grammar & Formal Mechanical Enumeration",
+  "hypotheses": {
+    "H1-M9A-A-DOF-VOCAB-CEILING": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-M9A-A-DOF-VOCAB-CEILING",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1-M9A-A: DOF Vocabulary-Ceiling Theorem (1-DOF & 2-DOF)",
+      "description": "Both 1-DOF single-mask Chord Wheels (<= M*K <= 64 distinct types) and 2-DOF coupled-disk Chord Wheels (<= M*S <= 176 distinct types) are mathematically capped below Voynichese TTR@1991 (~328k-517k ppm, requiring >= 498 distinct types at 250k gate).",
+      "mechanism_family": "dof_vocabulary_ceiling",
+      "assumptions": [
+        "Coupling (prefix, core) onto one disk reduces multiplicative combinations from P*C*S to M*S."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M9A-A",
+          "target_measurement": "distinct_producible_tokens_theoretical and val_matched_ttr_ppm",
+          "expectation": "All 12 Tier-1 (<= 64 types) and all 12 Tier-2 (<= 176 types) devices fail the >= 500 vocab / >= 250,000 ppm Val TTR@1991 gate.",
+          "conditions": [
+            "Exact state-space audit over all 36 enumerated devices"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Any 1-DOF or 2-DOF device exceeds 176 distinct types or passes TTR@1991 >= 250,000 ppm."
+      ],
+      "required_evidence": [
+        "Exact theoretical token counts & empirical 2,500-token audit"
+      ],
+      "known_limitations": [
+        "Swapping multiple physical overlay cards would add a third DOF."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-22T20:50:00Z",
+      "content_digest": "22a68590fea7f52a6f2b23a83e61a1a93974e9ee5be4d22c3bf8a562e5f1956d"
+    },
+    "H1-M9A-B-COUPLED-TRACK-PHONOTACTICS": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-M9A-B-COUPLED-TRACK-PHONOTACTICS",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1-M9A-B: Coupled Base Track Phonotactics",
+      "description": "Coupling (prefix, core) sectors radially on the base disk and ordering adjacent sectors by Circle-of-Fifths similarity may preserve tighter bigram/trigram syntax and lower H2 than uncoupled M8D.1 3-ring volvelles.",
+      "mechanism_family": "coupled_sector_phonotactics",
+      "assumptions": [
+        "Frequent (prefix, core) pairs reflect Voynichese stem integrity."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M9A-B",
+          "target_measurement": "bigram_tvd_ppm, trigram_tvd_ppm, and abs_h2_diff_micro_bits vs M8D1-C1",
+          "expectation": "Tier-2 coupled-sector chord-volvelles reduce bigram/trigram TVD relative to M8D1-C1's uncoupled 3-ring slots.",
+          "conditions": [
+            "Strictly Dev-fitted coupled base sectors + 11-slot suffix disk"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "Coupled (prefix, core) sectors fail to improve bigram/trigram TVD or H2 over M8D1-C1."
+      ],
+      "required_evidence": [
+        "Head-to-head Q13 breakdown vs M8D1-C1-A125-BPER4"
+      ],
+      "known_limitations": [
+        "Evaluated exploratorily on previously observed M8B Q13."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-22T20:50:00Z",
+      "content_digest": "ba6a8273cf3d77ed32be104ed0d82eab7a23fd4c57681eabd04f553fc9dc528b"
+    },
+    "H1-M9A-C-TRIPLE-DISK-WINDOWED-PARETO": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-M9A-C-TRIPLE-DISK-WINDOWED-PARETO",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1-M9A-C: 3-DOF Windowed Chord-Volvelle Pareto Check",
+      "description": "Three Circle-of-Fifths-ordered independent concentric disks (720-990 combinations) read through a multi-window aperture mask clear the >= 500 vocab ceiling and test whether aperture scanning improves over M8D1-C1.",
+      "mechanism_family": "triple_disk_windowed_chord_volvelle",
+      "assumptions": [
+        "3 concentric disks + fixed cutout mask remain physically constructible at <= 30 total slots."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "specified",
+          "prediction_id": "P-M9A-C",
+          "target_measurement": "aggregate_distance_ppm and distinct_producible_tokens_theoretical",
+          "expectation": "At least one Tier-3 device passes all gates and is evaluated exploratorily on Q13 vs M8D1-C1, H3-C, Naibbe, N1, and N2.",
+          "conditions": [
+            "Selected solely on Dev/Val gate before Q13 comparison"
+          ]
+        }
+      ],
+      "potential_falsifiers": [
+        "All Tier-3 devices fail the gate or underperform M8D1-C1 on Validation and Q13."
+      ],
+      "required_evidence": [
+        "Full 36-device table + Q13 reference comparison"
+      ],
+      "known_limitations": [
+        "Bounded 36-device enumeration covers only a finite slice of possible masks."
+      ],
+      "registration_version": "1.0.0",
+      "registered_at_utc": "2026-12-22T20:50:00Z",
+      "content_digest": "cee10852298d8d6f21c1f7c5aaf15cb623c57743deae45c7eefa7c0551b66ec4"
+    },
+    "H1-MECHANICAL-GENERATION": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H1-MECHANICAL-GENERATION",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H1: Mechanical or algorithmic generation",
+      "description": "Compact deterministic disks/volvelles generating Voynich-like text without semantic plaintext.",
+      "mechanism_family": "mechanical_or_algorithmic_generation",
+      "assumptions": [
+        "Zero PRNG, zero external plaintext, zero word dictionaries."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "Evaluated via bounded 36-device 3-tier Chord-Wheel enumeration."
+        }
+      ],
+      "potential_falsifiers": [
+        "No enumerated device reaches competitive Q13 fit without collapsing vocabulary."
+      ],
+      "required_evidence": [
+        "36-device Dev/Val enumeration + Q13 reference comparisons"
+      ],
+      "known_limitations": [
+        "Statistical resemblance never establishes historical authorship."
+      ],
+      "registration_version": "5.0.0",
+      "registered_at_utc": "2026-12-22T20:50:00Z",
+      "revises": "CASE-002-HYP-M9B-V4",
+      "revision_reason": "Expanded with formal Chord-Wheel grammar",
+      "content_digest": "9f80495a27c5394de9ff942f68062db8d62388bdd5aacdfe3ff4eb5158f262f9"
+    },
+    "H2-ENCODED-NATURAL-LANGUAGE": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H2-ENCODED-NATURAL-LANGUAGE",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H2: Encoded natural language",
+      "description": "Reversible cipher comparators (H2-VERBOSE, H2-NAIBBE-V2-78, H2-NAIBBE-DEV-FIT) retained unmodified from M8C/M9B.",
+      "mechanism_family": "encoded_natural_language",
+      "assumptions": [
+        "Unmodified reference baselines."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "Reference comparator retained from M8C/M9B."
+        }
+      ],
+      "potential_falsifiers": [
+        "Outperformed on unexposed corpora."
+      ],
+      "required_evidence": [
+        "M9B reference runs"
+      ],
+      "known_limitations": [
+        "Published Naibbe CSV carries Voynich-B prior exposure."
+      ],
+      "registration_version": "5.0.0",
+      "registered_at_utc": "2026-12-22T20:50:00Z",
+      "revises": "CASE-002-HYP-M9B-V4",
+      "revision_reason": "Retained as reference",
+      "content_digest": "bd9de1fce0967d7bf682ade4052bb1b159098d8f24c2919d25d9ead75b73bfe3"
+    },
+    "H3-HYBRID-MIXED-SYSTEM": {
+      "schema_version": "1.0.0",
+      "hypothesis_id": "H3-HYBRID-MIXED-SYSTEM",
+      "case_id": "CASE-002-VOYNICH",
+      "title": "H3: Hybrid or mixed system",
+      "description": "Zero-PRNG H3-A-NAIBBE-WHEEL-SCHEDULE and H3-C-COMPACT-VOLVELLE-CIPHER retained unmodified from M9B.",
+      "mechanism_family": "hybrid_or_mixed_system",
+      "assumptions": [
+        "Unmodified reference baselines."
+      ],
+      "measurable_predictions": [
+        {
+          "status": "not_yet_specified",
+          "reason": "Reference comparator retained from M9B."
+        }
+      ],
+      "potential_falsifiers": [
+        "Outperformed on unexposed corpora."
+      ],
+      "required_evidence": [
+        "M9B reference runs"
+      ],
+      "known_limitations": [
+        "Exploratory M8B data only."
+      ],
+      "registration_version": "5.0.0",
+      "registered_at_utc": "2026-12-22T20:50:00Z",
+      "revises": "CASE-002-HYP-M9B-V4",
+      "revision_reason": "Retained as reference",
+      "content_digest": "5b983bc3474970d956cd51ca395b9e9b1ee76eab50210bd900201edcef9871da"
+    }
+  },
+  "epistemic_note": "Tests Andy Funke's Hal Leonard 1-DOF Chord Wheel concept alongside 2-DOF windowed chord-volvelles against M8D.1, H3-C, Naibbe, and N0/N1/N2 references.",
+  "trust_limitation": "Revises CASE-002-HYP-M9B-V4. Local SHA-256 digest only; M8B Q13 remains previously observed exploratory data.",
+  "registry_digest": "89714878fa161661f99c7458eac0c0025bac546cf46cbfe7d5b16327707e3d30"
+}
