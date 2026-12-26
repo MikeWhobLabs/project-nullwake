@@ -467,6 +467,7 @@ dependencies = [
  "clap",
  "nullwake-research",
  "nullwake-sim",
+ "nullwake-vision",
  "nullwake-voynich",
  "serde_json",
  "tempfile",
@@ -501,6 +502,22 @@ dependencies = [
  "thiserror",
  "toml",
  "ureq",
+]
+
+[[package]]
+name = "nullwake-vision"
+version = "0.1.0"
+dependencies = [
+ "hex",
+ "libm",
+ "nullwake-research",
+ "rand",
+ "rand_chacha",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror",
 ]
 
 [[package]]

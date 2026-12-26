@@ -50,6 +50,7 @@ jobs:
           ./target/release/nullwake replay --config runs/ci-walk/config.toml --output runs/ci-walk-replay
           ./target/release/nullwake compare --left runs/ci-walk/result.json --right runs/ci-walk-replay/result.json
           ./target/release/nullwake case list --cases-dir cases
+          ./target/release/nullwake case validate --manifest cases/CASE-003-ROSWELL-RAMEY/case_manifest.json
           ./target/release/nullwake voynich list-sources --case-dir cases/CASE-002-VOYNICH
           ./target/release/nullwake voynich validate-corpus --case-dir cases/CASE-002-VOYNICH
           ./target/release/nullwake voynich check-m8e-corpus \

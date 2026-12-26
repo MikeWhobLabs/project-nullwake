@@ -4,6 +4,7 @@ members = [
     "crates/nullwake-sim",
     "crates/nullwake-research",
     "crates/nullwake-voynich",
+    "crates/nullwake-vision",
     "crates/nullwake",
 ]
 default-members = ["crates/nullwake"]
@@ -19,6 +20,7 @@ authors = ["MikeWhob Labs LLC"]
 nullwake-sim = { path = "crates/nullwake-sim" }
 nullwake-research = { path = "crates/nullwake-research" }
 nullwake-voynich = { path = "crates/nullwake-voynich" }
+nullwake-vision = { path = "crates/nullwake-vision" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 toml = "0.8"

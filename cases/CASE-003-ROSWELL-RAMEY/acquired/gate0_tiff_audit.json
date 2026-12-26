@@ -1,0 +1,2733 @@
+{
+  "schema": "nullwake.gate0_tiff_audit.v1",
+  "file_count": 23,
+  "total_bytes": 1609470708,
+  "previews": {
+    "overviews": [
+      "cases\\CASE-003-ROSWELL-RAMEY\\acquired\\audit_previews\\overview_All_55B.png",
+      "cases\\CASE-003-ROSWELL-RAMEY\\acquired\\audit_previews\\overview_All_75B.png",
+      "cases\\CASE-003-ROSWELL-RAMEY\\acquired\\audit_previews\\overview_All_95B.png",
+      "cases\\CASE-003-ROSWELL-RAMEY\\acquired\\audit_previews\\overview_L_70B.png",
+      "cases\\CASE-003-ROSWELL-RAMEY\\acquired\\audit_previews\\overview_R_70B.png"
+    ],
+    "crops": {
+      "All_75B": {
+        "box": [
+          4850,
+          2037,
+          5650,
+          2537
+        ],
+        "raw_png": "cases\\CASE-003-ROSWELL-RAMEY\\acquired\\audit_previews\\All_75B_crop_raw.png",
+        "stretched_png": "cases\\CASE-003-ROSWELL-RAMEY\\acquired\\audit_previews\\All_75B_crop_stretch_p1_p99.png"
+      },
+      "L_70B": {
+        "box": [
+          5009,
+          3794,
+          5809,
+          4294
+        ],
+        "raw_png": "cases\\CASE-003-ROSWELL-RAMEY\\acquired\\audit_previews\\L_70B_crop_raw.png",
+        "stretched_png": "cases\\CASE-003-ROSWELL-RAMEY\\acquired\\audit_previews\\L_70B_crop_stretch_p1_p99.png"
+      },
+      "R_70B": {
+        "box": [
+          5097,
+          3418,
+          5897,
+          3918
+        ],
+        "raw_png": "cases\\CASE-003-ROSWELL-RAMEY\\acquired\\audit_previews\\R_70B_crop_raw.png",
+        "stretched_png": "cases\\CASE-003-ROSWELL-RAMEY\\acquired\\audit_previews\\R_70B_crop_stretch_p1_p99.png"
+      }
+    }
+  },
+  "series_analysis": {
+    "All": {
+      "count": 9,
+      "steps": [
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95
+      ],
+      "unique_dims_and_mode": [
+        [
+          10500,
+          4574,
+          "L"
+        ]
+      ],
+      "uniform_dims_and_mode": true,
+      "mean_curve": [
+        {
+          "step": 55,
+          "mean": 56.49,
+          "std": 55.87,
+          "p01": 0.0,
+          "p50": 47.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.3226
+        },
+        {
+          "step": 60,
+          "mean": 97.42,
+          "std": 49.32,
+          "p01": 12.0,
+          "p50": 94.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.3317
+        },
+        {
+          "step": 65,
+          "mean": 133.96,
+          "std": 39.62,
+          "p01": 62.0,
+          "p50": 132.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.3451
+        },
+        {
+          "step": 70,
+          "mean": 165.14,
+          "std": 31.16,
+          "p01": 107.0,
+          "p50": 164.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.3639
+        },
+        {
+          "step": 75,
+          "mean": 188.84,
+          "std": 24.72,
+          "p01": 142.0,
+          "p50": 188.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.3869
+        },
+        {
+          "step": 80,
+          "mean": 208.03,
+          "std": 19.49,
+          "p01": 169.0,
+          "p50": 207.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.4169
+        },
+        {
+          "step": 85,
+          "mean": 223.92,
+          "std": 15.05,
+          "p01": 193.0,
+          "p50": 224.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.4534
+        },
+        {
+          "step": 90,
+          "mean": 234.86,
+          "std": 11.7,
+          "p01": 209.0,
+          "p50": 235.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.4795
+        },
+        {
+          "step": 95,
+          "mean": 243.66,
+          "std": 8.38,
+          "p01": 223.0,
+          "p50": 245.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.5028
+        }
+      ],
+      "registration_checks": {
+        "crop_box": [
+          5122,
+          2159,
+          5378,
+          2415
+        ],
+        "55B_vs_75B": {
+          "best_dx": -1,
+          "best_dy": -3,
+          "mad_at_0_0": 0.46665,
+          "mad_at_best": 0.34055,
+          "corr_at_0_0": 0.8332,
+          "corr_at_best": 0.9181
+        },
+        "55B_vs_95B": {
+          "best_dx": -1,
+          "best_dy": -3,
+          "mad_at_0_0": 0.82843,
+          "mad_at_best": 0.67187,
+          "corr_at_0_0": 0.45397,
+          "corr_at_best": 0.64533
+        },
+        "75B_vs_95B": {
+          "best_dx": 0,
+          "best_dy": -3,
+          "mad_at_0_0": 0.71227,
+          "mad_at_best": 0.61112,
+          "corr_at_0_0": 0.5959,
+          "corr_at_best": 0.70166
+        }
+      },
+      "mean_step_deltas": [
+        40.93,
+        36.54,
+        31.18,
+        23.7,
+        19.19,
+        15.89,
+        10.94,
+        8.8
+      ],
+      "strictly_increasing_mean": true,
+      "strictly_decreasing_mean": false,
+      "distinct_means_count": 9
+    },
+    "L": {
+      "count": 7,
+      "steps": [
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85
+      ],
+      "unique_dims_and_mode": [
+        [
+          10819,
+          8088,
+          "L"
+        ]
+      ],
+      "uniform_dims_and_mode": true,
+      "mean_curve": [
+        {
+          "step": 55,
+          "mean": 60.94,
+          "std": 54.47,
+          "p01": 0.0,
+          "p50": 53.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.2492
+        },
+        {
+          "step": 60,
+          "mean": 102.03,
+          "std": 47.72,
+          "p01": 17.0,
+          "p50": 98.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.2635
+        },
+        {
+          "step": 65,
+          "mean": 138.23,
+          "std": 38.6,
+          "p01": 68.0,
+          "p50": 136.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.2772
+        },
+        {
+          "step": 70,
+          "mean": 168.14,
+          "std": 30.78,
+          "p01": 111.0,
+          "p50": 166.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.2948
+        },
+        {
+          "step": 75,
+          "mean": 191.37,
+          "std": 24.64,
+          "p01": 144.0,
+          "p50": 190.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.3209
+        },
+        {
+          "step": 80,
+          "mean": 210.53,
+          "std": 19.49,
+          "p01": 172.0,
+          "p50": 210.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.3456
+        },
+        {
+          "step": 85,
+          "mean": 225.42,
+          "std": 15.24,
+          "p01": 194.0,
+          "p50": 225.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.3779
+        }
+      ],
+      "registration_checks": {
+        "crop_box": [
+          5281,
+          3916,
+          5537,
+          4172
+        ],
+        "55B_vs_70B": {
+          "best_dx": -2,
+          "best_dy": 3,
+          "mad_at_0_0": 0.43433,
+          "mad_at_best": 0.3006,
+          "corr_at_0_0": 0.84496,
+          "corr_at_best": 0.92865
+        },
+        "55B_vs_85B": {
+          "best_dx": 3,
+          "best_dy": 3,
+          "mad_at_0_0": 0.67932,
+          "mad_at_best": 0.46048,
+          "corr_at_0_0": 0.6313,
+          "corr_at_best": 0.82557
+        },
+        "70B_vs_85B": {
+          "best_dx": 3,
+          "best_dy": 1,
+          "mad_at_0_0": 0.70265,
+          "mad_at_best": 0.53825,
+          "corr_at_0_0": 0.60205,
+          "corr_at_best": 0.75969
+        }
+      },
+      "mean_step_deltas": [
+        41.09,
+        36.2,
+        29.91,
+        23.23,
+        19.16,
+        14.89
+      ],
+      "strictly_increasing_mean": true,
+      "strictly_decreasing_mean": false,
+      "distinct_means_count": 7
+    },
+    "R": {
+      "count": 7,
+      "steps": [
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85
+      ],
+      "unique_dims_and_mode": [
+        [
+          10995,
+          7337,
+          "L"
+        ]
+      ],
+      "uniform_dims_and_mode": true,
+      "mean_curve": [
+        {
+          "step": 55,
+          "mean": 70.24,
+          "std": 51.63,
+          "p01": 0.0,
+          "p50": 69.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.2513
+        },
+        {
+          "step": 60,
+          "mean": 110.24,
+          "std": 45.48,
+          "p01": 15.0,
+          "p50": 112.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.2644
+        },
+        {
+          "step": 65,
+          "mean": 144.84,
+          "std": 36.66,
+          "p01": 66.0,
+          "p50": 146.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.2773
+        },
+        {
+          "step": 70,
+          "mean": 173.44,
+          "std": 29.2,
+          "p01": 109.0,
+          "p50": 175.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.2984
+        },
+        {
+          "step": 75,
+          "mean": 195.63,
+          "std": 23.37,
+          "p01": 144.0,
+          "p50": 197.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.3212
+        },
+        {
+          "step": 80,
+          "mean": 213.93,
+          "std": 18.5,
+          "p01": 172.0,
+          "p50": 215.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.349
+        },
+        {
+          "step": 85,
+          "mean": 228.16,
+          "std": 14.52,
+          "p01": 194.0,
+          "p50": 229.0,
+          "p99": 255.0,
+          "center_norm_hf_ratio": 0.385
+        }
+      ],
+      "registration_checks": {
+        "crop_box": [
+          5369,
+          3540,
+          5625,
+          3796
+        ],
+        "55B_vs_70B": {
+          "best_dx": -1,
+          "best_dy": 0,
+          "mad_at_0_0": 0.28855,
+          "mad_at_best": 0.27636,
+          "corr_at_0_0": 0.93294,
+          "corr_at_best": 0.93936
+        },
+        "55B_vs_85B": {
+          "best_dx": -1,
+          "best_dy": 2,
+          "mad_at_0_0": 0.42097,
+          "mad_at_best": 0.39484,
+          "corr_at_0_0": 0.85846,
+          "corr_at_best": 0.87625
+        },
+        "70B_vs_85B": {
+          "best_dx": 0,
+          "best_dy": 1,
+          "mad_at_0_0": 0.42864,
+          "mad_at_best": 0.40927,
+          "corr_at_0_0": 0.85371,
+          "corr_at_best": 0.86634
+        }
+      },
+      "mean_step_deltas": [
+        40.0,
+        34.6,
+        28.6,
+        22.19,
+        18.3,
+        14.23
+      ],
+      "strictly_increasing_mean": true,
+      "strictly_decreasing_mean": false,
+      "distinct_means_count": 7
+    }
+  },
+  "files": [
+    {
+      "filename": "All-55B 1000 dpi.tif",
+      "series": "All",
+      "brightness_step": 55,
+      "bytes": 48027304,
+      "magic": "TIFF_LE",
+      "width": 10500,
+      "height": 4574,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10500,
+        "ImageLength": 4574,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 1000.0,
+        "YResolution": 1000.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 0,
+        "max": 255,
+        "mean": 56.49,
+        "std": 55.87,
+        "pct_exact_zero": 20.0136,
+        "pct_exact_max": 3.1178,
+        "percentiles": {
+          "p01": 0.0,
+          "p05": 0.0,
+          "p50": 47.0,
+          "p95": 144.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.35878,
+        "std": 0.12458,
+        "mean_abs_gradient": 0.04018,
+        "normalized_hf_ratio": 0.3226
+      }
+    },
+    {
+      "filename": "All-60B 1000 dpi.tif",
+      "series": "All",
+      "brightness_step": 60,
+      "bytes": 48027304,
+      "magic": "TIFF_LE",
+      "width": 10500,
+      "height": 4574,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10500,
+        "ImageLength": 4574,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 1000.0,
+        "YResolution": 1000.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 0,
+        "max": 255,
+        "mean": 97.42,
+        "std": 49.32,
+        "pct_exact_zero": 0.0422,
+        "pct_exact_max": 3.1178,
+        "percentiles": {
+          "p01": 12.0,
+          "p05": 28.0,
+          "p50": 94.0,
+          "p95": 173.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.50957,
+        "std": 0.10158,
+        "mean_abs_gradient": 0.03369,
+        "normalized_hf_ratio": 0.3317
+      }
+    },
+    {
+      "filename": "All-65B 1000 dpi.tif",
+      "series": "All",
+      "brightness_step": 65,
+      "bytes": 48027304,
+      "magic": "TIFF_LE",
+      "width": 10500,
+      "height": 4574,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10500,
+        "ImageLength": 4574,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 1000.0,
+        "YResolution": 1000.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 2,
+        "max": 255,
+        "mean": 133.96,
+        "std": 39.62,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 3.1178,
+        "percentiles": {
+          "p01": 62.0,
+          "p05": 77.0,
+          "p50": 132.0,
+          "p95": 196.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.62973,
+        "std": 0.08278,
+        "mean_abs_gradient": 0.02857,
+        "normalized_hf_ratio": 0.3451
+      }
+    },
+    {
+      "filename": "All-70B 1000 dpi.tif",
+      "series": "All",
+      "brightness_step": 70,
+      "bytes": 48027304,
+      "magic": "TIFF_LE",
+      "width": 10500,
+      "height": 4574,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10500,
+        "ImageLength": 4574,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 1000.0,
+        "YResolution": 1000.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 55,
+        "max": 255,
+        "mean": 165.14,
+        "std": 31.16,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 3.1179,
+        "percentiles": {
+          "p01": 107.0,
+          "p05": 119.0,
+          "p50": 164.0,
+          "p95": 215.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.73205,
+        "std": 0.06704,
+        "mean_abs_gradient": 0.0244,
+        "normalized_hf_ratio": 0.3639
+      }
+    },
+    {
+      "filename": "All-75B 1000 dpi.tif",
+      "series": "All",
+      "brightness_step": 75,
+      "bytes": 48027304,
+      "magic": "TIFF_LE",
+      "width": 10500,
+      "height": 4574,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10500,
+        "ImageLength": 4574,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 1000.0,
+        "YResolution": 1000.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 96,
+        "max": 255,
+        "mean": 188.84,
+        "std": 24.72,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 3.1189,
+        "percentiles": {
+          "p01": 142.0,
+          "p05": 152.0,
+          "p50": 188.0,
+          "p95": 230.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.80945,
+        "std": 0.05466,
+        "mean_abs_gradient": 0.02115,
+        "normalized_hf_ratio": 0.3869
+      }
+    },
+    {
+      "filename": "All-80B 1000 dpi.tif",
+      "series": "All",
+      "brightness_step": 80,
+      "bytes": 48027304,
+      "magic": "TIFF_LE",
+      "width": 10500,
+      "height": 4574,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10500,
+        "ImageLength": 4574,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 1000.0,
+        "YResolution": 1000.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 133,
+        "max": 255,
+        "mean": 208.03,
+        "std": 19.49,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 3.1237,
+        "percentiles": {
+          "p01": 169.0,
+          "p05": 178.0,
+          "p50": 207.0,
+          "p95": 241.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.87168,
+        "std": 0.04474,
+        "mean_abs_gradient": 0.01865,
+        "normalized_hf_ratio": 0.4169
+      }
+    },
+    {
+      "filename": "All-85B 1000 dpi.tif",
+      "series": "All",
+      "brightness_step": 85,
+      "bytes": 48027304,
+      "magic": "TIFF_LE",
+      "width": 10500,
+      "height": 4574,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10500,
+        "ImageLength": 4574,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 1000.0,
+        "YResolution": 1000.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 160,
+        "max": 255,
+        "mean": 223.92,
+        "std": 15.05,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 3.1689,
+        "percentiles": {
+          "p01": 193.0,
+          "p05": 200.0,
+          "p50": 224.0,
+          "p95": 250.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.92249,
+        "std": 0.03522,
+        "mean_abs_gradient": 0.01597,
+        "normalized_hf_ratio": 0.4534
+      }
+    },
+    {
+      "filename": "All-90B 1000 dpi.tif",
+      "series": "All",
+      "brightness_step": 90,
+      "bytes": 48027304,
+      "magic": "TIFF_LE",
+      "width": 10500,
+      "height": 4574,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10500,
+        "ImageLength": 4574,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 1000.0,
+        "YResolution": 1000.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 181,
+        "max": 255,
+        "mean": 234.86,
+        "std": 11.7,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 3.6192,
+        "percentiles": {
+          "p01": 209.0,
+          "p05": 215.0,
+          "p50": 235.0,
+          "p95": 254.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.956,
+        "std": 0.02703,
+        "mean_abs_gradient": 0.01296,
+        "normalized_hf_ratio": 0.4795
+      }
+    },
+    {
+      "filename": "All-95B 1000 dpi.tif",
+      "series": "All",
+      "brightness_step": 95,
+      "bytes": 48027304,
+      "magic": "TIFF_LE",
+      "width": 10500,
+      "height": 4574,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10500,
+        "ImageLength": 4574,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 1000.0,
+        "YResolution": 1000.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 195,
+        "max": 255,
+        "mean": 243.66,
+        "std": 8.38,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 6.6143,
+        "percentiles": {
+          "p01": 223.0,
+          "p05": 229.0,
+          "p50": 245.0,
+          "p95": 255.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.98024,
+        "std": 0.01721,
+        "mean_abs_gradient": 0.00865,
+        "normalized_hf_ratio": 0.5028
+      }
+    },
+    {
+      "filename": "L Scanpro 55B 800 dpi 2x.tif",
+      "series": "L",
+      "brightness_step": 55,
+      "bytes": 87504376,
+      "magic": "TIFF_LE",
+      "width": 10819,
+      "height": 8088,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10819,
+        "ImageLength": 8088,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 0,
+        "max": 255,
+        "mean": 60.94,
+        "std": 54.47,
+        "pct_exact_zero": 16.4475,
+        "pct_exact_max": 1.7212,
+        "percentiles": {
+          "p01": 0.0,
+          "p05": 0.0,
+          "p50": 53.0,
+          "p95": 154.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.28049,
+        "std": 0.13454,
+        "mean_abs_gradient": 0.03353,
+        "normalized_hf_ratio": 0.2492
+      }
+    },
+    {
+      "filename": "L Scanpro 60B 800 dpi 2x.tif",
+      "series": "L",
+      "brightness_step": 60,
+      "bytes": 87504376,
+      "magic": "TIFF_LE",
+      "width": 10819,
+      "height": 8088,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10819,
+        "ImageLength": 8088,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 0,
+        "max": 255,
+        "mean": 102.03,
+        "std": 47.72,
+        "pct_exact_zero": 0.0134,
+        "pct_exact_max": 1.7212,
+        "percentiles": {
+          "p01": 17.0,
+          "p05": 32.0,
+          "p50": 98.0,
+          "p95": 180.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.44264,
+        "std": 0.11311,
+        "mean_abs_gradient": 0.02981,
+        "normalized_hf_ratio": 0.2635
+      }
+    },
+    {
+      "filename": "L Scanpro 65B 800 dpi 2x.tif",
+      "series": "L",
+      "brightness_step": 65,
+      "bytes": 87504376,
+      "magic": "TIFF_LE",
+      "width": 10819,
+      "height": 8088,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10819,
+        "ImageLength": 8088,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 5,
+        "max": 255,
+        "mean": 138.23,
+        "std": 38.6,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 1.7213,
+        "percentiles": {
+          "p01": 68.0,
+          "p05": 81.0,
+          "p50": 136.0,
+          "p95": 202.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.58031,
+        "std": 0.09279,
+        "mean_abs_gradient": 0.02572,
+        "normalized_hf_ratio": 0.2772
+      }
+    },
+    {
+      "filename": "L Scanpro 70B 800 dpi 2x.tif",
+      "series": "L",
+      "brightness_step": 70,
+      "bytes": 87504376,
+      "magic": "TIFF_LE",
+      "width": 10819,
+      "height": 8088,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10819,
+        "ImageLength": 8088,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 54,
+        "max": 255,
+        "mean": 168.14,
+        "std": 30.78,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 1.7217,
+        "percentiles": {
+          "p01": 111.0,
+          "p05": 122.0,
+          "p50": 166.0,
+          "p95": 220.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.69079,
+        "std": 0.07548,
+        "mean_abs_gradient": 0.02225,
+        "normalized_hf_ratio": 0.2948
+      }
+    },
+    {
+      "filename": "L Scanpro 75B 800 dpi 2x.tif",
+      "series": "L",
+      "brightness_step": 75,
+      "bytes": 87504376,
+      "magic": "TIFF_LE",
+      "width": 10819,
+      "height": 8088,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10819,
+        "ImageLength": 8088,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 102,
+        "max": 255,
+        "mean": 191.37,
+        "std": 24.64,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 1.7258,
+        "percentiles": {
+          "p01": 144.0,
+          "p05": 154.0,
+          "p50": 190.0,
+          "p95": 233.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.776,
+        "std": 0.06172,
+        "mean_abs_gradient": 0.01981,
+        "normalized_hf_ratio": 0.3209
+      }
+    },
+    {
+      "filename": "L Scanpro 80B 800 dpi 2x.tif",
+      "series": "L",
+      "brightness_step": 80,
+      "bytes": 87504376,
+      "magic": "TIFF_LE",
+      "width": 10819,
+      "height": 8088,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10819,
+        "ImageLength": 8088,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 137,
+        "max": 255,
+        "mean": 210.53,
+        "std": 19.49,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 1.7676,
+        "percentiles": {
+          "p01": 172.0,
+          "p05": 180.0,
+          "p50": 210.0,
+          "p95": 244.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.8463,
+        "std": 0.05036,
+        "mean_abs_gradient": 0.01741,
+        "normalized_hf_ratio": 0.3456
+      }
+    },
+    {
+      "filename": "L Scanpro 85B 800 dpi 2x.tif",
+      "series": "L",
+      "brightness_step": 85,
+      "bytes": 87504376,
+      "magic": "TIFF_LE",
+      "width": 10819,
+      "height": 8088,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10819,
+        "ImageLength": 8088,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 163,
+        "max": 255,
+        "mean": 225.42,
+        "std": 15.24,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 2.0875,
+        "percentiles": {
+          "p01": 194.0,
+          "p05": 201.0,
+          "p50": 225.0,
+          "p95": 251.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.90125,
+        "std": 0.04071,
+        "mean_abs_gradient": 0.01538,
+        "normalized_hf_ratio": 0.3779
+      }
+    },
+    {
+      "filename": "R Scanpro 55B 800 dpi 2x.tif",
+      "series": "R",
+      "brightness_step": 55,
+      "bytes": 80670620,
+      "magic": "TIFF_LE",
+      "width": 10995,
+      "height": 7337,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10995,
+        "ImageLength": 7337,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 0,
+        "max": 255,
+        "mean": 70.24,
+        "std": 51.63,
+        "pct_exact_zero": 11.7042,
+        "pct_exact_max": 1.81,
+        "percentiles": {
+          "p01": 0.0,
+          "p05": 0.0,
+          "p50": 69.0,
+          "p95": 149.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.33548,
+        "std": 0.13474,
+        "mean_abs_gradient": 0.03387,
+        "normalized_hf_ratio": 0.2513
+      }
+    },
+    {
+      "filename": "R Scanpro 60B 800 dpi 2x.tif",
+      "series": "R",
+      "brightness_step": 60,
+      "bytes": 80670620,
+      "magic": "TIFF_LE",
+      "width": 10995,
+      "height": 7337,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10995,
+        "ImageLength": 7337,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 0,
+        "max": 255,
+        "mean": 110.24,
+        "std": 45.48,
+        "pct_exact_zero": 0.025,
+        "pct_exact_max": 1.81,
+        "percentiles": {
+          "p01": 15.0,
+          "p05": 34.0,
+          "p50": 112.0,
+          "p95": 177.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.49172,
+        "std": 0.11085,
+        "mean_abs_gradient": 0.0293,
+        "normalized_hf_ratio": 0.2644
+      }
+    },
+    {
+      "filename": "R Scanpro 65B 800 dpi 2x.tif",
+      "series": "R",
+      "brightness_step": 65,
+      "bytes": 80670620,
+      "magic": "TIFF_LE",
+      "width": 10995,
+      "height": 7337,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10995,
+        "ImageLength": 7337,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 2,
+        "max": 255,
+        "mean": 144.84,
+        "std": 36.66,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 1.8101,
+        "percentiles": {
+          "p01": 66.0,
+          "p05": 83.0,
+          "p50": 146.0,
+          "p95": 199.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.61654,
+        "std": 0.09002,
+        "mean_abs_gradient": 0.02497,
+        "normalized_hf_ratio": 0.2773
+      }
+    },
+    {
+      "filename": "R Scanpro 70B 800 dpi 2x.tif",
+      "series": "R",
+      "brightness_step": 70,
+      "bytes": 80670620,
+      "magic": "TIFF_LE",
+      "width": 10995,
+      "height": 7337,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10995,
+        "ImageLength": 7337,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 38,
+        "max": 255,
+        "mean": 173.44,
+        "std": 29.2,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 1.8103,
+        "percentiles": {
+          "p01": 109.0,
+          "p05": 123.0,
+          "p50": 175.0,
+          "p95": 217.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.71982,
+        "std": 0.07308,
+        "mean_abs_gradient": 0.02181,
+        "normalized_hf_ratio": 0.2984
+      }
+    },
+    {
+      "filename": "R Scanpro 75B 800 dpi 2x.tif",
+      "series": "R",
+      "brightness_step": 75,
+      "bytes": 80670620,
+      "magic": "TIFF_LE",
+      "width": 10995,
+      "height": 7337,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10995,
+        "ImageLength": 7337,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 101,
+        "max": 255,
+        "mean": 195.63,
+        "std": 23.37,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 1.8118,
+        "percentiles": {
+          "p01": 144.0,
+          "p05": 155.0,
+          "p50": 197.0,
+          "p95": 231.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.79989,
+        "std": 0.05966,
+        "mean_abs_gradient": 0.01916,
+        "normalized_hf_ratio": 0.3212
+      }
+    },
+    {
+      "filename": "R Scanpro 80B 800 dpi 2x.tif",
+      "series": "R",
+      "brightness_step": 80,
+      "bytes": 80670620,
+      "magic": "TIFF_LE",
+      "width": 10995,
+      "height": 7337,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10995,
+        "ImageLength": 7337,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 137,
+        "max": 255,
+        "mean": 213.93,
+        "std": 18.5,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 1.8269,
+        "percentiles": {
+          "p01": 172.0,
+          "p05": 181.0,
+          "p50": 215.0,
+          "p95": 243.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.86561,
+        "std": 0.04823,
+        "mean_abs_gradient": 0.01683,
+        "normalized_hf_ratio": 0.349
+      }
+    },
+    {
+      "filename": "R Scanpro 85B 800 dpi 2x.tif",
+      "series": "R",
+      "brightness_step": 85,
+      "bytes": 80670620,
+      "magic": "TIFF_LE",
+      "width": 10995,
+      "height": 7337,
+      "mode": "L",
+      "n_frames": 1,
+      "tags": {
+        "ImageWidth": 10995,
+        "ImageLength": 7337,
+        "BitsPerSample": [
+          8
+        ],
+        "Compression": 1,
+        "PhotometricInterpretation": 0,
+        "Make": "E-ImageData",
+        "Model": "ScanPro SD",
+        "Orientation": 1,
+        "SamplesPerPixel": 1,
+        "XResolution": 800.0,
+        "YResolution": 800.0,
+        "ResolutionUnit": 2,
+        "Software": "E-ImageData PowerScan",
+        "SampleFormat": [
+          1
+        ],
+        "_all_tag_codes": [
+          256,
+          257,
+          258,
+          259,
+          262,
+          271,
+          272,
+          273,
+          274,
+          277,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          296,
+          305,
+          339
+        ],
+        "_all_tag_names": {
+          "256": "ImageWidth",
+          "257": "ImageLength",
+          "258": "BitsPerSample",
+          "259": "Compression",
+          "262": "PhotometricInterpretation",
+          "271": "Make",
+          "272": "Model",
+          "273": "StripOffsets",
+          "274": "Orientation",
+          "277": "SamplesPerPixel",
+          "279": "StripByteCounts",
+          "280": "MinSampleValue",
+          "281": "MaxSampleValue",
+          "282": "XResolution",
+          "283": "YResolution",
+          "284": "PlanarConfiguration",
+          "296": "ResolutionUnit",
+          "305": "Software",
+          "339": "SampleFormat"
+        }
+      },
+      "pixel_stats": {
+        "bit_range": [
+          0,
+          255
+        ],
+        "min": 164,
+        "max": 255,
+        "mean": 228.16,
+        "std": 14.52,
+        "pct_exact_zero": 0.0,
+        "pct_exact_max": 1.9964,
+        "percentiles": {
+          "p01": 194.0,
+          "p05": 202.0,
+          "p50": 229.0,
+          "p95": 251.0,
+          "p99": 255.0
+        },
+        "note": null
+      },
+      "center_256_stats": {
+        "mean": 0.91645,
+        "std": 0.0387,
+        "mean_abs_gradient": 0.0149,
+        "normalized_hf_ratio": 0.385
+      }
+    }
+  ]
+}

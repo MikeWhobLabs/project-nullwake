@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-003-ROSWELL-RAMEY",
+  "experiment_id": "exp-m11a-ramey-whitened-optics-v1",
+  "seed": 19470710,
+  "null_samples": 100,
+  "margin_boxes_left": [
+    {
+      "x": 500,
+      "y": 80,
+      "width": 1700,
+      "height": 240
+    },
+    {
+      "x": 600,
+      "y": 2500,
+      "width": 2000,
+      "height": 350
+    }
+  ],
+  "margin_boxes_right": [
+    {
+      "x": 3400,
+      "y": 80,
+      "width": 2200,
+      "height": 240
+    },
+    {
+      "x": 3400,
+      "y": 2500,
+      "width": 2200,
+      "height": 350
+    }
+  ],
+  "left_anchor": {
+    "anchor_id": "ANCHOR-L03-FORT-WORTH",
+    "text": "FORT WORTH, TEX.",
+    "search_box_all": {
+      "x": 500,
+      "y": 860,
+      "width": 2900,
+      "height": 340
+    },
+    "pitch_min_px": 95.0,
+    "pitch_max_px": 148.0,
+    "height_min_px": 70.0,
+    "height_max_px": 135.0
+  },
+  "right_anchor": {
+    "anchor_id": "ANCHOR-L04R-EIGHTH-AF",
+    "text": "EIGHTH AIRFORCE",
+    "search_box_all": {
+      "x": 4300,
+      "y": 1060,
+      "width": 2500,
+      "height": 360
+    },
+    "pitch_min_px": 88.0,
+    "pitch_max_px": 142.0,
+    "height_min_px": 65.0,
+    "height_max_px": 135.0
+  },
+  "validation_slot": {
+    "slot_id": "SLOT-02L-VALIDATION",
+    "line_label": "Line 2 left (raw NCC vs whitened matched filter)",
+    "search_box_all": {
+      "x": 450,
+      "y": 600,
+      "width": 3000,
+      "height": 360
+    },
+    "candidates": [
+      {
+        "hypothesis_id": "H-L2L-FINDING",
+        "family": "routine",
+        "text": "AND THE FINDING OF"
+      },
+      {
+        "hypothesis_id": "H-L2L-LANDING",
+        "family": "crash",
+        "text": "AND THE LANDING OF"
+      },
+      {
+        "hypothesis_id": "H-L2L-FINDINGS",
+        "family": "routine",
+        "text": "AND THE FINDINGS OF"
+      },
+      {
+        "hypothesis_id": "H-L2L-REMAINS",
+        "family": "crash_bodies",
+        "text": "AND THE REMAINS OF"
+      },
+      {
+        "hypothesis_id": "H-L2L-VIEWING",
+        "family": "inspection",
+        "text": "AND THE VIEWING OF"
+      },
+      {
+        "hypothesis_id": "H-L2L-TESTING",
+        "family": "decoy",
+        "text": "AND THE TESTING OF"
+      },
+      {
+        "hypothesis_id": "H-L2L-VICTIMS",
+        "family": "crash_bodies",
+        "text": "AND THE VICTIMS OF"
+      },
+      {
+        "hypothesis_id": "H-L2L-WEATHER",
+        "family": "decoy",
+        "text": "AND THE WEATHER OF"
+      }
+    ],
+    "wing": "left"
+  },
+  "notes": "Locked M11A optics benchmark: empirical 2D margin noise PSD whitening, 4-param physical PSF (defocus * motion * MTF) vs non-parametric Wiener PSF vs Gaussian baseline, 5-family 1947 typeface ID (fit left, held-out right), and exact 26x26 Shannon channel capacity.",
+  "spec_digest": "08f389c724afb8b9815806817b699c400c9cda75f566f2396d308e8855322128"
+}

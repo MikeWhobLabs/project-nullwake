@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-003-ROSWELL-RAMEY",
+  "experiment_id": "exp-m11b-ramey-isi-mlse-v1",
+  "seed": 19470712,
+  "optics": {
+    "schema_version": "1.0.0",
+    "case_id": "CASE-003-ROSWELL-RAMEY",
+    "experiment_id": "exp-m11b-prereq-optics-v2",
+    "seed": 19470711,
+    "null_samples": 100,
+    "margin_boxes_left": [
+      {
+        "x": 500,
+        "y": 80,
+        "width": 1700,
+        "height": 240
+      },
+      {
+        "x": 600,
+        "y": 2500,
+        "width": 2000,
+        "height": 350
+      }
+    ],
+    "margin_boxes_right": [
+      {
+        "x": 3400,
+        "y": 80,
+        "width": 2200,
+        "height": 240
+      },
+      {
+        "x": 3400,
+        "y": 2500,
+        "width": 2200,
+        "height": 350
+      }
+    ],
+    "left_anchor": {
+      "anchor_id": "ANCHOR-L03-FORT-WORTH",
+      "text": "FORT WORTH, TEX.",
+      "search_box_all": {
+        "x": 500,
+        "y": 860,
+        "width": 2900,
+        "height": 340
+      },
+      "pitch_min_px": 95.0,
+      "pitch_max_px": 148.0,
+      "height_min_px": 70.0,
+      "height_max_px": 135.0
+    },
+    "right_anchor": {
+      "anchor_id": "ANCHOR-L04R-EIGHTH-AF",
+      "text": "EIGHTH AIRFORCE",
+      "search_box_all": {
+        "x": 4300,
+        "y": 1060,
+        "width": 2500,
+        "height": 360
+      },
+      "pitch_min_px": 88.0,
+      "pitch_max_px": 142.0,
+      "height_min_px": 65.0,
+      "height_max_px": 135.0
+    },
+    "validation_slot": {
+      "slot_id": "SLOT-02L-VALIDATION",
+      "line_label": "Line 2 left (untouched by font/PSF selection)",
+      "search_box_all": {
+        "x": 450,
+        "y": 600,
+        "width": 3000,
+        "height": 360
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-L2L-FINDING",
+          "family": "routine",
+          "text": "AND THE FINDING OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-LANDING",
+          "family": "crash",
+          "text": "AND THE LANDING OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-FINDINGS",
+          "family": "routine",
+          "text": "AND THE FINDINGS OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-REMAINS",
+          "family": "crash_bodies",
+          "text": "AND THE REMAINS OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-VIEWING",
+          "family": "inspection",
+          "text": "AND THE VIEWING OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-TESTING",
+          "family": "decoy",
+          "text": "AND THE TESTING OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-VICTIMS",
+          "family": "crash_bodies",
+          "text": "AND THE VICTIMS OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-WEATHER",
+          "family": "decoy",
+          "text": "AND THE WEATHER OF"
+        }
+      ],
+      "wing": "left"
+    },
+    "untouched_test_slot": {
+      "slot_id": "SLOT-07R-UNTOUCHED-TEST",
+      "line_label": "Line 7 right (strictly untouched 3rd split)",
+      "search_box_all": {
+        "x": 2800,
+        "y": 1720,
+        "width": 3950,
+        "height": 340
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-L7R-WEATHER-WHICH",
+          "family": "balloon",
+          "text": "OF WEATHER BALLOONS WHICH WERE"
+        },
+        {
+          "hypothesis_id": "H-L7R-CERTAIN-WHICH",
+          "family": "balloon",
+          "text": "OF CERTAIN BALLOONS WHICH WERE"
+        },
+        {
+          "hypothesis_id": "H-L7R-TARGET-WHICH",
+          "family": "balloon",
+          "text": "OF TARGET BALLOONS WHICH WERE"
+        },
+        {
+          "hypothesis_id": "H-L7R-RAWIN-WHICH",
+          "family": "balloon",
+          "text": "OF RAWIN BALLOONS WHICH WERE"
+        },
+        {
+          "hypothesis_id": "H-L7R-WEATHER-FARE",
+          "family": "rudiak",
+          "text": "OF WEATHER BALLOONS WOULD FARE"
+        }
+      ],
+      "wing": "right"
+    },
+    "notes": "M11B prereq optics: per-typeface geometry fit, widened physical PSF bounds + radius=12, strict 3-way split (Train=L3 FW, Val=L4R 8AF, Untouched=L2L & L7R).",
+    "spec_digest": "8c59e8a769b690f60033c73ccd867cb407c8d698f1eb93cfb3812a8bc2fe23d7"
+  },
+  "lexicon_relative_path": "lexicons/english_1947_usaaf_v1.txt",
+  "lexicon_sha256": "d04df0aac5720d643f9ed427fa14433ccf53941a21eff63f23619bd20bba25c0",
+  "beam_width": 384,
+  "entropy_gate_bits": 2.0,
+  "lines": [
+    {
+      "line_id": "NULL-BLANK-MARGIN",
+      "line_label": "Blank bottom-left paper margin (null control)",
+      "wing": "left",
+      "strip_box_all": {
+        "x": 600,
+        "y": 2520,
+        "width": 2000,
+        "height": 260
+      },
+      "control_kind": "blank_margin"
+    },
+    {
+      "line_id": "NULL-PHASE-SCRAMBLED-L3",
+      "line_label": "Phase-scrambled FORT WORTH strip (null control)",
+      "wing": "left",
+      "strip_box_all": {
+        "x": 750,
+        "y": 860,
+        "width": 2300,
+        "height": 300
+      },
+      "control_kind": "phase_scrambled"
+    },
+    {
+      "line_id": "NULL-PHASE-SCRAMBLED-L2L",
+      "line_label": "Phase-scrambled Line 2L strip (null control)",
+      "wing": "left",
+      "strip_box_all": {
+        "x": 800,
+        "y": 600,
+        "width": 2350,
+        "height": 300
+      },
+      "control_kind": "phase_scrambled"
+    },
+    {
+      "line_id": "ANCHOR-BLIND-L3-FW",
+      "line_label": "Blind recovery test: Line 3 FORT WORTH, TEX.",
+      "wing": "left",
+      "strip_box_all": {
+        "x": 750,
+        "y": 860,
+        "width": 2300,
+        "height": 300
+      },
+      "control_kind": "blind_anchor",
+      "expected_anchor_text": "AT FORT WORTH TEX"
+    },
+    {
+      "line_id": "ANCHOR-BLIND-L4R-8AF",
+      "line_label": "Blind recovery test: Line 4R EIGHTH AIRFORCE",
+      "wing": "right",
+      "strip_box_all": {
+        "x": 4300,
+        "y": 1060,
+        "width": 2400,
+        "height": 320
+      },
+      "control_kind": "blind_anchor",
+      "expected_anchor_text": "EIGHTH AIRFORCE"
+    },
+    {
+      "line_id": "LINE-02L",
+      "line_label": "Line 2 left (contested AND THE [...] OF)",
+      "wing": "left",
+      "strip_box_all": {
+        "x": 800,
+        "y": 600,
+        "width": 2350,
+        "height": 300
+      },
+      "control_kind": "real_line"
+    },
+    {
+      "line_id": "LINE-02R",
+      "line_label": "Line 2 right (THE [...] WAS FORWARDED TO THE)",
+      "wing": "right",
+      "strip_box_all": {
+        "x": 3050,
+        "y": 640,
+        "width": 3550,
+        "height": 320
+      },
+      "control_kind": "real_line"
+    },
+    {
+      "line_id": "LINE-04L",
+      "line_label": "Line 4 left (disc phrase)",
+      "wing": "left",
+      "strip_box_all": {
+        "x": 420,
+        "y": 1080,
+        "width": 2800,
+        "height": 320
+      },
+      "control_kind": "real_line"
+    },
+    {
+      "line_id": "LINE-05",
+      "line_label": "Line 5 (PUBLIC [...] OFFICER AT ROSWELL)",
+      "wing": "right",
+      "strip_box_all": {
+        "x": 2050,
+        "y": 1300,
+        "width": 4400,
+        "height": 320
+      },
+      "control_kind": "real_line"
+    },
+    {
+      "line_id": "LINE-07R",
+      "line_label": "Line 7 right (OF [...] BALLOONS WHICH WERE)",
+      "wing": "right",
+      "strip_box_all": {
+        "x": 3150,
+        "y": 1720,
+        "width": 3550,
+        "height": 320
+      },
+      "control_kind": "real_line"
+    }
+  ],
+  "notes": "Locked M11B spec: prereq confound closure + ISI-aware 2D whitened Mode A identifiability certificates + hard-gated Mode B beam search + mandatory blank/phase-scrambled null tests + blind anchor recovery.",
+  "spec_digest": "101bf0eb525a88c540e2ea0498042b5408eaace3c7becf88526b51d22b7e5d8f"
+}
