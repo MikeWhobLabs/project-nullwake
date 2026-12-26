@@ -75,6 +75,7 @@ impl AsRef<str> for CaseId {
 pub enum CaseDomain {
     HistoricalPhysicalReconstruction,
     ManuscriptCorpusInvestigation,
+    ForensicOpticalInvestigation,
     ComparativeAnalysis,
     GeneralInvestigation,
 }

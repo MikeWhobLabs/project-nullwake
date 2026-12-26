@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "description": "M10B occlusion mask for fused_All_u16.tif (10500x4574): masks Gen. Ramey's left thumb/finger and bottom/upper-left curved paper edge inside the memo ROI.",
+  "polygons": [
+    {
+      "label": "left_thumb_and_finger",
+      "vertices": [
+        { "x": 0.0, "y": 1400.0 },
+        { "x": 2320.0, "y": 1400.0 },
+        { "x": 2740.0, "y": 1680.0 },
+        { "x": 2650.0, "y": 2120.0 },
+        { "x": 2480.0, "y": 2620.0 },
+        { "x": 2840.0, "y": 3550.0 },
+        { "x": 3180.0, "y": 4574.0 },
+        { "x": 0.0, "y": 4574.0 }
+      ]
+    },
+    {
+      "label": "upper_left_background_above_fold",
+      "vertices": [
+        { "x": 0.0, "y": 0.0 },
+        { "x": 5200.0, "y": 0.0 },
+        { "x": 5200.0, "y": 1000.0 },
+        { "x": 4100.0, "y": 1320.0 },
+        { "x": 3150.0, "y": 1240.0 },
+        { "x": 2350.0, "y": 1050.0 },
+        { "x": 0.0, "y": 850.0 }
+      ]
+    },
+    {
+      "label": "upper_right_background_above_paper",
+      "vertices": [
+        { "x": 5200.0, "y": 0.0 },
+        { "x": 10500.0, "y": 0.0 },
+        { "x": 10500.0, "y": 850.0 },
+        { "x": 7600.0, "y": 980.0 },
+        { "x": 5200.0, "y": 1000.0 }
+      ]
+    }
+  ]
+}

@@ -13,3 +13,5 @@ dyatlov_simulation_project_plan.md
 .env
 .env.*
 !.env.example
+cases/CASE-003-ROSWELL-RAMEY/acquired/raw/
+cases/CASE-003-ROSWELL-RAMEY/acquired/audit_previews/

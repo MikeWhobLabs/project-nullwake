@@ -117,6 +117,191 @@ enum Commands {
         #[command(subcommand)]
         command: VoynichCommands,
     },
+    /// Deterministic forensic imaging, TIFF provenance, and optical calibration (M10A).
+    Vision {
+        #[command(subcommand)]
+        command: VisionCommands,
+    },
+}
+
+#[derive(Debug, Subcommand)]
+enum VisionCommands {
+    /// Inspect a baseline uncompressed grayscale TIFF header and pixel statistics.
+    InspectTiff {
+        #[arg(long, value_name = "PATH")]
+        file: PathBuf,
+    },
+    /// Validate a vision_catalog.json file and optionally verify on-disk raw file SHA-256 digests.
+    ValidateCatalog {
+        #[arg(long, value_name = "PATH")]
+        catalog: PathBuf,
+        /// Case root directory containing relative artifact paths (default: parent of catalog).
+        #[arg(long, value_name = "DIR")]
+        case_dir: Option<PathBuf>,
+        /// Verify every cataloged file exists locally and matches byte size and SHA-256.
+        #[arg(long, default_value_t = false)]
+        verify_bytes: bool,
+    },
+    /// Run deterministic M10A synthetic optical calibration and anti-hallucination checks.
+    CalibrateSynthetic {
+        #[arg(long, default_value_t = 42)]
+        seed: u64,
+        /// Optional output directory for calibration_report.json and preview PNG.
+        #[arg(long, value_name = "DIR")]
+        output: Option<PathBuf>,
+    },
+    /// Stream, register, tone-align, and HDR-fuse a brightness-bracket series from a vision catalog.
+    FuseSeries {
+        #[arg(long, value_name = "PATH")]
+        catalog: PathBuf,
+        /// Series identifier (e.g., All, L, R).
+        #[arg(long)]
+        series: String,
+        /// Directory for fused TIFF, preview PNG, and provenance JSON report.
+        #[arg(long, value_name = "DIR")]
+        output: PathBuf,
+        /// Reference brightness step within the series (e.g., 70 or 75).
+        #[arg(long, default_value_t = 70)]
+        reference_step: u32,
+        /// Maximum integer translation search radius in pixels.
+        #[arg(long, default_value_t = 24)]
+        max_shift: u32,
+        /// Optional registration/tone ROI formatted as x,y,width,height.
+        #[arg(long)]
+        roi: Option<String>,
+        /// Optional case root directory (default: parent of catalog).
+        #[arg(long, value_name = "DIR")]
+        case_dir: Option<PathBuf>,
+        /// Exclude non-reference frames whose post-registration NCC falls below this threshold.
+        #[arg(long)]
+        min_ncc: Option<f64>,
+        /// Exclude non-reference frames whose post-alignment residual MAD exceeds this threshold.
+        #[arg(long)]
+        max_mad: Option<f64>,
+        /// Compute 4-quadrant local shift diagnostics on non-reference frames.
+        #[arg(long, default_value_t = false)]
+        diagnose_quadrants: bool,
+    },
+    /// Similarity-align fused L and R 2x passes onto All and render a feathered mosaic (M10B).
+    AlignPasses {
+        #[arg(long, value_name = "PATH")]
+        all: PathBuf,
+        #[arg(long, value_name = "PATH")]
+        left: PathBuf,
+        #[arg(long, value_name = "PATH")]
+        right: PathBuf,
+        #[arg(long, value_name = "DIR")]
+        output: PathBuf,
+    },
+    /// Flatten illumination, apply optional mask, rectify paper wave, and extract line layout (M10B).
+    RectifyMemo {
+        #[arg(long, value_name = "PATH")]
+        input: PathBuf,
+        #[arg(long, value_name = "DIR")]
+        output: PathBuf,
+        /// Optional ROI formatted as x,y,width,height.
+        #[arg(long)]
+        roi: Option<String>,
+        /// 3-pass separable box-blur radius for local illumination flattening.
+        #[arg(long, default_value_t = 75)]
+        flatten_radius: u32,
+        /// Number of overlapping horizontal strips for text-wave tracking.
+        #[arg(long, default_value_t = 16)]
+        strips: u32,
+        /// Maximum vertical wave tracking shift in pixels.
+        #[arg(long, default_value_t = 80)]
+        max_strip_dy: i32,
+        /// Minimum vertical spacing between detected text lines in pixels.
+        #[arg(long, default_value_t = 120)]
+        min_line_pitch: u32,
+        /// Minimum candidate character-pitch lag in pixels.
+        #[arg(long, default_value_t = 35)]
+        char_pitch_min: u32,
+        /// Maximum candidate character-pitch lag in pixels.
+        #[arg(long, default_value_t = 160)]
+        char_pitch_max: u32,
+        /// Optional JSON occlusion mask specification path.
+        #[arg(long, value_name = "PATH")]
+        mask_json: Option<PathBuf>,
+    },
+    /// Score a locked competing-hypothesis spec against rectified All (and optional LR) scans (M10C/M10D).
+    ScoreHypotheses {
+        /// Path to a digest-locked VisionHypothesisSpec JSON file.
+        #[arg(long, value_name = "PATH")]
+        spec: PathBuf,
+        /// Path to rectified_All flat-fielded 16-bit TIFF.
+        #[arg(long, value_name = "PATH")]
+        all: PathBuf,
+        /// Optional path to rectified_LR mosaic flat-fielded 16-bit TIFF.
+        #[arg(long, value_name = "PATH")]
+        lr: Option<PathBuf>,
+        /// Scale ratio of LR mosaic pixels per All pixel (from M10B align-passes).
+        #[arg(long, default_value_t = 1.9295)]
+        lr_scale: f64,
+        /// Output directory for JSON scores, Markdown summary, and optional line strips.
+        #[arg(long, value_name = "DIR")]
+        output: PathBuf,
+        /// Emit cropped line-strip PNGs and run zero-prior blind character lattice decoding.
+        #[arg(long, default_value_t = false)]
+        emit_line_strips: bool,
+    },
+    /// Run fixed-position single-word dictionary sweeps with gap-matched empirical nulls (M10D).
+    WordSweep {
+        /// Path to a digest-locked VisionWordSweepSpec JSON file.
+        #[arg(long, value_name = "PATH")]
+        spec: PathBuf,
+        /// Path to rectified_All flat-fielded 16-bit TIFF.
+        #[arg(long, value_name = "PATH")]
+        all: PathBuf,
+        /// Optional path to rectified_LR mosaic flat-fielded 16-bit TIFF.
+        #[arg(long, value_name = "PATH")]
+        lr: Option<PathBuf>,
+        /// Scale ratio of LR mosaic pixels per All pixel (from M10B align-passes).
+        #[arg(long, default_value_t = 1.9295)]
+        lr_scale: f64,
+        /// Output directory for JSON scores and Markdown summary.
+        #[arg(long, value_name = "DIR")]
+        output: PathBuf,
+    },
+    /// Run empirical noise PSD, 2D PSF inversion, 1947 typeface ID, and channel-capacity diagnostics (M11A).
+    CalibrateOptics {
+        /// Path to a digest-locked OpticsBenchmarkSpec JSON file.
+        #[arg(long, value_name = "PATH")]
+        spec: PathBuf,
+        /// Path to rectified_All flat-fielded 16-bit TIFF.
+        #[arg(long, value_name = "PATH")]
+        all: PathBuf,
+        /// Optional path to rectified_LR mosaic flat-fielded 16-bit TIFF.
+        #[arg(long, value_name = "PATH")]
+        lr: Option<PathBuf>,
+        /// Scale ratio of LR mosaic pixels per All pixel (from M10B align-passes).
+        #[arg(long, default_value_t = 1.9295)]
+        lr_scale: f64,
+        /// Output directory for JSON report, Markdown summary, and diagnostic PNGs.
+        #[arg(long, value_name = "DIR")]
+        output: PathBuf,
+    },
+    /// Run M11B prereq confound closure + ISI-aware whitened MLSE decoder (Mode A, gated Mode B, nulls).
+    DecodeMlse {
+        /// Path to a digest-locked MlseDecodeSpec JSON file.
+        #[arg(long, value_name = "PATH")]
+        spec: PathBuf,
+        /// Path to rectified_All flat-fielded 16-bit TIFF.
+        #[arg(long, value_name = "PATH")]
+        all: PathBuf,
+        /// Optional path to rectified_LR mosaic flat-fielded 16-bit TIFF.
+        #[arg(long, value_name = "PATH")]
+        lr: Option<PathBuf>,
+        /// Scale ratio of LR mosaic pixels per All pixel (from M10B align-passes).
+        #[arg(long, default_value_t = 1.9295)]
+        lr_scale: f64,
+        /// Case root directory containing lexicon_relative_path.
+        #[arg(long, value_name = "DIR")]
+        case_dir: PathBuf,
+        /// Output directory for JSON report, Markdown certificate, and diagnostic PNGs.
+        #[arg(long, value_name = "DIR")]
+        output: PathBuf,
+    },
 }
 
 #[derive(Debug, Subcommand)]
@@ -1128,6 +1313,1289 @@ fn run() -> std::result::Result<ExitCode, NullwakeError> {
         Commands::Ingest { command } => run_ingest(command),
         Commands::Case { command } => run_case(command),
         Commands::Voynich { command } => run_voynich(command),
+        Commands::Vision { command } => run_vision(command),
+    }
+}
+
+fn parse_roi_arg(raw: &str) -> std::result::Result<nullwake_vision::Rect, NullwakeError> {
+    let parts: Vec<&str> = raw.split(',').collect();
+    if parts.len() != 4 {
+        return Err(NullwakeError::Config(format!(
+            "invalid --roi '{raw}': expected x,y,width,height"
+        )));
+    }
+    let parse_u32 = |s: &str| {
+        s.trim()
+            .parse::<u32>()
+            .map_err(|e| NullwakeError::Config(format!("invalid --roi value '{s}': {e}")))
+    };
+    Ok(nullwake_vision::Rect {
+        x: parse_u32(parts[0])?,
+        y: parse_u32(parts[1])?,
+        width: parse_u32(parts[2])?,
+        height: parse_u32(parts[3])?,
+    })
+}
+
+fn run_vision(command: VisionCommands) -> std::result::Result<ExitCode, NullwakeError> {
+    use nullwake_vision::{
+        fuse_bracket_paths, read_tiff, run_synthetic_calibration_with_raster, write_png_u8,
+        write_tiff_u16, HdrFusionConfig, RasterLineage, RasterTransformStep, RegistrationConfig,
+        SyntheticCalibrationConfig, VisionCatalog,
+    };
+    let map_v = |e: nullwake_vision::VisionError| NullwakeError::Config(e.to_string());
+
+    match command {
+        VisionCommands::InspectTiff { file } => {
+            let artifact = read_tiff(&file).map_err(map_v)?;
+            let stats = artifact.image.stats();
+            let payload = serde_json::json!({
+                "metadata": artifact.metadata,
+                "canonical_pixel_sha256": artifact.image.canonical_pixel_sha256(),
+                "stats": stats,
+            });
+            println!("{}", serde_json::to_string_pretty(&payload)?);
+            Ok(ExitCode::SUCCESS)
+        }
+        VisionCommands::ValidateCatalog {
+            catalog,
+            case_dir,
+            verify_bytes,
+        } => {
+            let cat = VisionCatalog::load_json(&catalog).map_err(map_v)?;
+            let embedded_ok = cat.catalog_digest.is_some();
+            if embedded_ok {
+                cat.verify_embedded_digest().map_err(map_v)?;
+            }
+            let verified_count = if verify_bytes {
+                let root = case_dir
+                    .or_else(|| catalog.parent().map(Path::to_path_buf))
+                    .unwrap_or_else(|| PathBuf::from("."));
+                cat.verify_local_files(&root).map_err(map_v)?
+            } else {
+                0
+            };
+            println!(
+                "OK  case_id={} artifacts={} embedded_digest={} verified_bytes={}",
+                cat.case_id,
+                cat.artifacts.len(),
+                embedded_ok,
+                verified_count
+            );
+            Ok(ExitCode::SUCCESS)
+        }
+        VisionCommands::CalibrateSynthetic { seed, output } => {
+            let cfg = SyntheticCalibrationConfig {
+                seed,
+                ..SyntheticCalibrationConfig::default()
+            };
+            let (report, fused) = run_synthetic_calibration_with_raster(&cfg).map_err(map_v)?;
+            if let Some(dir) = output {
+                fs::create_dir_all(&dir)?;
+                fs::write(
+                    dir.join("calibration_report.json"),
+                    serde_json::to_vec_pretty(&report)?,
+                )?;
+                let preview_bytes = fused.to_u8_percentile_stretch(1.0, 99.0);
+                write_png_u8(
+                    &dir.join("synthetic_fused_preview.png"),
+                    fused.width,
+                    fused.height,
+                    &preview_bytes,
+                )
+                .map_err(map_v)?;
+            }
+            println!("{}", serde_json::to_string_pretty(&report)?);
+            if report.all_checks_passed {
+                Ok(ExitCode::SUCCESS)
+            } else {
+                Ok(ExitCode::FAILURE)
+            }
+        }
+        VisionCommands::FuseSeries {
+            catalog,
+            series,
+            output,
+            reference_step,
+            max_shift,
+            roi,
+            case_dir,
+            min_ncc,
+            max_mad,
+            diagnose_quadrants,
+        } => {
+            let cat = VisionCatalog::load_json(&catalog).map_err(map_v)?;
+            let root = case_dir
+                .or_else(|| catalog.parent().map(Path::to_path_buf))
+                .unwrap_or_else(|| PathBuf::from("."));
+            let mut frames: Vec<(u32, PathBuf)> = cat
+                .artifacts
+                .iter()
+                .filter(|a| a.series == series)
+                .map(|a| (a.brightness_step, root.join(&a.relative_path)))
+                .collect();
+            frames.sort_by_key(|(step, _)| *step);
+            if frames.is_empty() {
+                return Err(NullwakeError::Config(format!(
+                    "no artifacts found for series '{series}' in {}",
+                    catalog.display()
+                )));
+            }
+            let parsed_roi = match roi {
+                Some(r) => Some(parse_roi_arg(&r)?),
+                None => None,
+            };
+            let cfg = HdrFusionConfig {
+                reference_step,
+                registration: RegistrationConfig {
+                    max_shift_px: max_shift,
+                    roi: parsed_roi,
+                    ..RegistrationConfig::default()
+                },
+                min_ncc_after: min_ncc,
+                max_residual_mad: max_mad,
+                diagnose_quadrants,
+                ..HdrFusionConfig::default()
+            };
+
+            let (fused, summary) = fuse_bracket_paths(&series, &frames, &cfg).map_err(map_v)?;
+            fs::create_dir_all(&output)?;
+            let tif_path = output.join(format!("fused_{series}_u16.tif"));
+            let png_path = output.join(format!("fused_{series}_preview.png"));
+            let rep_path = output.join(format!("fused_{series}_report.json"));
+
+            write_tiff_u16(&tif_path, &fused).map_err(map_v)?;
+            let preview_img = fused.resize_max_width_bilinear(1600).map_err(map_v)?;
+            let preview_u8 = preview_img.to_u8_percentile_stretch(1.0, 99.0);
+            write_png_u8(
+                &png_path,
+                preview_img.width,
+                preview_img.height,
+                &preview_u8,
+            )
+            .map_err(map_v)?;
+
+            let src_shas: Vec<String> = summary
+                .frames
+                .iter()
+                .map(|f| f.raw_file_sha256.clone())
+                .collect();
+            let lineage = RasterLineage::new(
+                &cat.case_id,
+                format!("fused-{series}-ref{reference_step}"),
+                &summary.fused_pixel_sha256,
+                src_shas.clone(),
+                vec![RasterTransformStep {
+                    step_id: format!("hdr-fuse-{series}"),
+                    operation: "coarse_to_fine_ncc_register_and_hat_weight_hdr_fuse".into(),
+                    parameters_json: serde_json::to_value(&cfg)?,
+                    input_digests: src_shas,
+                    output_digest: summary.fused_pixel_sha256.clone(),
+                    notes: Some(
+                        "Source TIFFs normalized to canonical BlackIsZero before registration."
+                            .into(),
+                    ),
+                }],
+            )
+            .map_err(map_v)?;
+
+            let report = serde_json::json!({
+                "schema": "nullwake.vision_fusion_report.v1",
+                "case_id": cat.case_id,
+                "config": cfg,
+                "summary": summary,
+                "lineage": lineage,
+            });
+            fs::write(&rep_path, serde_json::to_vec_pretty(&report)?)?;
+
+            println!(
+                "OK  series={} frames={} included={} dims={}x{} coverage={:.2}% pixel_sha256={}",
+                summary.series,
+                summary.frame_count,
+                summary.included_frame_count,
+                summary.width,
+                summary.height,
+                summary.coverage_pct,
+                summary.fused_pixel_sha256
+            );
+            Ok(ExitCode::SUCCESS)
+        }
+        VisionCommands::AlignPasses {
+            all,
+            left,
+            right,
+            output,
+        } => {
+            use nullwake_vision::{
+                build_lr_mosaic, estimate_similarity_to_all, refine_right_to_left_overlap,
+                SimilaritySearchConfig,
+            };
+            let all_art = read_tiff(&all).map_err(map_v)?;
+            let left_art = read_tiff(&left).map_err(map_v)?;
+            let right_art = read_tiff(&right).map_err(map_v)?;
+            let cfg = SimilaritySearchConfig::default();
+
+            let left_align =
+                estimate_similarity_to_all(&all_art.image, &left_art.image, &cfg).map_err(map_v)?;
+            let right_align = estimate_similarity_to_all(&all_art.image, &right_art.image, &cfg)
+                .map_err(map_v)?;
+            let (right_tf_locked, lr_ncc_before, lr_ncc_after) = refine_right_to_left_overlap(
+                &left_art.image,
+                &left_align.transform,
+                &right_art.image,
+                &right_align.transform,
+            )
+            .map_err(map_v)?;
+            let target_scale = 0.5 * (left_align.transform.scale + right_tf_locked.scale);
+
+            let (mosaic, mosaic_rep) = build_lr_mosaic(
+                (all_art.image.width, all_art.image.height),
+                &left_art.image,
+                &left_align.transform,
+                &right_art.image,
+                &right_tf_locked,
+                target_scale,
+            )
+            .map_err(map_v)?;
+
+            fs::create_dir_all(&output)?;
+            let tif_path = output.join("mosaic_LR_u16.tif");
+            let png_path = output.join("mosaic_LR_preview.png");
+            let rep_path = output.join("align_passes_report.json");
+            write_tiff_u16(&tif_path, &mosaic).map_err(map_v)?;
+            let preview_img = mosaic.resize_max_width_bilinear(1600).map_err(map_v)?;
+            write_png_u8(
+                &png_path,
+                preview_img.width,
+                preview_img.height,
+                &preview_img.to_u8_percentile_stretch(1.0, 99.0),
+            )
+            .map_err(map_v)?;
+
+            let payload = serde_json::json!({
+                "schema": "nullwake.vision_align_passes.v1",
+                "config": cfg,
+                "all_file_sha256": all_art.metadata.raw_file_sha256,
+                "left_file_sha256": left_art.metadata.raw_file_sha256,
+                "right_file_sha256": right_art.metadata.raw_file_sha256,
+                "left_alignment": left_align,
+                "right_alignment": right_align,
+                "right_transform_lr_locked": right_tf_locked,
+                "lr_overlap_ncc_before": lr_ncc_before,
+                "lr_overlap_ncc_after": lr_ncc_after,
+                "mosaic": mosaic_rep,
+            });
+            fs::write(&rep_path, serde_json::to_vec_pretty(&payload)?)?;
+
+            println!(
+                "OK  mosaic={}x{} scale={:.4}x L_ncc={:.4} R_ncc={:.4} LR_ncc={:.4}->{:.4} pixel_sha256={}",
+                mosaic_rep.width,
+                mosaic_rep.height,
+                mosaic_rep.target_scale_vs_all,
+                left_align.refined_ncc,
+                right_align.refined_ncc,
+                lr_ncc_before,
+                lr_ncc_after,
+                mosaic_rep.pixel_sha256
+            );
+            Ok(ExitCode::SUCCESS)
+        }
+        VisionCommands::RectifyMemo {
+            input,
+            output,
+            roi,
+            flatten_radius,
+            strips,
+            max_strip_dy,
+            min_line_pitch,
+            char_pitch_min,
+            char_pitch_max,
+            mask_json,
+        } => {
+            use nullwake_vision::{
+                estimate_text_wave, extract_memo_layout, flatten_illumination,
+                render_layout_overlay_u8, FlattenConfig, FlattenMode, OcclusionMask,
+                OcclusionMaskSpec, Rect, RectificationConfig,
+            };
+            let art = read_tiff(&input).map_err(map_v)?;
+            let w = art.image.width;
+            let h = art.image.height;
+            let roi_rect = match roi {
+                Some(r) => parse_roi_arg(&r)?,
+                None => Rect {
+                    x: 0,
+                    y: 0,
+                    width: w,
+                    height: h,
+                },
+            };
+            roi_rect.validate_within(w, h).map_err(map_v)?;
+
+            let full_mask = match mask_json {
+                Some(mp) => {
+                    let spec = OcclusionMaskSpec::load_json(&mp).map_err(map_v)?;
+                    OcclusionMask::from_spec(&art.image, &spec).map_err(map_v)?
+                }
+                None => OcclusionMask::all_valid(w, h).map_err(map_v)?,
+            };
+
+            let flat_cfg = FlattenConfig {
+                radius_px: flatten_radius,
+                mode: FlattenMode::Ratio,
+                output_gain: 1.0,
+            };
+            let roi_raw = art.image.crop(roi_rect).map_err(map_v)?;
+            let roi_mask = full_mask.crop(roi_rect).map_err(map_v)?;
+            let (roi_flat, flat_stats) =
+                flatten_illumination(&roi_raw, &flat_cfg).map_err(map_v)?;
+
+            let rect_cfg = RectificationConfig {
+                roi: Rect {
+                    x: 0,
+                    y: 0,
+                    width: roi_flat.width,
+                    height: roi_flat.height,
+                },
+                num_strips: strips,
+                max_strip_dy_px: max_strip_dy,
+                vertical_margin_px: 0,
+            };
+            let wave_model =
+                estimate_text_wave(&roi_flat, Some(&roi_mask), &rect_cfg).map_err(map_v)?;
+            let rectified_flat = wave_model.rectify_image(&roi_flat).map_err(map_v)?;
+            let rectified_mask = wave_model.rectify_mask(&roi_mask).map_err(map_v)?;
+            let layout = extract_memo_layout(
+                &rectified_flat,
+                Some(&rectified_mask),
+                min_line_pitch,
+                (char_pitch_min, char_pitch_max),
+            )
+            .map_err(map_v)?;
+
+            fs::create_dir_all(&output)?;
+            let tif_path = output.join("rectified_flat_u16.tif");
+            let prev_path = output.join("rectified_flat_preview.png");
+            let ovl_path = output.join("rectified_layout_overlay.png");
+            let rep_path = output.join("rectification_and_layout_report.json");
+
+            write_tiff_u16(&tif_path, &rectified_flat).map_err(map_v)?;
+            let prev_img = rectified_flat
+                .resize_max_width_bilinear(1600)
+                .map_err(map_v)?;
+            write_png_u8(
+                &prev_path,
+                prev_img.width,
+                prev_img.height,
+                &prev_img.to_u8_percentile_stretch(1.0, 99.0),
+            )
+            .map_err(map_v)?;
+
+            let overlay_u8 =
+                render_layout_overlay_u8(&rectified_flat, Some(&rectified_mask), &layout);
+            let overlay_img = nullwake_vision::GrayImageU16::from_u8(
+                rectified_flat.width,
+                rectified_flat.height,
+                &overlay_u8,
+            )
+            .map_err(map_v)?
+            .resize_max_width_bilinear(1600)
+            .map_err(map_v)?;
+            write_png_u8(
+                &ovl_path,
+                overlay_img.width,
+                overlay_img.height,
+                &overlay_img.to_u8_linear(),
+            )
+            .map_err(map_v)?;
+
+            let report = serde_json::json!({
+                "schema": "nullwake.vision_rectification_and_layout.v1",
+                "input_file_sha256": art.metadata.raw_file_sha256,
+                "source_roi": roi_rect,
+                "flatten_stats": flat_stats,
+                "source_mask_sha256": roi_mask.canonical_mask_sha256(),
+                "rectified_mask_sha256": rectified_mask.canonical_mask_sha256(),
+                "rectified_pixel_sha256": rectified_flat.canonical_pixel_sha256(),
+                "wave_model": wave_model,
+                "layout": layout,
+            });
+            fs::write(&rep_path, serde_json::to_vec_pretty(&report)?)?;
+
+            println!(
+                "OK  rectified={}x{} lines={} line_pitch={:?} char_pitch={:?} valid={:.1}% pixel_sha256={}",
+                rectified_flat.width,
+                rectified_flat.height,
+                layout.detected_lines.len(),
+                layout.median_line_pitch_px,
+                layout.median_char_pitch_px,
+                layout.valid_mask_fraction * 100.0,
+                rectified_flat.canonical_pixel_sha256()
+            );
+            Ok(ExitCode::SUCCESS)
+        }
+        VisionCommands::ScoreHypotheses {
+            spec,
+            all,
+            lr,
+            lr_scale,
+            output,
+            emit_line_strips,
+        } => {
+            use nullwake_vision::{
+                decode_blind_line_lattice, evaluate_dual_scan_experiment, VisionHypothesisSpec,
+            };
+            let hyp_spec = VisionHypothesisSpec::load_json(&spec).map_err(map_v)?;
+            let all_art = read_tiff(&all).map_err(map_v)?;
+            let lr_art = match &lr {
+                Some(p) => Some(read_tiff(p).map_err(map_v)?),
+                None => None,
+            };
+
+            let report = evaluate_dual_scan_experiment(
+                &hyp_spec,
+                &all_art.image,
+                lr_art.as_ref().map(|a| &a.image),
+                lr_scale,
+            )
+            .map_err(map_v)?;
+
+            fs::create_dir_all(&output)?;
+            let json_path = output.join("m10c_hypothesis_scores.json");
+            fs::write(&json_path, serde_json::to_vec_pretty(&report)?)?;
+
+            // Build concise human-readable Markdown summary table.
+            let mut md = String::new();
+            md.push_str(&format!(
+                "# M10C Hypothesis Evaluation — `{}`\n\n",
+                report.experiment_id
+            ));
+            md.push_str(&format!("- **Spec digest:** `{}`\n", report.spec_digest));
+            let acal = &report.all_scan.calibrated_optics;
+            md.push_str(&format!(
+                "- **All anchor calibration (`{}`):** `NCC={:.4}`, `pitch={:.2} px`, `height={:.2} px`, `psf=({:.2}, {:.2}) px`, `ds={}x`\n",
+                acal.anchor_text,
+                acal.anchor_ncc,
+                acal.params_full_res.char_pitch_px,
+                acal.params_full_res.char_height_px,
+                acal.params_full_res.psf_sigma_x,
+                acal.params_full_res.psf_sigma_y,
+                acal.work_downsample
+            ));
+            if let Some(rcal) = &report.all_scan.right_calibrated_optics {
+                md.push_str(&format!(
+                    "- **All right-wing anchor calibration (`{}`):** `NCC={:.4}`, `pitch={:.2} px`, `height={:.2} px`, `psf=({:.2}, {:.2}) px`, `ds={}x`\n",
+                    rcal.anchor_text,
+                    rcal.anchor_ncc,
+                    rcal.params_full_res.char_pitch_px,
+                    rcal.params_full_res.char_height_px,
+                    rcal.params_full_res.psf_sigma_x,
+                    rcal.params_full_res.psf_sigma_y,
+                    rcal.work_downsample
+                ));
+            }
+            if let Some(lrs) = &report.lr_scan {
+                let lcal = &lrs.calibrated_optics;
+                md.push_str(&format!(
+                    "- **LR anchor calibration (`{}`):** `NCC={:.4}`, `pitch={:.2} px`, `height={:.2} px`, `psf=({:.2}, {:.2}) px`, `ds={}x`\n",
+                    lcal.anchor_text,
+                    lcal.anchor_ncc,
+                    lcal.params_full_res.char_pitch_px,
+                    lcal.params_full_res.char_height_px,
+                    lcal.params_full_res.psf_sigma_x,
+                    lcal.params_full_res.psf_sigma_y,
+                    lcal.work_downsample
+                ));
+                if let Some(lrcal) = &lrs.right_calibrated_optics {
+                    md.push_str(&format!(
+                        "- **LR right-wing anchor calibration (`{}`):** `NCC={:.4}`, `pitch={:.2} px`, `height={:.2} px`, `psf=({:.2}, {:.2}) px`, `ds={}x`\n",
+                        lrcal.anchor_text,
+                        lrcal.anchor_ncc,
+                        lrcal.params_full_res.char_pitch_px,
+                        lrcal.params_full_res.char_height_px,
+                        lrcal.params_full_res.psf_sigma_x,
+                        lrcal.params_full_res.psf_sigma_y,
+                        lrcal.work_downsample
+                    ));
+                }
+            }
+            md.push_str("\n## Dual-Scan Consensus\n\n");
+            md.push_str("| Slot | Line | Verdict | All Winner | All z (NCC) | LR Winner | LR z (NCC) | Δx (px) |\n");
+            md.push_str("|---|---|---|---|---|---|---|---|\n");
+            for c in &report.consensus {
+                let lrw = c.lr_winner.as_deref().unwrap_or("-");
+                let lrz = match (c.lr_z, c.lr_ncc) {
+                    (Some(z), Some(n)) => format!("{z:+.2} ({n:.4})"),
+                    _ => "-".into(),
+                };
+                let dx = c
+                    .x_align_diff_px_all
+                    .map(|v| format!("{v:.1}"))
+                    .unwrap_or_else(|| "-".into());
+                md.push_str(&format!(
+                    "| `{}` | {} | **{}** | `{}` | {:+.2} ({:.4}) | `{}` | {} | {} |\n",
+                    c.slot_id,
+                    c.line_label,
+                    c.dual_verdict,
+                    c.all_winner,
+                    c.all_z,
+                    c.all_ncc,
+                    lrw,
+                    lrz,
+                    dx
+                ));
+            }
+            md.push_str("\n## Detailed Candidate Rankings (All Scan)\n\n");
+            for sl in &report.all_scan.slots {
+                md.push_str(&format!(
+                    "### `{}` ({}) — **{}** (`Δz={:.2}`, `ΔNCC={:.4}`)\n\n",
+                    sl.slot_id, sl.line_label, sl.verdict, sl.delta_z_top2, sl.delta_ncc_top2
+                ));
+                md.push_str("| Rank | Hypothesis | Text | NCC | Null μ ± σ (p95) | z-score |\n");
+                md.push_str("|---:|---|---|---:|---|---:|\n");
+                for (i, r) in sl.ranked_candidates.iter().enumerate() {
+                    md.push_str(&format!(
+                        "| {} | `{}` | `{}` | {:.4} | {:.4} ± {:.4} ({:.4}) | {:+.2} |\n",
+                        i + 1,
+                        r.hypothesis_id,
+                        r.text,
+                        r.best_ncc,
+                        r.null_stats.mean_ncc,
+                        r.null_stats.std_ncc,
+                        r.null_stats.p95_ncc,
+                        r.z_score
+                    ));
+                }
+                md.push('\n');
+            }
+            let md_path = output.join("m10c_summary.md");
+            fs::write(&md_path, md)?;
+
+            if emit_line_strips {
+                let strips_dir = output.join("line_strips");
+                fs::create_dir_all(&strips_dir)?;
+                let mut blind_readouts = Vec::new();
+                for slot in &hyp_spec.slots {
+                    let b = slot.search_box_all;
+                    if b.x + b.width <= all_art.image.width
+                        && b.y + b.height <= all_art.image.height
+                    {
+                        let crop = all_art.image.crop(b).map_err(map_v)?;
+                        let disp = crop.resize_max_width_bilinear(1600).map_err(map_v)?;
+                        let png_path = strips_dir.join(format!("{}_All.png", slot.slot_id));
+                        write_png_u8(
+                            &png_path,
+                            disp.width,
+                            disp.height,
+                            &disp.to_u8_percentile_stretch(1.0, 99.0),
+                        )
+                        .map_err(map_v)?;
+                        let ro = decode_blind_line_lattice(
+                            &all_art.image,
+                            &slot.slot_id,
+                            b,
+                            &report.all_scan.calibrated_optics.params_full_res,
+                        )
+                        .map_err(map_v)?;
+                        blind_readouts.push(ro);
+                    }
+                }
+                fs::write(
+                    output.join("blind_lattice_readout.json"),
+                    serde_json::to_vec_pretty(&blind_readouts)?,
+                )?;
+            }
+
+            let n_sup = report
+                .consensus
+                .iter()
+                .filter(|c| {
+                    c.dual_verdict == "CROSS_SCAN_SUPPORTED" || c.dual_verdict == "SUPPORTED"
+                })
+                .count();
+            let n_con = report
+                .consensus
+                .iter()
+                .filter(|c| c.dual_verdict == "CONTESTED_ABOVE_NOISE")
+                .count();
+            let n_und = report
+                .consensus
+                .iter()
+                .filter(|c| c.dual_verdict == "UNDERDETERMINED")
+                .count();
+            println!(
+                "OK  slots={} supported={} contested={} underdetermined={} all_anchor_ncc={:.4} lr_anchor_ncc={}",
+                report.consensus.len(),
+                n_sup,
+                n_con,
+                n_und,
+                report.all_scan.calibrated_optics.anchor_ncc,
+                report
+                    .lr_scan
+                    .as_ref()
+                    .map(|l| format!("{:.4}", l.calibrated_optics.anchor_ncc))
+                    .unwrap_or_else(|| "n/a".into())
+            );
+            Ok(ExitCode::SUCCESS)
+        }
+        VisionCommands::WordSweep {
+            spec,
+            all,
+            lr,
+            lr_scale,
+            output,
+        } => {
+            use nullwake_vision::{evaluate_dual_scan_word_sweeps, VisionWordSweepSpec};
+            let sweep_spec = VisionWordSweepSpec::load_json(&spec).map_err(map_v)?;
+            let all_art = read_tiff(&all).map_err(map_v)?;
+            let lr_art = match &lr {
+                Some(p) => Some(read_tiff(p).map_err(map_v)?),
+                None => None,
+            };
+
+            let report = evaluate_dual_scan_word_sweeps(
+                &sweep_spec,
+                &all_art.image,
+                lr_art.as_ref().map(|a| &a.image),
+                lr_scale,
+            )
+            .map_err(map_v)?;
+
+            fs::create_dir_all(&output)?;
+            let json_path = output.join("m10d_word_sweeps.json");
+            fs::write(&json_path, serde_json::to_vec_pretty(&report)?)?;
+
+            let mut md = String::new();
+            md.push_str(&format!(
+                "# M10D Fixed-Position Word Sweeps — `{}`\n\n",
+                report.experiment_id
+            ));
+            md.push_str(&format!("- **Spec digest:** `{}`\n", report.spec_digest));
+            let acal = &report.all_scan.calibrated_optics;
+            md.push_str(&format!(
+                "- **All left-wing anchor (`{}`):** `NCC={:.4}`, `pitch={:.2} px`, `height={:.2} px`, `psf=({:.2}, {:.2}) px`, `ds={}x`\n",
+                acal.anchor_text,
+                acal.anchor_ncc,
+                acal.params_full_res.char_pitch_px,
+                acal.params_full_res.char_height_px,
+                acal.params_full_res.psf_sigma_x,
+                acal.params_full_res.psf_sigma_y,
+                acal.work_downsample
+            ));
+            if let Some(rcal) = &report.all_scan.right_calibrated_optics {
+                md.push_str(&format!(
+                    "- **All right-wing anchor (`{}`):** `NCC={:.4}`, `pitch={:.2} px`, `height={:.2} px`, `psf=({:.2}, {:.2}) px`, `ds={}x`\n",
+                    rcal.anchor_text,
+                    rcal.anchor_ncc,
+                    rcal.params_full_res.char_pitch_px,
+                    rcal.params_full_res.char_height_px,
+                    rcal.params_full_res.psf_sigma_x,
+                    rcal.params_full_res.psf_sigma_y,
+                    rcal.work_downsample
+                ));
+            }
+            if let Some(lrs) = &report.lr_scan {
+                let lcal = &lrs.calibrated_optics;
+                md.push_str(&format!(
+                    "- **LR left-wing anchor (`{}`):** `NCC={:.4}`, `pitch={:.2} px`, `height={:.2} px`, `psf=({:.2}, {:.2}) px`, `ds={}x`\n",
+                    lcal.anchor_text,
+                    lcal.anchor_ncc,
+                    lcal.params_full_res.char_pitch_px,
+                    lcal.params_full_res.char_height_px,
+                    lcal.params_full_res.psf_sigma_x,
+                    lcal.params_full_res.psf_sigma_y,
+                    lcal.work_downsample
+                ));
+                if let Some(lrcal) = &lrs.right_calibrated_optics {
+                    md.push_str(&format!(
+                        "- **LR right-wing anchor (`{}`):** `NCC={:.4}`, `pitch={:.2} px`, `height={:.2} px`, `psf=({:.2}, {:.2}) px`, `ds={}x`\n",
+                        lrcal.anchor_text,
+                        lrcal.anchor_ncc,
+                        lrcal.params_full_res.char_pitch_px,
+                        lrcal.params_full_res.char_height_px,
+                        lrcal.params_full_res.psf_sigma_x,
+                        lrcal.params_full_res.psf_sigma_y,
+                        lrcal.work_downsample
+                    ));
+                }
+            }
+
+            md.push_str("\n## Dual-Scan Consensus\n\n");
+            md.push_str("| Sweep | Line | Verdict | All Top | All z_gap (NCC) | LR Top | LR z_gap (NCC) |\n");
+            md.push_str("|---|---|---|---|---|---|---|\n");
+            for c in &report.consensus {
+                let lrw = c.lr_top_word.as_deref().unwrap_or("-");
+                let lrz = match (c.lr_z_gap, c.lr_ncc) {
+                    (Some(z), Some(n)) => format!("{z:+.2} ({n:.4})"),
+                    _ => "-".into(),
+                };
+                md.push_str(&format!(
+                    "| `{}` | {} | **{}** | `{}` | {:+.2} ({:.4}) | `{}` | {} |\n",
+                    c.sweep_id,
+                    c.line_label,
+                    c.dual_verdict,
+                    c.all_top_word,
+                    c.all_z_gap,
+                    c.all_ncc,
+                    lrw,
+                    lrz
+                ));
+            }
+
+            md.push_str("\n## Top-15 Words per Sweep (Combined Rank)\n\n");
+            for (idx, c) in report.consensus.iter().enumerate() {
+                let a_sw = &report.all_scan.sweeps[idx];
+                let a_map: std::collections::BTreeMap<&str, &nullwake_vision::WordCandidateScore> =
+                    a_sw.ranked_words
+                        .iter()
+                        .map(|w| (w.word.as_str(), w))
+                        .collect();
+                md.push_str(&format!(
+                    "### `{}` ({}) — **{}** (`{} words`, wing=`{}`)\n\n",
+                    c.sweep_id, c.line_label, c.dual_verdict, a_sw.tested_words, a_sw.wing
+                ));
+                md.push_str("| Rank | Word | Mean z_gap | All z_gap (#) | All NCC | All Null μ ± σ (p95) | LR z_gap (#) | LR NCC |\n");
+                md.push_str("|---:|---|---:|---|---:|---|---|---:|\n");
+                for (r, cw) in c.combined_top_words.iter().enumerate() {
+                    let null_str = a_map
+                        .get(cw.word.as_str())
+                        .map(|w| {
+                            format!(
+                                "{:.4} ± {:.4} ({:.4})",
+                                w.gap_null_stats.mean_ncc,
+                                w.gap_null_stats.std_ncc,
+                                w.gap_null_stats.p95_ncc
+                            )
+                        })
+                        .unwrap_or_else(|| "-".into());
+                    let lr_z_str = match (cw.lr_z_gap, cw.lr_rank) {
+                        (Some(z), Some(rk)) => format!("{z:+.2} (#{rk})"),
+                        _ => "-".into(),
+                    };
+                    let lr_ncc_str = cw
+                        .lr_ncc
+                        .map(|n| format!("{n:.4}"))
+                        .unwrap_or_else(|| "-".into());
+                    md.push_str(&format!(
+                        "| {} | `{}` | {:+.2} | {:+.2} (#{}) | {:.4} | {} | {} | {} |\n",
+                        r + 1,
+                        cw.word,
+                        cw.mean_z_gap,
+                        cw.all_z_gap,
+                        cw.all_rank,
+                        cw.all_ncc,
+                        null_str,
+                        lr_z_str,
+                        lr_ncc_str
+                    ));
+                }
+                md.push('\n');
+            }
+
+            let md_path = output.join("m10d_word_sweeps_summary.md");
+            fs::write(&md_path, md)?;
+
+            let n_sup = report
+                .consensus
+                .iter()
+                .filter(|c| {
+                    c.dual_verdict == "CROSS_SCAN_SUPPORTED" || c.dual_verdict == "SUPPORTED"
+                })
+                .count();
+            let n_con = report
+                .consensus
+                .iter()
+                .filter(|c| c.dual_verdict == "CONTESTED_ABOVE_NOISE")
+                .count();
+            let n_und = report
+                .consensus
+                .iter()
+                .filter(|c| c.dual_verdict == "UNDERDETERMINED")
+                .count();
+            println!(
+                "OK  sweeps={} supported={} contested={} underdetermined={} all_left_ncc={:.4} all_right_ncc={}",
+                report.consensus.len(),
+                n_sup,
+                n_con,
+                n_und,
+                report.all_scan.calibrated_optics.anchor_ncc,
+                report
+                    .all_scan
+                    .right_calibrated_optics
+                    .as_ref()
+                    .map(|r| format!("{:.4}", r.anchor_ncc))
+                    .unwrap_or_else(|| "n/a".into())
+            );
+            for c in &report.consensus {
+                println!(
+                    "  {}  [{}]  All={} ({:+.2})  LR={} ({})",
+                    c.sweep_id,
+                    c.dual_verdict,
+                    c.all_top_word,
+                    c.all_z_gap,
+                    c.lr_top_word.as_deref().unwrap_or("-"),
+                    c.lr_z_gap
+                        .map(|z| format!("{z:+.2}"))
+                        .unwrap_or_else(|| "-".into())
+                );
+            }
+            Ok(ExitCode::SUCCESS)
+        }
+        VisionCommands::CalibrateOptics {
+            spec,
+            all,
+            lr,
+            lr_scale,
+            output,
+        } => {
+            use nullwake_vision::{
+                run_dual_scan_optics_benchmark, OpticsBenchmarkSpec, SingleScanOpticsReport,
+            };
+            let opt_spec = OpticsBenchmarkSpec::load_json(&spec).map_err(map_v)?;
+            let all_art = read_tiff(&all).map_err(map_v)?;
+            let lr_art = match &lr {
+                Some(p) => Some(read_tiff(p).map_err(map_v)?),
+                None => None,
+            };
+            fs::create_dir_all(&output)?;
+            let report = run_dual_scan_optics_benchmark(
+                &opt_spec,
+                &all_art.image,
+                lr_art.as_ref().map(|a| &a.image),
+                lr_scale,
+                Some(&output),
+            )
+            .map_err(map_v)?;
+
+            fs::write(
+                output.join("m11a_optics_report.json"),
+                serde_json::to_vec_pretty(&report)?,
+            )?;
+
+            let mut md = String::new();
+            md.push_str(&format!(
+                "# M11A Whitened Optics, PSF Inversion & Typeface ID — `{}`\n\n",
+                report.experiment_id
+            ));
+            md.push_str(&format!("- **Spec digest:** `{}`\n\n", report.spec_digest));
+
+            let write_scan = |buf: &mut String, s: &SingleScanOpticsReport| {
+                buf.push_str(&format!(
+                    "## Scan: `{}` ({}×{}, scale={:.4}×, ds={}×)\n\n",
+                    s.scan_label, s.width, s.height, s.scale_vs_all, s.work_downsample
+                ));
+                buf.push_str(&format!(
+                    "- **Left Noise PSD:** tiles=`{}`, var=`{:.6}`, bands low/mid/high=`{:.1}% / {:.1}% / {:.1}%`\n",
+                    s.left_noise_psd.tile_count,
+                    s.left_noise_psd.total_variance,
+                    s.left_noise_psd.low_freq_frac * 100.0,
+                    s.left_noise_psd.mid_freq_frac * 100.0,
+                    s.left_noise_psd.high_freq_frac * 100.0
+                ));
+                buf.push_str(&format!(
+                    "- **Right Noise PSD:** tiles=`{}`, var=`{:.6}`, bands low/mid/high=`{:.1}% / {:.1}% / {:.1}%`\n",
+                    s.right_noise_psd.tile_count,
+                    s.right_noise_psd.total_variance,
+                    s.right_noise_psd.low_freq_frac * 100.0,
+                    s.right_noise_psd.mid_freq_frac * 100.0,
+                    s.right_noise_psd.high_freq_frac * 100.0
+                ));
+                buf.push_str(&format!(
+                    "- **Winning Typeface (held-out right anchor):** `{}`\n",
+                    s.winning_typeface
+                ));
+                buf.push_str(&format!(
+                    "- **Winning PSF Model (held-out right anchor):** `{}`\n",
+                    s.winning_psf_model
+                ));
+                buf.push_str(&format!(
+                    "- **Channel Capacity (isolated A–Z):** `MI={:.3} / {:.3} bits/char`, `acc={:.1}%`, `mean_NN_SNR={:.2}`, `median_pair_SNR={:.2}`\n\n",
+                    s.channel_capacity.mutual_information_bits,
+                    s.channel_capacity.max_possible_bits,
+                    s.channel_capacity.isolated_char_accuracy * 100.0,
+                    s.channel_capacity.mean_nearest_neighbor_snr,
+                    s.channel_capacity.median_pairwise_snr
+                ));
+
+                buf.push_str("### 1947 Typeface Identification (Fit Left → Held-Out Right)\n\n");
+                buf.push_str("| Typeface | Fit Raw NCC | Fit Whitened r | Fit SNR | Held-Out Raw NCC | Held-Out Whitened r | Held-Out SNR | Phys PSF (def, mot, ang°, mtf) |\n");
+                buf.push_str("|---|---:|---:|---:|---:|---:|---:|---|\n");
+                for t in &s.typeface_benchmarks {
+                    buf.push_str(&format!(
+                        "| `{}` | {:.4} | {:.4} | {:.2} | {:.4} | {:.4} | {:.2} | ({:.2}, {:.2}, {:.0}°, {:.2}) |\n",
+                        t.family,
+                        t.fit_anchor_raw_ncc,
+                        t.fit_anchor_whitened_r,
+                        t.fit_anchor_whitened_snr,
+                        t.heldout_raw_ncc,
+                        t.heldout_whitened_r,
+                        t.heldout_whitened_snr,
+                        t.physical_psf.defocus_radius_px,
+                        t.physical_psf.motion_len_px,
+                        t.physical_psf.motion_angle_deg,
+                        t.physical_psf.mtf_sigma_px
+                    ));
+                }
+
+                buf.push_str(
+                    "\n### PSF Model Comparison (Out-of-Sample Held-Out Right Anchor)\n\n",
+                );
+                buf.push_str("| PSF Model | Eff (σx, σy, ang°) | Fit Raw NCC | Fit Whitened r | Fit SNR | Held-Out Raw NCC | Held-Out Whitened r | Held-Out SNR |\n");
+                buf.push_str("|---|---|---:|---:|---:|---:|---:|---:|\n");
+                for p in &s.psf_comparisons {
+                    buf.push_str(&format!(
+                        "| `{}` | ({:.2}, {:.2}, {:.0}°) | {:.4} | {:.4} | {:.2} | {:.4} | {:.4} | {:.2} |\n",
+                        p.psf_model,
+                        p.effective_sigma_x,
+                        p.effective_sigma_y,
+                        p.effective_angle_deg,
+                        p.fit_anchor_raw_ncc,
+                        p.fit_anchor_whitened_r,
+                        p.fit_anchor_whitened_snr,
+                        p.heldout_raw_ncc,
+                        p.heldout_whitened_r,
+                        p.heldout_whitened_snr
+                    ));
+                }
+
+                buf.push_str(
+                    "\n### Validation Slot: Raw NCC vs. Noise-Whitened Matched Filter\n\n",
+                );
+                buf.push_str("| Rank | Hypothesis | Text | Raw NCC | Raw z | Whitened r | Whitened SNR | Whitened z | ΔLLR |\n");
+                buf.push_str("|---:|---|---|---:|---:|---:|---:|---:|---:|\n");
+                for (i, v) in s.validation_checks.iter().enumerate() {
+                    buf.push_str(&format!(
+                        "| {} | `{}` | `{}` | {:.4} | {:+.2} | {:.4} | {:.2} | {:+.2} | {:.2} |\n",
+                        i + 1,
+                        v.hypothesis_id,
+                        v.text,
+                        v.raw_ncc,
+                        v.raw_z,
+                        v.whitened_r,
+                        v.whitened_snr,
+                        v.whitened_z,
+                        v.log_likelihood_gain
+                    ));
+                }
+
+                buf.push_str("\n### Most Confusable Letter Pairs (Isolated A–Z)\n\n");
+                buf.push_str(
+                    &s.channel_capacity
+                        .top_confusable_pairs
+                        .iter()
+                        .map(|(a, b, d)| format!("`{a}↔{b}` ({d:.2}σ)"))
+                        .collect::<Vec<_>>()
+                        .join(", "),
+                );
+                buf.push_str("\n\n");
+            };
+
+            write_scan(&mut md, &report.all_scan);
+            if let Some(lrs) = &report.lr_scan {
+                write_scan(&mut md, lrs);
+            }
+            fs::write(output.join("m11a_optics_summary.md"), md)?;
+
+            let a = &report.all_scan;
+            println!(
+                "OK  All: typeface={} psf={} MI={:.3}/{:.3}bits acc={:.1}% top_val={} (raw_z={:+.2} wh_z={:+.2})",
+                a.winning_typeface,
+                a.winning_psf_model,
+                a.channel_capacity.mutual_information_bits,
+                a.channel_capacity.max_possible_bits,
+                a.channel_capacity.isolated_char_accuracy * 100.0,
+                a.validation_checks[0].hypothesis_id,
+                a.validation_checks[0].raw_z,
+                a.validation_checks[0].whitened_z
+            );
+            if let Some(l) = &report.lr_scan {
+                println!(
+                    "OK  LR:  typeface={} psf={} MI={:.3}/{:.3}bits acc={:.1}% top_val={} (raw_z={:+.2} wh_z={:+.2})",
+                    l.winning_typeface,
+                    l.winning_psf_model,
+                    l.channel_capacity.mutual_information_bits,
+                    l.channel_capacity.max_possible_bits,
+                    l.channel_capacity.isolated_char_accuracy * 100.0,
+                    l.validation_checks[0].hypothesis_id,
+                    l.validation_checks[0].raw_z,
+                    l.validation_checks[0].whitened_z
+                );
+            }
+            Ok(ExitCode::SUCCESS)
+        }
+        VisionCommands::DecodeMlse {
+            spec,
+            all,
+            lr,
+            lr_scale,
+            case_dir,
+            output,
+        } => {
+            use nullwake_vision::{
+                run_m11b_mlse_pipeline, LexiconTrie, MlseDecodeSpec, SingleScanOpticsReport,
+            };
+            let mlse_spec = MlseDecodeSpec::load_json(&spec).map_err(map_v)?;
+            let lex_path = case_dir.join(&mlse_spec.lexicon_relative_path);
+            let trie = LexiconTrie::load_file(&lex_path).map_err(map_v)?;
+            let all_art = read_tiff(&all).map_err(map_v)?;
+            let lr_art = match &lr {
+                Some(p) => Some(read_tiff(p).map_err(map_v)?),
+                None => None,
+            };
+            fs::create_dir_all(&output)?;
+            let report = run_m11b_mlse_pipeline(
+                &mlse_spec,
+                &all_art.image,
+                lr_art.as_ref().map(|a| &a.image),
+                lr_scale,
+                &trie,
+                Some(&output),
+            )
+            .map_err(map_v)?;
+
+            fs::write(
+                output.join("m11b_mlse_report.json"),
+                serde_json::to_vec_pretty(&report)?,
+            )?;
+
+            let mut md = String::new();
+            md.push_str(&format!(
+                "# M11B Identifiability Certificate & ISI-Whitened MLSE — `{}`\n\n",
+                report.experiment_id
+            ));
+            md.push_str(&format!("- **Spec digest:** `{}`\n", report.spec_digest));
+            md.push_str(&format!(
+                "- **Lexicon:** `{}` (`{} words`, SHA-256 `{}`)\n",
+                report.lexicon_relative_path, report.lexicon_word_count, report.lexicon_sha256
+            ));
+            md.push_str(&format!(
+                "- **Entropy gate:** `{:.2} bits` | **Null gate passed:** **{}**\n",
+                report.entropy_gate_bits,
+                if report.null_gate_passed {
+                    "PASS"
+                } else {
+                    "FAIL"
+                }
+            ));
+            md.push_str(&format!(
+                "- **Lag-2 / Lag-1 ISI ratio:** All=`{:.3}`, LR=`{}`\n\n",
+                report.lag2_to_lag1_isi_ratio_all,
+                report
+                    .lag2_to_lag1_isi_ratio_lr
+                    .map(|v| format!("{v:.3}"))
+                    .unwrap_or_else(|| "n/a".into())
+            ));
+
+            let write_prereq = |buf: &mut String, s: &SingleScanOpticsReport| {
+                buf.push_str(&format!(
+                    "## Prereq Optics (`{}` — ds={}×, winner=`{}` + `{}`, pitch={:.2}, h={:.2}, wr={:.3}, α={:.4}, κ={:.3})\n\n",
+                    s.scan_label,
+                    s.work_downsample,
+                    s.winning_typeface,
+                    s.winning_psf_model,
+                    s.winning_pitch_work,
+                    s.winning_height_work,
+                    s.winning_width_ratio,
+                    s.winning_alpha,
+                    s.anchor_residual_scale_kappa
+                ));
+                buf.push_str("### Per-Typeface Geometry Fit (Train Left → Val Right)\n\n");
+                buf.push_str("| Typeface | Pitch | Height | Width Ratio | Fit SNR | Val Raw NCC | Val Whitened r | Val SNR | Phys PSF (def, mot, ang°, mtf) |\n");
+                buf.push_str("|---|---:|---:|---:|---:|---:|---:|---:|---|\n");
+                for t in &s.typeface_benchmarks {
+                    buf.push_str(&format!(
+                        "| `{}` | {:.2} | {:.2} | {:.3} | {:.2} | {:.4} | {:.4} | {:.2} | ({:.2}, {:.2}, {:.0}°, {:.2}) |\n",
+                        t.family,
+                        t.pitch_px_work,
+                        t.height_px_work,
+                        t.width_ratio,
+                        t.fit_anchor_whitened_snr,
+                        t.heldout_raw_ncc,
+                        t.heldout_whitened_r,
+                        t.heldout_whitened_snr,
+                        t.physical_psf.defocus_radius_px,
+                        t.physical_psf.motion_len_px,
+                        t.physical_psf.motion_angle_deg,
+                        t.physical_psf.mtf_sigma_px
+                    ));
+                }
+                buf.push_str("\n### Widened PSF Model Comparison (Radius=");
+                buf.push_str(&format!(
+                    "{} → {}×{})\n\n",
+                    s.physical_psf_kernel.radius,
+                    s.physical_psf_kernel.width,
+                    s.physical_psf_kernel.height
+                ));
+                buf.push_str("| PSF Model | Eff (σx, σy, ang°) | Fit Raw NCC | Fit SNR | Val Raw NCC | Val Whitened r | Val SNR |\n");
+                buf.push_str("|---|---|---:|---:|---:|---:|---:|\n");
+                for p in &s.psf_comparisons {
+                    buf.push_str(&format!(
+                        "| `{}` | ({:.2}, {:.2}, {:.0}°) | {:.4} | {:.2} | {:.4} | {:.4} | {:.2} |\n",
+                        p.psf_model,
+                        p.effective_sigma_x,
+                        p.effective_sigma_y,
+                        p.effective_angle_deg,
+                        p.fit_anchor_raw_ncc,
+                        p.fit_anchor_whitened_snr,
+                        p.heldout_raw_ncc,
+                        p.heldout_whitened_r,
+                        p.heldout_whitened_snr
+                    ));
+                }
+                if !s.validation_checks.is_empty() {
+                    buf.push_str("\n### Untouched Validation Line 2L (zero selection bias)\n\n");
+                    buf.push_str(
+                        "| Rank | Hypothesis | Raw NCC | Raw z | Whitened r | Whitened z |\n",
+                    );
+                    buf.push_str("|---:|---|---:|---:|---:|---:|\n");
+                    for (i, v) in s.validation_checks.iter().enumerate() {
+                        buf.push_str(&format!(
+                            "| {} | `{}` | {:.4} | {:+.2} | {:.4} | {:+.2} |\n",
+                            i + 1,
+                            v.hypothesis_id,
+                            v.raw_ncc,
+                            v.raw_z,
+                            v.whitened_r,
+                            v.whitened_z
+                        ));
+                    }
+                }
+                if !s.untouched_test_checks.is_empty() {
+                    buf.push_str("\n### Untouched 3rd-Split Test Slot (zero fit/val overlap)\n\n");
+                    buf.push_str(
+                        "| Rank | Hypothesis | Raw NCC | Raw z | Whitened r | Whitened z |\n",
+                    );
+                    buf.push_str("|---:|---|---:|---:|---:|---:|\n");
+                    for (i, v) in s.untouched_test_checks.iter().enumerate() {
+                        buf.push_str(&format!(
+                            "| {} | `{}` | {:.4} | {:+.2} | {:.4} | {:+.2} |\n",
+                            i + 1,
+                            v.hypothesis_id,
+                            v.raw_ncc,
+                            v.raw_z,
+                            v.whitened_r,
+                            v.whitened_z
+                        ));
+                    }
+                }
+                buf.push('\n');
+            };
+
+            write_prereq(&mut md, &report.prereq_optics.all_scan);
+            if let Some(lrs) = &report.prereq_optics.lr_scan {
+                write_prereq(&mut md, lrs);
+            }
+
+            md.push_str("## Mode A — Identifiability Certificate Summary (Zero Lexicon Prior)\n\n");
+            md.push_str("| Line ID | Kind | Cols | >99% (All/Let) | <2b Agreed (All/Let) | H_all (full/let) | H_lr (full/let) | Anchor Match | Consensus Mode A (`?` = UNDETERMINED) |\n");
+            md.push_str("|---|---|---:|---|---|---|---|---:|---|\n");
+            for c in &report.certificates {
+                let hl = match (c.mean_entropy_lr_bits, c.mean_letter_entropy_lr_bits) {
+                    (Some(a), Some(b)) => format!("{a:.2} / {b:.2}"),
+                    _ => "-".into(),
+                };
+                let am = c
+                    .anchor_char_match_rate
+                    .map(|v| format!("{:.1}%", v * 100.0))
+                    .unwrap_or_else(|| "-".into());
+                md.push_str(&format!(
+                    "| `{}` | `{}` | {} | {} / {} | {} / {} | {:.2} / {:.2} | {} | {} | `{}` |\n",
+                    c.line_id,
+                    c.control_kind,
+                    c.total_columns,
+                    c.determined_99_all,
+                    c.determined_99_letters,
+                    c.low_entropy_agreed_all,
+                    c.low_entropy_agreed_letters,
+                    c.mean_entropy_all_bits,
+                    c.mean_letter_entropy_all_bits,
+                    hl,
+                    am,
+                    c.consensus_mode_a_text
+                ));
+            }
+
+            md.push_str("\n## Mode A — Raw Single-Scan Marginals\n\n");
+            for c in &report.certificates {
+                md.push_str(&format!(
+                    "- **`{}`** (`{}`):\n  - `All`: `{}`\n",
+                    c.line_id, c.control_kind, c.all_marginal_text
+                ));
+                if let Some(lt) = &c.lr_marginal_text {
+                    md.push_str(&format!("  - `LR `: `{lt}`\n"));
+                }
+            }
+
+            md.push_str("\n## Mode B — Hard-Gated Lexicon Beam Search (UPPER = OPTICALLY_READ, lower = LEXICON_INFERRED)\n\n");
+            md.push_str("| Line ID | Gate Status | Read/Inferred | log10 BF (#1 vs #2) | Annotated Reading |\n");
+            md.push_str("|---|---|---|---:|---|\n");
+            for m in &report.mode_b_results {
+                md.push_str(&format!(
+                    "| `{}` | **{}** | {} / {} | {:.2} | `{}` |\n",
+                    m.line_id,
+                    m.gate_status,
+                    m.optically_read_letter_cols,
+                    m.lexicon_inferred_letter_cols,
+                    m.log10_bf_top1_vs_top2,
+                    m.annotated_text
+                ));
+            }
+
+            md.push_str("\n### Mode B Per-Column Entropy Ledger (Mode A entropy beside every character)\n\n");
+            for m in &report.mode_b_results {
+                md.push_str(&format!("#### `{}` — `{}`\n\n", m.line_id, m.gate_status));
+                md.push_str("| Col | Mode B | Mode A | H_all | H_lr | Agreed | Attribution |\n");
+                md.push_str("|---:|---|---|---:|---:|---|---|\n");
+                for col in &m.columns {
+                    let hlr = col
+                        .mode_a_entropy_lr
+                        .map(|v| format!("{v:.2}"))
+                        .unwrap_or_else(|| "-".into());
+                    md.push_str(&format!(
+                        "| {} | `{}` | `{}` | {:.2} | {} | {} | `{}` |\n",
+                        col.col_index,
+                        col.mode_b_char,
+                        col.mode_a_char,
+                        col.mode_a_entropy_all,
+                        hlr,
+                        if col.dual_scan_agreed { "yes" } else { "no" },
+                        col.attribution
+                    ));
+                }
+                md.push('\n');
+            }
+
+            fs::write(output.join("m11b_identifiability_certificate.md"), md)?;
+
+            println!(
+                "OK  null_gate={} lines={} lag2/lag1_all={:.3} all_winner={}({}) kappa={:.3}",
+                if report.null_gate_passed {
+                    "PASS"
+                } else {
+                    "FAIL"
+                },
+                report.certificates.len(),
+                report.lag2_to_lag1_isi_ratio_all,
+                report.prereq_optics.all_scan.winning_typeface,
+                report.prereq_optics.all_scan.winning_psf_model,
+                report.prereq_optics.all_scan.anchor_residual_scale_kappa
+            );
+            for c in &report.certificates {
+                println!(
+                    "  {} [{}] >99%_let={} <2b_let={} H_all={:.2}b H_let_all={:.2}b anchor={} consensus=\"{}\"",
+                    c.line_id,
+                    c.control_kind,
+                    c.determined_99_letters,
+                    c.low_entropy_agreed_letters,
+                    c.mean_entropy_all_bits,
+                    c.mean_letter_entropy_all_bits,
+                    c.anchor_char_match_rate
+                        .map(|v| format!("{:.0}%", v * 100.0))
+                        .unwrap_or_else(|| "-".into()),
+                    c.consensus_mode_a_text
+                );
+            }
+            Ok(ExitCode::SUCCESS)
+        }
     }
 }
 

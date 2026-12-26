@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-003-ROSWELL-RAMEY",
+  "experiment_id": "exp-m10c-ramey-dual-scan-v1",
+  "seed": 19470708,
+  "null_samples": 100,
+  "anchor": {
+    "anchor_id": "ANCHOR-L03-FORT-WORTH",
+    "text": "FORT WORTH, TEX.",
+    "search_box_all": {
+      "x": 500,
+      "y": 860,
+      "width": 2900,
+      "height": 340
+    },
+    "pitch_min_px": 95.0,
+    "pitch_max_px": 148.0,
+    "height_min_px": 70.0,
+    "height_max_px": 135.0
+  },
+  "slots": [
+    {
+      "slot_id": "SLOT-03-ANCHOR-FW",
+      "line_label": "Line 3 left (anchor sanity check)",
+      "search_box_all": {
+        "x": 450,
+        "y": 860,
+        "width": 2950,
+        "height": 340
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-FW-EXACT",
+          "family": "anchor",
+          "text": "AT FORT WORTH, TEX."
+        },
+        {
+          "hypothesis_id": "H-FW-DECOY-1",
+          "family": "decoy",
+          "text": "AT ROSWELL, N. MEX."
+        },
+        {
+          "hypothesis_id": "H-FW-DECOY-2",
+          "family": "decoy",
+          "text": "IN WASHINGTON, D.C."
+        },
+        {
+          "hypothesis_id": "H-FW-DECOY-3",
+          "family": "decoy",
+          "text": "TO WRIGHT FIELD OH."
+        }
+      ]
+    },
+    {
+      "slot_id": "SLOT-02L-VICTIMS-VS-FINDING",
+      "line_label": "Line 2 left (contested core phrase)",
+      "search_box_all": {
+        "x": 450,
+        "y": 640,
+        "width": 3000,
+        "height": 320
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-L2L-VICTIMS",
+          "family": "crash_bodies",
+          "text": "AND THE VICTIMS OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-VIEWING",
+          "family": "inspection",
+          "text": "AND THE VIEWING OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-FINDING",
+          "family": "routine",
+          "text": "AND THE FINDING OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-FINDINGS",
+          "family": "routine",
+          "text": "AND THE FINDINGS OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-REMAINS",
+          "family": "crash_bodies",
+          "text": "AND THE REMAINS OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-DECOY-W",
+          "family": "decoy",
+          "text": "AND THE WEATHER OF"
+        },
+        {
+          "hypothesis_id": "H-L2L-DECOY-T",
+          "family": "decoy",
+          "text": "AND THE TESTING OF"
+        }
+      ]
+    },
+    {
+      "slot_id": "SLOT-02R-WRECK-VS-RANCH",
+      "line_label": "Line 2 right (forwarded object)",
+      "search_box_all": {
+        "x": 2850,
+        "y": 640,
+        "width": 3850,
+        "height": 340
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-L2R-WRECK-WAS",
+          "family": "crash_wreck",
+          "text": "THE WRECK WAS FORWARDED TO THE"
+        },
+        {
+          "hypothesis_id": "H-L2R-WRECK-YOU",
+          "family": "crash_wreck",
+          "text": "THE WRECK YOU FORWARDED TO THE"
+        },
+        {
+          "hypothesis_id": "H-L2R-RANCH-WAS",
+          "family": "ranch",
+          "text": "THE RANCH WAS FORWARDED TO THE"
+        },
+        {
+          "hypothesis_id": "H-L2R-MAJOR-WAS",
+          "family": "routine",
+          "text": "THE MAJOR WAS FORWARDED TO THE"
+        },
+        {
+          "hypothesis_id": "H-L2R-DEBRIS-WAS",
+          "family": "debris",
+          "text": "THE DEBRIS WAS FORWARDED TO THE"
+        },
+        {
+          "hypothesis_id": "H-L2R-OBJECT-WAS",
+          "family": "object",
+          "text": "THE OBJECT WAS FORWARDED TO THE"
+        },
+        {
+          "hypothesis_id": "H-L2R-DISC-WAS",
+          "family": "disc",
+          "text": "THE DISC WAS FORWARDED TO THE"
+        },
+        {
+          "hypothesis_id": "H-L2R-BALLOON-WAS",
+          "family": "balloon",
+          "text": "THE BALLOON WAS FORWARDED TO THE"
+        }
+      ]
+    },
+    {
+      "slot_id": "SLOT-04L-DISC-PHRASE",
+      "line_label": "Line 4 left (disc phrase)",
+      "search_box_all": {
+        "x": 450,
+        "y": 1080,
+        "width": 3100,
+        "height": 340
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-L4L-STORY",
+          "family": "press",
+          "text": "STORY ON THE \"DISC\" MUST"
+        },
+        {
+          "hypothesis_id": "H-L4L-NEWS",
+          "family": "press",
+          "text": "NEWS ON THE \"DISC\" MUST"
+        },
+        {
+          "hypothesis_id": "H-L4L-INFO",
+          "family": "press",
+          "text": "INFO ON THE \"DISC\" MUST"
+        },
+        {
+          "hypothesis_id": "H-L4L-PRESS",
+          "family": "press",
+          "text": "PRESS ON THE \"DISC\" MUST"
+        },
+        {
+          "hypothesis_id": "H-L4L-AVIATORS",
+          "family": "crash_bodies",
+          "text": "AVIATORS IN THE \"DISC\" THEY"
+        },
+        {
+          "hypothesis_id": "H-L4L-IN-DISC",
+          "family": "crash_bodies",
+          "text": "IN THE \"DISC\" THEY WILL"
+        },
+        {
+          "hypothesis_id": "H-L4L-DATA",
+          "family": "routine",
+          "text": "DATA ON THE \"DISC\" MUST"
+        }
+      ]
+    },
+    {
+      "slot_id": "SLOT-04R-EIGHTH-AF",
+      "line_label": "Line 4 right (origin command)",
+      "search_box_all": {
+        "x": 3000,
+        "y": 1080,
+        "width": 3700,
+        "height": 340
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-L4R-COME-8AF",
+          "family": "routine",
+          "text": "COME FROM THE EIGHTH AIR FORCE"
+        },
+        {
+          "hypothesis_id": "H-L4R-COME-8AF1",
+          "family": "routine",
+          "text": "COME FROM THE EIGHTH AIRFORCE"
+        },
+        {
+          "hypothesis_id": "H-L4R-SHIP-8AF",
+          "family": "transport",
+          "text": "SHIP FROM THE EIGHTH AIR FORCE"
+        },
+        {
+          "hypothesis_id": "H-L4R-A1-8TH",
+          "family": "rudiak",
+          "text": "WILL SHIP FOR A1-8TH ARMY"
+        },
+        {
+          "hypothesis_id": "H-L4R-SENT-8AF",
+          "family": "routine",
+          "text": "SENT FROM THE EIGHTH AIR FORCE"
+        }
+      ]
+    },
+    {
+      "slot_id": "SLOT-05-PRO-ROSWELL",
+      "line_label": "Line 5 full (Roswell officer title)",
+      "search_box_all": {
+        "x": 1600,
+        "y": 1300,
+        "width": 4900,
+        "height": 340
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-L5-RELATIONS",
+          "family": "routine",
+          "text": "PUBLIC RELATIONS OFFICER AT ROSWELL,"
+        },
+        {
+          "hypothesis_id": "H-L5-AFFAIRS",
+          "family": "routine",
+          "text": "PUBLIC AFFAIRS OFFICER AT ROSWELL,"
+        },
+        {
+          "hypothesis_id": "H-L5-INFO",
+          "family": "routine",
+          "text": "PUBLIC INFORMATION OFFICER AT ROSWELL"
+        },
+        {
+          "hypothesis_id": "H-L5-WRIGHT",
+          "family": "rudiak",
+          "text": "WRIGHT AF ASSESS AIRFOIL AT ROSWELL"
+        }
+      ]
+    },
+    {
+      "slot_id": "SLOT-06R-STORY-MEANING",
+      "line_label": "Line 6 right (meaning / account phrase)",
+      "search_box_all": {
+        "x": 2800,
+        "y": 1520,
+        "width": 3950,
+        "height": 340
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-L6R-MEANING-THINK",
+          "family": "rudiak",
+          "text": "MEANING OF STORY AND THINK"
+        },
+        {
+          "hypothesis_id": "H-L6R-MEANING-BEING",
+          "family": "routine",
+          "text": "MEANING OF STORY ARE BEING"
+        },
+        {
+          "hypothesis_id": "H-L6R-ACCOUNT-DISCS",
+          "family": "routine",
+          "text": "ACCOUNT OF DISCS ARE BEING"
+        },
+        {
+          "hypothesis_id": "H-L6R-ACCOUNTS-DISCS",
+          "family": "routine",
+          "text": "ACCOUNTS OF DISCS ARE BEING"
+        },
+        {
+          "hypothesis_id": "H-L6R-REPORTS-DISCS",
+          "family": "routine",
+          "text": "REPORTS OF DISCS ARE BEING"
+        },
+        {
+          "hypothesis_id": "H-L6R-STORIES-DISCS",
+          "family": "routine",
+          "text": "STORIES OF DISCS ARE BEING"
+        },
+        {
+          "hypothesis_id": "H-L6R-VERSION-STORY",
+          "family": "routine",
+          "text": "VERSION OF STORY ARE BEING"
+        }
+      ]
+    },
+    {
+      "slot_id": "SLOT-07L-TURN-OUT",
+      "line_label": "Line 7 left",
+      "search_box_all": {
+        "x": 500,
+        "y": 1730,
+        "width": 2900,
+        "height": 340
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-L7L-TURN-OUT",
+          "family": "routine",
+          "text": "THEY TURN OUT TO BE"
+        },
+        {
+          "hypothesis_id": "H-L7L-SENT-PR",
+          "family": "rudiak",
+          "text": "THEY SENT OUT PR OF"
+        },
+        {
+          "hypothesis_id": "H-L7L-WERE-SENT",
+          "family": "routine",
+          "text": "THEY WERE SENT OUT TO"
+        },
+        {
+          "hypothesis_id": "H-L7L-WHAT-TURN",
+          "family": "routine",
+          "text": "WHAT THEY TURN OUT TO"
+        }
+      ]
+    },
+    {
+      "slot_id": "SLOT-07R-BALLOONS",
+      "line_label": "Line 7 right (balloon description)",
+      "search_box_all": {
+        "x": 2800,
+        "y": 1720,
+        "width": 3950,
+        "height": 340
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-L7R-WEATHER-WHICH",
+          "family": "balloon",
+          "text": "OF WEATHER BALLOONS WHICH WERE"
+        },
+        {
+          "hypothesis_id": "H-L7R-CERTAIN-WHICH",
+          "family": "balloon",
+          "text": "OF CERTAIN BALLOONS WHICH WERE"
+        },
+        {
+          "hypothesis_id": "H-L7R-WEATHER-WORK",
+          "family": "rudiak",
+          "text": "OF WEATHER BALLOONS WOULD WORK"
+        },
+        {
+          "hypothesis_id": "H-L7R-WEATHER-FARE",
+          "family": "rudiak",
+          "text": "OF WEATHER BALLOONS WOULD FARE"
+        },
+        {
+          "hypothesis_id": "H-L7R-TARGET-WHICH",
+          "family": "balloon",
+          "text": "OF TARGET BALLOONS WHICH WERE"
+        }
+      ]
+    },
+    {
+      "slot_id": "SLOT-09-SIGNATURE",
+      "line_label": "Line 9 (signature / end marker)",
+      "search_box_all": {
+        "x": 3800,
+        "y": 2120,
+        "width": 2000,
+        "height": 340
+      },
+      "candidates": [
+        {
+          "hypothesis_id": "H-SIG-RAMEY",
+          "family": "signature",
+          "text": "RAMEY"
+        },
+        {
+          "hypothesis_id": "H-SIG-END",
+          "family": "marker",
+          "text": "(END)"
+        },
+        {
+          "hypothesis_id": "H-SIG-SIGNED",
+          "family": "decoy",
+          "text": "SIGNED"
+        },
+        {
+          "hypothesis_id": "H-SIG-MARCEL",
+          "family": "decoy",
+          "text": "MARCEL"
+        },
+        {
+          "hypothesis_id": "H-SIG-JONES",
+          "family": "decoy",
+          "text": "JONES"
+        },
+        {
+          "hypothesis_id": "H-SIG-SMITH",
+          "family": "decoy",
+          "text": "SMITH"
+        }
+      ]
+    }
+  ],
+  "notes": "Pre-registered M10C competing readings across published Roswell/Ramey Memo hypotheses and length-matched decoys; locked before scoring real pixels.",
+  "spec_digest": "952da0a0431d05ebd632d9d51d6f28c38f379650df0820b5fd4bd5887ada8b21"
+}

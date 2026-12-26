@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-003-ROSWELL-RAMEY",
+  "title": "Roswell Ramey Memo Optical Forensics",
+  "subject": "July 8, 1947 Fort Worth Army Air Field telegram held by Brig. Gen. Roger M. Ramey (UTA AR406)",
+  "summary": "ARCHIVED \u2014 BLOCKED/UNDETERMINED (single-negative SNR ceiling). Completed deterministic forensic optical investigation (M10A\u2013M11B) of all 23 uncompressed ScanPro SD brightness-bracketed TIFF scans from UTA Libraries Special Collections (AR406). Under M11B's ISI-aware 2D noise-whitened MLSE decoder with all three mandatory null controls passing (0 hallucinated >99% letters and 0 agreed <2-bit letters on blank margin and phase-scrambled surrogates), zero letters across the memo\u2014including undisputed anchors FORT WORTH, TEX. (23.5% blind match) and EIGHTH AIRFORCE (13.3% blind match)\u2014cleared >99% blind dual-scan posterior certainty. Phrase-level competing-hypothesis evidence (AND THE FINDING OF at +4.90 sigma whitened / 0.5002 raw NCC; THE MAJOR WAS FORWARDED TO THE at +3.61/+3.73 sigma; EIGHTH AIRFORCE at +4.62/+4.57 sigma) and exact 0.00-bit word-space boundaries remain preserved as auditable artifacts. Reopening criterion: acquisition of a second independent 1947 J. Bond Johnson negative (e.g., UTA AR406) enabling multi-negative silver-halide grain fusion.",
+  "domain": "forensic_optical_investigation",
+  "status": "archived",
+  "namespace": {
+    "case_id": "CASE-003-ROSWELL-RAMEY",
+    "data_dir_name": "CASE-003-ROSWELL-RAMEY",
+    "output_dir_name": "CASE-003-ROSWELL-RAMEY"
+  },
+  "created_utc": "2026-12-23T21:06:09Z",
+  "updated_utc": "2026-12-25T00:23:00Z",
+  "epistemic_boundaries": [
+    "Nullwake evaluates competing optical readings; it does not use generative AI upscaling or manufacture text from film grain.",
+    "UTA ScanPro TIFFs store PhotometricInterpretation=0 (WhiteIsZero) and exhibit multi-pixel inter-bracket drift requiring deterministic registration prior to HDR fusion.",
+    "Any disputed phrase whose forward-rendered likelihood margin falls below the synthetic calibration identifiability floor must be reported as underdetermined.",
+    "Raw copyrighted UTA TIFF scans are gitignored locally; vision_catalog.json records immutable SHA-256 digests and provenance metadata only."
+  ],
+  "catalog_refs": [
+    {
+      "ref_id": "ROSWELL-RAMEY-UTA-TIFF-23",
+      "kind": "vision_catalog",
+      "relative_path": "vision_catalog.json",
+      "expected_digest": "678373aed2ffab2aa7fc1a9e3628924097a09c86b4f6036e5eedf20b4256c2c6",
+      "expected_file_sha256": "6614f009d0bf4a3fed961952088e51908b62e1781d483dfaf85e94a336cbf222",
+      "locked": true,
+      "notes": "23 uncompressed ScanPro SD brightness-bracketed TIFF scans (All: 9, L: 7, R: 7)"
+    },
+    {
+      "ref_id": "exp-m10c-ramey-hyp-v1",
+      "kind": "vision_hypothesis_spec",
+      "relative_path": "hypotheses/m10c_ramey_hypotheses_v1.locked.json",
+      "expected_digest": "952da0a0431d05ebd632d9d51d6f28c38f379650df0820b5fd4bd5887ada8b21",
+      "expected_file_sha256": "80f0f878fe559effc52e405cd3e61a91ee5a9bcef4b7d16a6661dac6c70ab25d",
+      "locked": true,
+      "notes": "Locked M10C competing-hypothesis spec for dual-scan All/LR evaluation (10 slots, 100 empirical null samples per length pattern)"
+    },
+    {
+      "ref_id": "exp-m10d-ramey-hyp-v2",
+      "kind": "vision_hypothesis_spec",
+      "relative_path": "hypotheses/m10d_ramey_hypotheses_v2.locked.json",
+      "expected_digest": "4edc04abfd9d0802b11e843f104cc3e5436902aae5c7dca8d22e9b7b884e19a3",
+      "expected_file_sha256": "dffef59a623ebd12610731eb9e870320a544f7f19deebf68d98d302766f5419b",
+      "locked": true,
+      "notes": "Locked M10D v2 competing-hypothesis spec with per-wing calibration (left FORT WORTH, right EIGHTH AIRFORCE), widened SLOT-04L/SLOT-07L boxes, and multiscale pitch tolerance [0.96..1.04]"
+    },
+    {
+      "ref_id": "exp-m10d-ramey-word-sweeps-v1",
+      "kind": "vision_word_sweep_spec",
+      "relative_path": "hypotheses/m10d_ramey_word_sweeps_v1.locked.json",
+      "expected_digest": "fef8790a97b546c231afca9036444d954e0ee856895424c79c5e65486c2f5cb0",
+      "expected_file_sha256": "22e721ef3614bd08a15a1df00d2442ab1b3c0a4967803c98cc9ead0831b07b60",
+      "locked": true,
+      "notes": "Locked M10D fixed-position single-word dictionary sweeps across 6 Ramey Memo phrase slots (45-104 words each, N=100 gap-matched empirical nulls per word pattern)"
+    },
+    {
+      "ref_id": "exp-m11a-ramey-whitened-optics-v1",
+      "kind": "vision_optics_benchmark_spec",
+      "relative_path": "optics/m11a_optics_benchmark_v1.locked.json",
+      "expected_digest": "08f389c724afb8b9815806817b699c400c9cda75f566f2396d308e8855322128",
+      "expected_file_sha256": "53e8d6b02e3d9b90ac917e2adb33590c2123f67548fe45fa550126a530405381",
+      "locked": true,
+      "notes": "Locked M11A optics benchmark: empirical 2D margin noise PSD whitening, 4-param physical PSF vs non-parametric Wiener PSF vs Gaussian baseline, 5-family 1947 typeface ID (fit left, held-out right), and exact 26x26 Shannon channel capacity"
+    },
+    {
+      "ref_id": "lexicon-english-1947-usaaf-v1",
+      "kind": "vision_lexicon",
+      "relative_path": "lexicons/english_1947_usaaf_v1.txt",
+      "expected_file_sha256": "d04df0aac5720d643f9ed427fa14433ccf53941a21eff63f23619bd20bba25c0",
+      "locked": true,
+      "notes": "Balanced 1,489-word everyday English + 1947 USAAF/telegram/Roswell lexicon for hard-gated Mode B beam search"
+    },
+    {
+      "ref_id": "exp-m11b-ramey-isi-mlse-v1",
+      "kind": "vision_mlse_spec",
+      "relative_path": "optics/m11b_ramey_mlse_v1.locked.json",
+      "expected_digest": "101bf0eb525a88c540e2ea0498042b5408eaace3c7becf88526b51d22b7e5d8f",
+      "expected_file_sha256": "500c2643016ef0a4809ac744d0892f3088de10ae7f5f16fe8a6eec1c251b7955",
+      "locked": true,
+      "notes": "Locked M11B spec: prereq confound closure + ISI-aware 2D whitened Mode A identifiability certificates + hard-gated Mode B beam search + mandatory blank/phase-scrambled null controls + blind anchor recovery"
+    }
+  ],
+  "tags": [
+    "roswell",
+    "ramey-memo",
+    "uta-ar406",
+    "m10a-vision",
+    "forensic-optics",
+    "m10c-hypotheses",
+    "m10d-word-sweeps",
+    "m11a-whitened-optics",
+    "m11b-isi-mlse",
+    "closed-blocked-undetermined",
+    "single-negative-ceiling"
+  ],
+  "trust_limitation": "Local SHA-256 manifest digest establishes content integrity only; no external trust root is configured.",
+  "manifest_digest": "af2f591594dcaf61aa6e93f684dd5c49ef30c4939bd0be6bd68aa79e69d4dcd6"
+}
